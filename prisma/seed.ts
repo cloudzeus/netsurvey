@@ -34,41 +34,23 @@ async function main() {
 
   console.log(`✓ Super admin seeded: ${user.email} (role: ${user.role})`)
 
-  // ─── Softone connection ───────────────────────────────────────────────────────
-  // Credentials stored in DB only — never in env vars.
-  const existing = await db.softoneConnection.findFirst({ where: { name: "DGSmart Softone" } })
-
-  if (existing) {
-    await db.softoneConnection.update({
-      where: { id: existing.id },
-      data: {
-        baseUrl: "https://dgsoft.oncloud.gr",
-        username: "dgsmart",
-        password: "123dgSm@rt!@#",
-        appId: "2000",
-        isDefault: true,
-        isActive: true,
-      },
-    })
-    console.log(`✓ Softone connection updated (id: ${existing.id})`)
-  } else {
-    const conn = await db.softoneConnection.create({
-      data: {
-        name: "DGSmart Softone",
-        baseUrl: "https://dgsoft.oncloud.gr",
-        username: "dgsmart",
-        password: "123dgSm@rt!@#",
-        appId: "2000",
-        company: "",
-        branch: "",
-        module: "",
-        refId: "",
-        isDefault: true,
-        isActive: true,
-      },
-    })
-    console.log(`✓ Softone connection created (id: ${conn.id})`)
+  // ─── Service connections (credential store) ─────────────────────────────────────
+  // Generic per-service credentials read from env, used by geocode / AI helpers.
+  const serviceConnections: { type: string; name: string; apiKey?: string }[] = [
+    { type: "GEOCODE_MAPS", name: "Geocode Maps", apiKey: process.env.GEOCODE_API },
+    { type: "DEEPSEEK",     name: "DeepSeek AI",  apiKey: process.env.DEEPSEEK_API_KEY },
+    { type: "BRAVE_SEARCH", name: "Brave Search", apiKey: process.env.BRAVE_API_KEY },
+  ]
+  for (const sc of serviceConnections) {
+    if (!sc.apiKey) continue
+    const existing = await db.connection.findFirst({ where: { type: sc.type } })
+    if (existing) {
+      await db.connection.update({ where: { id: existing.id }, data: { credentials: { apiKey: sc.apiKey }, isActive: true } })
+    } else {
+      await db.connection.create({ data: { type: sc.type, name: sc.name, credentials: { apiKey: sc.apiKey }, isActive: true } })
+    }
   }
+  console.log(`✓ Service connections seeded`)
 
   // ─── Master Options ───────────────────────────────────────────────────────────
 
@@ -883,6 +865,53 @@ async function main() {
       type: QuestionType.TEXT,
       order: 12,
     },
+
+    // ── HARDWARE_NETWORK: Δικτυακή υποδομή (οπτικές ίνες, δομημένη καλωδίωση, rack, patch panels) ──
+    { section: SurveySection.HARDWARE_NETWORK, key: "net_cabling_category", label: "Κατηγορία δομημένης καλωδίωσης", type: QuestionType.DROPDOWN, order: 30, options: ["Cat5e", "Cat6", "Cat6A", "Cat7", "Cat8", "Μικτή"] },
+    { section: SurveySection.HARDWARE_NETWORK, key: "net_outlets_count", label: "Αριθμός πριζών δικτύου (outlets / drops)", type: QuestionType.NUMBER, order: 31 },
+    { section: SurveySection.HARDWARE_NETWORK, key: "net_fiber_present", label: "Υπάρχει υποδομή οπτικών ινών;", type: QuestionType.BOOLEAN, order: 32 },
+    { section: SurveySection.HARDWARE_NETWORK, key: "net_fiber_type", label: "Τύπος οπτικής ίνας", type: QuestionType.DROPDOWN, order: 33, options: ["OM3 (multimode)", "OM4 (multimode)", "OM5 (multimode)", "OS2 (singlemode)", "Μικτή"] },
+    { section: SurveySection.HARDWARE_NETWORK, key: "net_fiber_strands", label: "Αριθμός οπτικών ινών (strands) στο backbone", type: QuestionType.NUMBER, order: 34 },
+    { section: SurveySection.HARDWARE_NETWORK, key: "net_rack_count", label: "Αριθμός racks / καμπινών", type: QuestionType.NUMBER, order: 35 },
+    { section: SurveySection.HARDWARE_NETWORK, key: "net_rack_size", label: "Μέγεθος rack (U)", type: QuestionType.DROPDOWN, order: 36, options: ["6U", "9U", "12U", "18U", "24U", "42U", "Μικτό"] },
+    { section: SurveySection.HARDWARE_NETWORK, key: "net_patch_panels", label: "Αριθμός patch panels", type: QuestionType.NUMBER, order: 37 },
+    { section: SurveySection.HARDWARE_NETWORK, key: "net_patch_ports", label: "Σύνολο θυρών patch panel", type: QuestionType.NUMBER, order: 38 },
+    { section: SurveySection.HARDWARE_NETWORK, key: "net_cable_mgmt", label: "Οργάνωση καλωδίων (cable management)", type: QuestionType.DROPDOWN, order: 39, options: ["Οργανωμένη με σήμανση", "Μερικώς οργανωμένη", "Χωρίς οργάνωση"] },
+    { section: SurveySection.HARDWARE_NETWORK, key: "net_labeling", label: "Πρότυπο σήμανσης καλωδίων (π.χ. TIA-606);", type: QuestionType.BOOLEAN, order: 40 },
+    { section: SurveySection.HARDWARE_NETWORK, key: "net_comms_room", label: "Αποκλειστικό comms room / server room;", type: QuestionType.BOOLEAN, order: 41 },
+    { section: SurveySection.HARDWARE_NETWORK, key: "net_cooling", label: "Ψύξη / κλιματισμός χώρου rack;", type: QuestionType.BOOLEAN, order: 42 },
+    { section: SurveySection.HARDWARE_NETWORK, key: "net_poe", label: "Τροφοδοσία PoE για συσκευές", type: QuestionType.MULTI_SELECT, order: 43, options: ["Access Points", "IP Cameras", "VoIP τηλέφωνα", "Καμία"] },
+    { section: SurveySection.HARDWARE_NETWORK, key: "net_certification", label: "Πιστοποίηση καλωδίωσης (Fluke test) διαθέσιμη;", type: QuestionType.BOOLEAN, order: 44 },
+
+    // ── COMPLIANCE: NIS2 audit ─────────────────────────────────────────────────
+    { section: SurveySection.COMPLIANCE, key: "nis2_applicable", label: "Υπαγωγή στην Οδηγία NIS2", type: QuestionType.DROPDOWN, order: 1, options: ["Βασική οντότητα (Essential)", "Σημαντική οντότητα (Important)", "Εκτός πεδίου", "Δεν έχει αξιολογηθεί"] },
+    { section: SurveySection.COMPLIANCE, key: "nis2_sector", label: "Τομέας δραστηριότητας (NIS2 Annex I/II)", type: QuestionType.DROPDOWN, order: 2, options: ["Ενέργεια", "Μεταφορές", "Τραπεζικά", "Υγεία", "Πόσιμο νερό", "Ψηφιακή υποδομή", "Δημόσια διοίκηση", "Ταχυδρομικά", "Διαχείριση αποβλήτων", "Τρόφιμα", "Μεταποίηση/Παραγωγή", "Άλλο"] },
+    { section: SurveySection.COMPLIANCE, key: "nis2_governance", label: "Ορισμένη διοικητική ευθύνη για κυβερνοασφάλεια;", type: QuestionType.BOOLEAN, order: 3 },
+    { section: SurveySection.COMPLIANCE, key: "nis2_risk_mgmt", label: "Τεκμηριωμένη πολιτική διαχείρισης κινδύνων;", type: QuestionType.BOOLEAN, order: 4 },
+    { section: SurveySection.COMPLIANCE, key: "nis2_incident", label: "Διαδικασία διαχείρισης & αναφοράς περιστατικών (24h/72h);", type: QuestionType.BOOLEAN, order: 5 },
+    { section: SurveySection.COMPLIANCE, key: "nis2_bcp", label: "Σχέδιο επιχειρησιακής συνέχειας & ανάκαμψης (BCP/DRP);", type: QuestionType.BOOLEAN, order: 6 },
+    { section: SurveySection.COMPLIANCE, key: "nis2_backup", label: "Τακτικά backups με δοκιμές επαναφοράς;", type: QuestionType.BOOLEAN, order: 7 },
+    { section: SurveySection.COMPLIANCE, key: "nis2_supply_chain", label: "Αξιολόγηση ασφάλειας προμηθευτών / τρίτων;", type: QuestionType.BOOLEAN, order: 8 },
+    { section: SurveySection.COMPLIANCE, key: "nis2_mfa", label: "Πολυπαραγοντική ταυτοποίηση (MFA) σε κρίσιμα συστήματα;", type: QuestionType.BOOLEAN, order: 9 },
+    { section: SurveySection.COMPLIANCE, key: "nis2_encryption", label: "Κρυπτογράφηση δεδομένων", type: QuestionType.MULTI_SELECT, order: 10, options: ["At-rest", "In-transit", "Κινητές συσκευές", "Email", "Καμία"] },
+    { section: SurveySection.COMPLIANCE, key: "nis2_vuln_mgmt", label: "Διαχείριση ευπαθειών & patching", type: QuestionType.DROPDOWN, order: 11, options: ["Αυτοματοποιημένο", "Χειροκίνητο περιοδικό", "Ad-hoc", "Καμία διαδικασία"] },
+    { section: SurveySection.COMPLIANCE, key: "nis2_training", label: "Εκπαίδευση προσωπικού σε θέματα ασφάλειας;", type: QuestionType.BOOLEAN, order: 12 },
+    { section: SurveySection.COMPLIANCE, key: "nis2_access_control", label: "Πολιτική ελέγχου πρόσβασης (least privilege);", type: QuestionType.BOOLEAN, order: 13 },
+    { section: SurveySection.COMPLIANCE, key: "nis2_notes", label: "Παρατηρήσεις / κενά συμμόρφωσης NIS2", type: QuestionType.TEXT, order: 14 },
+
+    // ── COMPLIANCE: ISO/IEC 27001 audit ────────────────────────────────────────
+    { section: SurveySection.COMPLIANCE, key: "iso27001_status", label: "Τρέχουσα κατάσταση ISO/IEC 27001", type: QuestionType.DROPDOWN, order: 20, options: ["Πιστοποιημένη", "Σε εξέλιξη (implementation)", "Σχεδιασμός", "Καμία"] },
+    { section: SurveySection.COMPLIANCE, key: "iso27001_isms_scope", label: "Ορισμένο πεδίο εφαρμογής ISMS;", type: QuestionType.BOOLEAN, order: 21 },
+    { section: SurveySection.COMPLIANCE, key: "iso27001_soa", label: "Δήλωση Εφαρμοσιμότητας (Statement of Applicability);", type: QuestionType.BOOLEAN, order: 22 },
+    { section: SurveySection.COMPLIANCE, key: "iso27001_risk_assessment", label: "Μεθοδολογία εκτίμησης & αντιμετώπισης κινδύνων;", type: QuestionType.BOOLEAN, order: 23 },
+    { section: SurveySection.COMPLIANCE, key: "iso27001_a5_policies", label: "A.5 Πολιτικές ασφάλειας πληροφοριών τεκμηριωμένες;", type: QuestionType.BOOLEAN, order: 24 },
+    { section: SurveySection.COMPLIANCE, key: "iso27001_a6_people", label: "A.6 Έλεγχοι ανθρώπινου παράγοντα (NDA, screening, onboarding);", type: QuestionType.BOOLEAN, order: 25 },
+    { section: SurveySection.COMPLIANCE, key: "iso27001_a7_physical", label: "A.7 Φυσική ασφάλεια (access control, server room);", type: QuestionType.BOOLEAN, order: 26 },
+    { section: SurveySection.COMPLIANCE, key: "iso27001_a8_tech", label: "A.8 Τεχνολογικοί έλεγχοι σε ισχύ", type: QuestionType.MULTI_SELECT, order: 27, options: ["Logging / monitoring", "Anti-malware", "Backup", "Network segmentation", "Κρυπτογράφηση", "Change management"] },
+    { section: SurveySection.COMPLIANCE, key: "iso27001_internal_audit", label: "Διενεργούνται εσωτερικοί έλεγχοι;", type: QuestionType.BOOLEAN, order: 28 },
+    { section: SurveySection.COMPLIANCE, key: "iso27001_mgmt_review", label: "Ανασκόπηση από τη διοίκηση (management review);", type: QuestionType.BOOLEAN, order: 29 },
+    { section: SurveySection.COMPLIANCE, key: "iso27001_incident_mgmt", label: "Τεκμηριωμένη διαχείριση συμβάντων ασφάλειας;", type: QuestionType.BOOLEAN, order: 30 },
+    { section: SurveySection.COMPLIANCE, key: "iso27001_notes", label: "Παρατηρήσεις / ευρήματα ISO 27001", type: QuestionType.TEXT, order: 31 },
   ]
 
   for (const q of surveyQuestions) {
@@ -911,6 +940,129 @@ async function main() {
     })
   }
   console.log(`✓ ${surveyQuestions.length} survey questions seeded`)
+
+  // ─── Greek customers (realistic sample data) ─────────────────────────────────
+
+  type ContactSeed = { name: string; position?: string; email?: string; phone?: string; mobile?: string }
+  type CustomerSeed = {
+    code: string; name: string; afm: string; address: string; zip: string; city: string
+    district?: string; phone01: string; email: string; webpage?: string; isprosp?: number
+    contacts: ContactSeed[]
+  }
+
+  const customers: CustomerSeed[] = [
+    { code: "C-1001", name: "Αφοί Παπαδόπουλοι ΑΒΕΕ", afm: "094123456", address: "Βιομηχανική Περιοχή Σίνδου, ΟΤ 24", zip: "57400", city: "Θεσσαλονίκη", district: "Δέλτα", phone01: "+30 2310 555210", email: "info@papadopoulos-abee.gr", webpage: "https://papadopoulos-abee.gr",
+      contacts: [{ name: "Γεώργιος Παπαδόπουλος", position: "Διευθύνων Σύμβουλος", email: "g.papadopoulos@papadopoulos-abee.gr", mobile: "+30 6944 112233" }, { name: "Σοφία Καραγιάννη", position: "Υπεύθυνη Μηχανογράφησης", email: "it@papadopoulos-abee.gr", phone: "+30 2310 555215" }] },
+    { code: "C-1002", name: "Κρητικά Σούπερ Μάρκετ ΑΕ", afm: "998877665", address: "Λεωφ. Κνωσού 142", zip: "71409", city: "Ηράκλειο", district: "Κρήτη", phone01: "+30 2810 334120", email: "info@kritika-sm.gr", webpage: "https://kritika-sm.gr",
+      contacts: [{ name: "Μαρία Βασιλάκη", position: "IT Manager", email: "it@kritika-sm.gr", mobile: "+30 6972 445566" }] },
+    { code: "C-1003", name: "Ναυτιλιακή Αιγαίου ΕΠΕ", afm: "091555333", address: "Ακτή Μιαούλη 85", zip: "18538", city: "Πειραιάς", district: "Αττική", phone01: "+30 210 4293100", email: "ops@aegeanmaritime.gr",
+      contacts: [{ name: "Νικόλαος Ρούσσος", position: "Operations Manager", email: "n.roussos@aegeanmaritime.gr", mobile: "+30 6945 778899" }] },
+    { code: "C-1004", name: "Τεχνική Δομική Ο.Ε.", afm: "082446170", address: "Λεωφ. Μεσογείων 211", zip: "11525", city: "Αθήνα", district: "Αττική", phone01: "+30 210 6512340", email: "info@domiki-techniki.gr",
+      contacts: [{ name: "Δημήτρης Αντωνίου", position: "Τεχνικός Διευθυντής", email: "d.antoniou@domiki-techniki.gr", mobile: "+30 6977 334411" }] },
+    { code: "C-1005", name: "MediHealth Κλινική ΑΕ", afm: "997654321", address: "Λεωφ. Κηφισίας 56", zip: "15125", city: "Μαρούσι", district: "Αττική", phone01: "+30 210 6180000", email: "info@medihealth.gr", webpage: "https://medihealth.gr",
+      contacts: [{ name: "Ελένη Γεωργίου", position: "CIO", email: "cio@medihealth.gr", mobile: "+30 6988 556677" }, { name: "Ιωάννης Δημητρίου", position: "DPO", email: "dpo@medihealth.gr" }] },
+    { code: "C-1006", name: "Ξενοδοχεία Αιγαίου Σαντορίνης ΑΕ", afm: "095332211", address: "Φηρά", zip: "84700", city: "Σαντορίνη", district: "Κυκλάδες", phone01: "+30 22860 25400", email: "manager@santorini-hotels.gr",
+      contacts: [{ name: "Αντώνης Μαυρομάτης", position: "General Manager", email: "gm@santorini-hotels.gr", mobile: "+30 6932 221100" }] },
+    { code: "C-1007", name: "Logistics Express ΑΕ", afm: "800123450", address: "Θέση Λάκκοι", zip: "19300", city: "Ασπρόπυργος", district: "Αττική", phone01: "+30 210 5590900", email: "it@logexpress.gr", webpage: "https://logexpress.gr",
+      contacts: [{ name: "Κωνσταντίνος Δήμου", position: "IT & Networks", email: "k.dimou@logexpress.gr", mobile: "+30 6955 667788" }] },
+    { code: "C-1008", name: "Αγροτικός Συνεταιρισμός Πελοποννήσου", afm: "090998877", address: "Εθνικής Αντιστάσεως 24", zip: "22100", city: "Τρίπολη", district: "Αρκαδία", phone01: "+30 2710 230500", email: "info@agropeloponnisos.gr", isprosp: 1,
+      contacts: [{ name: "Παναγιώτης Σταθόπουλος", position: "Πρόεδρος", email: "president@agropeloponnisos.gr", mobile: "+30 6971 889900" }] },
+    { code: "C-1009", name: "Γεωργίου & Συνεργάτες Δικηγορική", afm: "078334512", address: "Σκουφά 52", zip: "10672", city: "Αθήνα", district: "Αττική", phone01: "+30 210 3640120", email: "office@georgioulaw.gr",
+      contacts: [{ name: "Αικατερίνη Γεωργίου", position: "Managing Partner", email: "k.georgiou@georgioulaw.gr", mobile: "+30 6900 102030" }] },
+    { code: "C-1010", name: "EduTech Συστήματα ΕΠΕ", afm: "099445566", address: "Κορίνθου 210", zip: "26223", city: "Πάτρα", district: "Αχαΐα", phone01: "+30 2610 270800", email: "support@edutech.gr", webpage: "https://edutech.gr", isprosp: 1,
+      contacts: [{ name: "Βασίλης Παπανικολάου", position: "CTO", email: "cto@edutech.gr", mobile: "+30 6946 304050" }] },
+  ]
+
+  const customerIdByCode: Record<string, number> = {}
+  for (const c of customers) {
+    const existing = await db.customer.findFirst({ where: { afm: c.afm } })
+    if (existing) {
+      customerIdByCode[c.code] = existing.id
+      continue
+    }
+    const created = await db.customer.create({
+      data: {
+        code: c.code, name: c.name, afm: c.afm, address: c.address, zip: c.zip, city: c.city,
+        district: c.district ?? null, phone01: c.phone01, email: c.email, webpage: c.webpage ?? null,
+        isprosp: c.isprosp ?? 0, country: 1000, consent: true, insdate: new Date(), upddate: new Date(),
+        contacts: { create: c.contacts.map((ct) => ({ name: ct.name, position: ct.position ?? null, email: ct.email ?? null, phone: ct.phone ?? null, mobile: ct.mobile ?? null })) },
+      },
+    })
+    customerIdByCode[c.code] = created.id
+  }
+  console.log(`✓ ${customers.length} Greek customers seeded`)
+
+  // ─── Site surveys (incl. NIS2 / ISO 27001 compliance audits with answers) ────
+
+  // Map COMPLIANCE + network question keys → ids for seeding demo answers.
+  const qRows = await db.surveyQuestion.findMany({ select: { id: true, key: true } })
+  const qIdByKey: Record<string, number> = Object.fromEntries(qRows.map((q) => [q.key, q.id]))
+
+  async function seedSurvey(opts: {
+    name: string; customerCode: string; sections: string[]; status: string
+    type?: string; answers?: Record<string, string>
+  }) {
+    const customerId = customerIdByCode[opts.customerCode]
+    if (!customerId) return
+    const existing = await db.siteSurvey.findFirst({ where: { name: opts.name, customerId } })
+    if (existing) return
+    const survey = await db.siteSurvey.create({
+      data: {
+        name: opts.name, customerId, surveyorId: user.id,
+        date: new Date(), status: opts.status, type: opts.type ?? "SURVEY",
+        sections: opts.sections, branchIds: [],
+      },
+    })
+    if (opts.answers) {
+      for (const [key, value] of Object.entries(opts.answers)) {
+        const questionId = qIdByKey[key]
+        if (!questionId) continue
+        await db.surveyResult.create({ data: { surveyId: survey.id, questionId, answerValue: value } })
+      }
+    }
+  }
+
+  // NIS2 + ISO 27001 compliance audit with demo answers (so scoring is visible).
+  await seedSurvey({
+    name: "Audit Συμμόρφωσης NIS2 & ISO 27001 — 2026",
+    customerCode: "C-1005", sections: ["compliance"], status: "IN_PROGRESS", type: "SURVEY",
+    answers: {
+      // NIS2 (~ good)
+      nis2_applicable: "Σημαντική οντότητα (Important)",
+      nis2_sector: "Υγεία",
+      nis2_governance: "true", nis2_risk_mgmt: "true", nis2_incident: "true",
+      nis2_bcp: "false", nis2_backup: "true", nis2_supply_chain: "false",
+      nis2_mfa: "true", nis2_training: "true", nis2_access_control: "true",
+      nis2_encryption: JSON.stringify(["At-rest", "In-transit", "Email"]),
+      nis2_vuln_mgmt: "Χειροκίνητο περιοδικό",
+      // ISO 27001 (~ partial)
+      iso27001_status: "Σε εξέλιξη (implementation)",
+      iso27001_isms_scope: "true", iso27001_soa: "false", iso27001_risk_assessment: "true",
+      iso27001_a5_policies: "true", iso27001_a6_people: "false", iso27001_a7_physical: "true",
+      iso27001_a8_tech: JSON.stringify(["Logging / monitoring", "Anti-malware", "Backup"]),
+      iso27001_internal_audit: "false", iso27001_mgmt_review: "false", iso27001_incident_mgmt: "true",
+    },
+  })
+
+  // Network-infrastructure survey (fiber / structured cabling / rack / patch panels).
+  await seedSurvey({
+    name: "Αποτύπωση Δικτυακής Υποδομής — Data Center",
+    customerCode: "C-1007", sections: ["hardware_network"], status: "SCHEDULED", type: "SURVEY",
+    answers: {
+      net_cabling_category: "Cat6A", net_outlets_count: "320", net_fiber_present: "true",
+      net_fiber_type: "OS2 (singlemode)", net_fiber_strands: "24", net_rack_count: "4",
+      net_rack_size: "42U", net_patch_panels: "8", net_patch_ports: "384",
+      net_cable_mgmt: "Οργανωμένη με σήμανση", net_labeling: "true", net_comms_room: "true",
+      net_cooling: "true", net_poe: JSON.stringify(["Access Points", "IP Cameras", "VoIP τηλέφωνα"]),
+      net_certification: "true",
+    },
+  })
+
+  await seedSurvey({ name: "Site Survey Καταστήματος — Δομημένη Καλωδίωση", customerCode: "C-1002", sections: ["hardware_network", "voip"], status: "COMPLETED" })
+  await seedSurvey({ name: "Μελέτη Αναβάθμισης Wi-Fi & Switching", customerCode: "C-1001", sections: ["hardware_network"], status: "DRAFT" })
+  await seedSurvey({ name: "Audit NIS2 — Προκαταρκτικός Έλεγχος", customerCode: "C-1003", sections: ["compliance"], status: "DRAFT" })
+  await seedSurvey({ name: "Αποτύπωση IT & Ασφάλειας Ξενοδοχείου", customerCode: "C-1006", sections: ["hardware_network", "software", "compliance"], status: "SCHEDULED" })
+  console.log(`✓ Site surveys seeded (incl. NIS2/ISO audit + network-infra)`)
 
   // ─── Default RolePermission rows (only if table empty) ───────────────────────
   const permCount = await db.rolePermission.count()

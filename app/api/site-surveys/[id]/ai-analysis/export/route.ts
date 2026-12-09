@@ -265,7 +265,7 @@ export async function POST(req: Request, { params }: Params) {
     // ── Build DOCX ──────────────────────────────────────────────────────────
 
     const doc = new Document({
-      creator: companyName || "SoftOne Admin",
+      creator: companyName || "NetSurvey",
       title: `Ανάλυση AI — ${body.customerName}`,
       description: `Έκθεση αξιολόγησης AI για ${body.surveyName}`,
       styles: { default: { document: { run: { font: FONT, size: 20 } } } },

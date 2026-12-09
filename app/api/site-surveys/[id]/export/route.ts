@@ -380,7 +380,7 @@ export async function GET(req: Request, { params }: Params) {
   }
 
   const doc = new Document({
-    creator: "SoftOne Admin",
+    creator: "NetSurvey",
     title: survey.name,
     description: `Site Survey Report — ${customerName}`,
     styles: {

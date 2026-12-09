@@ -1,8 +1,8 @@
 {
   "version": "1.0",
-  "timestamp": "2026-12-09T15:09:12.864Z",
+  "timestamp": "2026-12-09T15:27:46.337Z",
   "source": "auto-postool",
-  "partial": true,
+  "partial": false,
   "phase": null,
   "phase_name": null,
   "phase_dir": null,
@@ -15,7 +15,96 @@
   "blockers": [],
   "human_actions_pending": [],
   "decisions": [],
-  "uncommitted_files": [],
+  "uncommitted_files": [
+    {
+      "status": "M",
+      "path": ".planning/HANDOFF.json"
+    },
+    {
+      "status": "M",
+      "path": "app/[locale]/(dashboard)/audit/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "app/[locale]/(dashboard)/customers/[id]/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "app/[locale]/(dashboard)/customers/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "app/[locale]/(dashboard)/dashboard/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "app/[locale]/(dashboard)/settings/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "app/api/site-surveys/[id]/ai-analysis/export/route.ts"
+    },
+    {
+      "status": "M",
+      "path": "app/api/site-surveys/[id]/export/route.ts"
+    },
+    {
+      "status": "M",
+      "path": "app/api/site-surveys/[id]/proposals/export/route.ts"
+    },
+    {
+      "status": "M",
+      "path": "app/layout.tsx"
+    },
+    {
+      "status": "D",
+      "path": "components/audit/audit-table.tsx"
+    },
+    {
+      "status": "M",
+      "path": "components/customers/customer-dialog.tsx"
+    },
+    {
+      "status": "D",
+      "path": "components/dashboard/stats-cards.tsx"
+    },
+    {
+      "status": "M",
+      "path": "components/settings/settings-client.tsx"
+    },
+    {
+      "status": "M",
+      "path": "messages/el.json"
+    },
+    {
+      "status": "M",
+      "path": "messages/en.json"
+    },
+    {
+      "status": "M",
+      "path": "package-lock.json"
+    },
+    {
+      "status": "M",
+      "path": "package.json"
+    },
+    {
+      "status": "M",
+      "path": "prisma/schema.prisma"
+    },
+    {
+      "status": "M",
+      "path": "prisma/seed.ts"
+    },
+    {
+      "status": "M",
+      "path": "tsconfig.json"
+    },
+    {
+      "status": "??",
+      "path": "lib/compliance-scoring.ts"
+    }
+  ],
   "next_action": null,
-  "context_notes": ""
+  "context_notes": "Recent commits:\n3be11ff chore: fork softone-admin-dashboard into standalone NetSurvey app"
 }

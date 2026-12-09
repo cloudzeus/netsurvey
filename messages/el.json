@@ -376,7 +376,7 @@
     },
     "syncActivity": {
       "title": "Δραστηριότητα Συγχρονισμού",
-      "subtitle": "Πρόσφατες εργασίες ERP Softone",
+      "subtitle": "Πρόσφατη δραστηριότητα",
       "configure": "Διαμόρφωση",
       "empty": "Δεν υπάρχουν εργασίες συγχρονισμού",
       "status": {
@@ -449,7 +449,7 @@
   },
   "customersPage": {
     "title": "Πελάτες",
-    "subtitle": "Διαχείριση πελατών συγχρονισμένων με Softone ERP"
+    "subtitle": "Διαχείριση πελατών, υποκαταστημάτων & επαφών"
   },
   "customerDialog": {
     "newTitle": "Νέος πελάτης",
@@ -510,7 +510,7 @@
     "aadeLookupTitle": "Αναζήτηση στοιχείων από AADE",
     "pushS1": "Αποστολή σε S1",
     "pushing": "Αποστολή…",
-    "pushedSuccess": "Εστάλη στο Softone",
+    "pushedSuccess": "Αποθηκεύτηκε",
     "nameRequired": "Το όνομα είναι υποχρεωτικό",
     "saveChanges": "Αποθήκευση αλλαγών",
     "creating": "Δημιουργία…",

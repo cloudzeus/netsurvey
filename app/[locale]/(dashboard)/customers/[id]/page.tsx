@@ -114,7 +114,7 @@ export default async function CustomerDetailPage({ params }: { params: Promise<{
           </div>
           <p className="text-[12px] mt-0.5" style={{ color: "var(--muted-foreground)" }}>
             {customer.sotitle && <span>{customer.sotitle} · </span>}
-            {customer.trdr ? <span>TRDR {customer.trdr}</span> : <span className="italic">Not synced to Softone</span>}
+            {customer.trdr ? <span>Κωδ. ERP {customer.trdr}</span> : <span className="italic">Χωρίς κωδικό ERP</span>}
             {customer.code && <span> · #{customer.code}</span>}
           </p>
         </div>

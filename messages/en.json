@@ -376,7 +376,7 @@
     },
     "syncActivity": {
       "title": "Sync Activity",
-      "subtitle": "Recent Softone ERP sync jobs",
+      "subtitle": "Recent activity",
       "configure": "Configure",
       "empty": "No sync jobs yet",
       "status": {
@@ -449,7 +449,7 @@
   },
   "customersPage": {
     "title": "Customers",
-    "subtitle": "Manage customers synced with Softone ERP"
+    "subtitle": "Manage customers, branches & contacts"
   },
   "customerDialog": {
     "newTitle": "New customer",
@@ -510,7 +510,7 @@
     "aadeLookupTitle": "Lookup company info from AADE",
     "pushS1": "Push to S1",
     "pushing": "Pushing…",
-    "pushedSuccess": "Pushed to Softone",
+    "pushedSuccess": "Saved",
     "nameRequired": "Name is required",
     "saveChanges": "Save changes",
     "creating": "Creating…",

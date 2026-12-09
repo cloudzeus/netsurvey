@@ -29,7 +29,7 @@ export default async function CustomersPage() {
           Customers
         </h1>
         <p className="text-[13px] mt-1" style={{ color: "var(--muted-foreground)" }}>
-          Manage customers synced with Softone ERP
+          Διαχείριση πελατών, υποκαταστημάτων &amp; επαφών
         </p>
       </div>
       <CustomersTable initialCustomers={rows} total={total} users={users} />

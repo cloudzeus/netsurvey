@@ -826,7 +826,7 @@ export async function GET(req: Request, { params }: Params) {
   // ── 3. Assemble & pack ─────────────────────────────────────────────────────
 
   const doc = new Document({
-    creator: "SoftOne Admin",
+    creator: "NetSurvey",
     title: proposal.title,
     description: `Τεχνική & Εμπορική Πρόταση — ${customerName}`,
     styles: {

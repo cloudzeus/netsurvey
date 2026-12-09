@@ -239,8 +239,6 @@ export function CustomerDialog({
   const [afmError,     setAfmError]    = useState<string | null>(null)
   const [geocoding,    setGeocoding]   = useState(false)
   const [geocodeError, setGeocodeError] = useState<string | null>(null)
-  const [pushing,      setPushing]     = useState(false)
-  const [pushResult,   setPushResult]  = useState<{ ok: boolean; msg: string } | null>(null)
 
   const [countries,         setCountries]        = useState<Country[]>([])
   const [countriesLoading,  setCountriesLoading] = useState(false)
@@ -348,20 +346,6 @@ export function CustomerDialog({
     }
   }
 
-  async function handlePushS1() {
-    if (!customer?.id) return
-    setPushing(true)
-    setPushResult(null)
-    try {
-      const res  = await fetch(`/api/customers/${customer.id}/push-s1`, { method: "POST" })
-      const data = await res.json()
-      setPushResult(res.ok ? { ok: true, msg: "Pushed to Softone" } : { ok: false, msg: data.error ?? "Push failed" })
-    } catch {
-      setPushResult({ ok: false, msg: "Network error" })
-    } finally {
-      setPushing(false)
-    }
-  }
 
   async function handleSave() {
     if (!form.name?.trim()) { setError("Name is required"); setTab("general"); return }
@@ -700,32 +684,7 @@ export function CustomerDialog({
 
           {/* Footer */}
           <div className="flex flex-col gap-2 px-6 py-4 border-t border-[var(--border)] flex-shrink-0">
-            {pushResult && (
-              <div className={cn(
-                "flex items-center gap-2 rounded-lg px-3 py-2 text-[11px] font-medium",
-                pushResult.ok
-                  ? "bg-emerald-500/10 border border-emerald-500/20 text-emerald-400"
-                  : "bg-red-500/10 border border-red-500/20 text-red-400"
-              )}>
-                {pushResult.ok
-                  ? <CheckCircle2 className="size-3.5 flex-shrink-0" />
-                  : <AlertTriangle className="size-3.5 flex-shrink-0" />}
-                {pushResult.msg}
-                <button onClick={() => setPushResult(null)} className="ml-auto opacity-60 hover:opacity-100">✕</button>
-              </div>
-            )}
             <div className="flex items-center gap-2.5">
-              {isEdit && customer?.trdr && (
-                <button
-                  type="button"
-                  onClick={handlePushS1}
-                  disabled={pushing}
-                  className="flex items-center gap-1.5 rounded-lg border border-violet-500/40 bg-violet-500/10 px-3 py-1.5 text-[11px] font-semibold text-violet-400 hover:bg-violet-500/20 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
-                >
-                  {pushing ? <Loader2 className="size-3 animate-spin" /> : <RefreshCw className="size-3" />}
-                  {pushing ? "Pushing…" : "Push to S1"}
-                </button>
-              )}
               <div className="flex items-center gap-2.5 ml-auto">
                 <Btn variant="ghost" size="md" onClick={onClose}>Cancel</Btn>
                 <Btn variant="primary" size="md" onClick={handleSave} disabled={saving}>

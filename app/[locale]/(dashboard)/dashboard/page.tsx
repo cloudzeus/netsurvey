@@ -5,15 +5,11 @@ import { el, enUS } from "date-fns/locale"
 import Link from "next/link"
 import { getTranslations, getLocale } from "next-intl/server"
 import {
-  Building2, ClipboardList, FileText, Activity,
-  CheckCircle2, XCircle, Loader2, ArrowRight,
-  ChevronRight, Plus, Users, Plug, GitMerge,
-  Inbox, AlertTriangle, Image,
-  BarChart3, Trophy, MapPin,
-  Database, Rss, RefreshCw, AlertCircle, Clock,
-  Zap, Search, FileSpreadsheet,
+  Building2, ClipboardList, FileText, ArrowRight,
+  ChevronRight, Plus, Users, Image,
+  BarChart3, Trophy, MapPin, Clock,
+  Zap, Search,
 } from "lucide-react"
-import { SystemSection } from "@/components/dashboard/system-section"
 
 export const metadata = { title: "Dashboard" }
 export const dynamic = "force-dynamic"
@@ -74,17 +70,6 @@ function Sparkline({ values, color }: { values: number[]; color: string }) {
   )
 }
 
-function StatusDot({ on }: { on: boolean }) {
-  return (
-    <span className="relative flex size-2">
-      {on && <span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75"
-        style={{ background: "#16a34a" }} />}
-      <span className="relative inline-flex rounded-full size-2"
-        style={{ background: on ? "#16a34a" : "#ef4444" }} />
-    </span>
-  )
-}
-
 // ── Helpers ──────────────────────────────────────────────────────────────────
 
 type TimeAgoT = (key: string, values?: Record<string, string | number>) => string
@@ -99,15 +84,6 @@ function timeAgo(date: Date, t: TimeAgoT): string {
   const days = Math.floor(hours / 24)
   if (days === 1) return t("yesterday")
   return t("days", { count: days })
-}
-
-function formatBytes(bytes: bigint | null | undefined): string {
-  if (!bytes) return "—"
-  const n = Number(bytes)
-  if (n < 1024) return `${n} B`
-  if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`
-  if (n < 1024 * 1024 * 1024) return `${(n / 1024 / 1024).toFixed(1)} MB`
-  return `${(n / 1024 / 1024 / 1024).toFixed(2)} GB`
 }
 
 function bucketByDay(dates: Date[], days = 7): number[] {
@@ -134,7 +110,6 @@ export default async function DashboardPage() {
   const dateLocale = locale === "el" ? el : enUS
 
   const now = new Date()
-  const today = startOfDay(now)
   const sevenDaysAgo = startOfDay(subDays(now, 6))
   const thisMonth = startOfMonth(now)
   const lastMonth = startOfMonth(subMonths(now, 1))
@@ -153,18 +128,8 @@ export default async function DashboardPage() {
     totalProposals,
     recentProposals,
     connections,
-    entities,
-    pendingRecords,
-    failedDeliveries,
-    completedToday,
-    recentJobs,
     totalUsers,
     totalMedia,
-    dlqUnresolved,
-    lastBackup,
-    activeXmlFeeds,
-    recentSyncJobs,
-    syncFailedToday,
   ] = await Promise.all([
     // Customers
     db.customer.count(),
@@ -215,41 +180,12 @@ export default async function DashboardPage() {
       include: { survey: { select: { name: true, customer: { select: { name: true } } } } },
     }),
 
-    // Pipeline
+    // Connections
     db.connection.count({ where: { isActive: true } }),
-    db.pipelineEntity.count({ where: { isActive: true } }),
-    db.pipelineRecord.count({ where: { status: "PENDING" } }),
-    db.recordDelivery.count({ where: { status: { in: ["FAILED", "DEAD"] } } }),
-
-    // Jobs
-    db.pipelineJob.count({ where: { status: "COMPLETED", startedAt: { gte: today } } }),
-    db.pipelineJob.findMany({
-      take: 5,
-      orderBy: { startedAt: "desc" },
-      include: { entity: { select: { name: true } } },
-    }),
 
     // Misc
     db.user.count(),
     db.mediaFile.count(),
-
-    // System health extras
-    db.syncJobDLQ.count({ where: { resolvedAt: null } }),
-    db.databaseBackup.findFirst({
-      orderBy: { createdAt: "desc" },
-      select: { status: true, createdAt: true, completedAt: true, fileSizeBytes: true },
-    }),
-    db.xmlFeed.count({ where: { isActive: true } }),
-    db.syncJob.findMany({
-      take: 4,
-      orderBy: { lastAttempt: "desc" },
-      select: {
-        id: true, status: true, operation: true,
-        totalRecords: true, recordsSuccessful: true, recordsFailed: true,
-        lastAttempt: true,
-      },
-    }),
-    db.syncJob.count({ where: { status: "FAILED", lastAttempt: { gte: today } } }),
   ])
 
   // ── Derived values ──────────────────────────────────────────────────────────
@@ -269,7 +205,6 @@ export default async function DashboardPage() {
   const completedSurveys = surveyMap["COMPLETED"] ?? 0
   const acceptedProposals = proposalMap["ACCEPTED"] ?? 0
   const acceptanceRate = totalProposals > 0 ? Math.round((acceptedProposals / totalProposals) * 100) : 0
-  const systemHealthy = dlqUnresolved === 0 && syncFailedToday === 0 && failedDeliveries === 0
 
   const customerDelta =
     customersLastMonth > 0
@@ -303,18 +238,6 @@ export default async function DashboardPage() {
         background: "linear-gradient(90deg, #6366f1 0%, #8b5cf6 25%, #0ea5e9 50%, #16a34a 75%, #f59e0b 100%)",
         opacity: 0.6,
       }} />
-
-      {/* ── Alert banner (only when failed deliveries > 0) ────────────────── */}
-      {failedDeliveries > 0 && (
-        <div className="flex items-center gap-3 rounded-xl px-4 py-3"
-          style={{ background: "#fef2f2", border: "1px solid #fecaca" }}>
-          <AlertTriangle className="size-4 shrink-0" style={{ color: "#dc2626" }} />
-          <p className="text-[12px] font-medium flex-1" style={{ color: "#991b1b" }}>
-            {t("alert.failedDeliveries", { count: failedDeliveries })}
-          </p>
-          <Link href="/records" className="btn btn-danger btn-sm">{t("alert.review")}</Link>
-        </div>
-      )}
 
       {/* ── Hero header ───────────────────────────────────────────────────── */}
       <div className="flex items-start justify-between gap-4">
@@ -720,10 +643,9 @@ export default async function DashboardPage() {
           {([
             { label: t("quickAccess.newSurvey"),        href: "/site-survey",                      Icon: ClipboardList,   color: "#ea580c" },
             { label: t("quickAccess.customers"),        href: "/customers",                        Icon: Building2,       color: "#4f46e5" },
-            { label: t("quickAccess.vatLookup"),        href: "/tools/vat-lookup",                 Icon: Search,          color: "#0ea5e9" },
+            { label: t("quickAccess.vatLookup"),        href: "/vat-lookup",                       Icon: Search,          color: "#0ea5e9" },
             { label: t("quickAccess.media"),            href: "/media",                            Icon: Image,           color: "#7c3aed" },
             { label: t("quickAccess.surveyQuestions"),  href: "/master-options/survey-questions",  Icon: BarChart3,       color: "#16a34a" },
-            { label: t("quickAccess.import"),           href: "/import",                           Icon: FileSpreadsheet, color: "#f59e0b" },
           ] as const).map((item) => (
             <Link key={item.label} href={item.href}
               className="flex items-center gap-2.5 py-2.5 px-3 rounded-xl hover:bg-[var(--muted)]/50 transition-colors group"
@@ -749,7 +671,7 @@ export default async function DashboardPage() {
           time: Date
           iconColor: string
           iconBg: string
-          type: "survey" | "proposal" | "job"
+          type: "survey" | "proposal"
         }
 
         const items: ActivityItem[] = [
@@ -771,17 +693,6 @@ export default async function DashboardPage() {
             iconBg: (PROPOSAL_STATUS[p.status as keyof typeof PROPOSAL_STATUS]?.color ?? "#94a3b8") + "18",
             type: "proposal" as const,
           })),
-          ...recentJobs
-            .filter((j: any) => j.status === "COMPLETED" || j.status === "FAILED")
-            .map((j: any) => ({
-              id: `j-${j.id}`,
-              label: j.entity.name,
-              sub: t("timeline.jobType", { trigger: j.trigger, records: j.processed }),
-              time: new Date(j.startedAt),
-              iconColor: j.status === "COMPLETED" ? "#16a34a" : "#dc2626",
-              iconBg: (j.status === "COMPLETED" ? "#16a34a" : "#dc2626") + "18",
-              type: "job" as const,
-            })),
         ]
           .sort((a, b) => b.time.getTime() - a.time.getTime())
           .slice(0, 8)
@@ -815,7 +726,6 @@ export default async function DashboardPage() {
                         style={{ background: item.iconBg, border: `1.5px solid ${item.iconColor}40` }}>
                         {item.type === "survey" && <ClipboardList className="size-3" style={{ color: item.iconColor }} />}
                         {item.type === "proposal" && <FileText className="size-3" style={{ color: item.iconColor }} />}
-                        {item.type === "job" && <Zap className="size-3" style={{ color: item.iconColor }} />}
                       </div>
 
                       <div className="flex-1 min-w-0 pt-0.5">
@@ -845,334 +755,12 @@ export default async function DashboardPage() {
         )
       })()}
 
-      {/* ── Collapsible System & Integration section ──────────────────────── */}
-      <SystemSection
-        title={t("systemSection.title")}
-        subtitle={t("systemSection.subtitle")}
-        expandLabel={t("systemSection.expand")}
-        collapseLabel={t("systemSection.collapse")}
-        healthy={systemHealthy}
-        healthyLabel={t("systemStatus.allHealthy")}
-        attentionLabel={t("systemStatus.attention")}
-      >
-        {/* Pipeline Jobs + Integration Pipeline metrics side-by-side */}
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
-
-          {/* Recent Jobs */}
-          {recentJobs.length > 0 ? (
-            <div className="lg:col-span-3 rounded-2xl overflow-hidden"
-              style={{ background: "var(--card)", border: "1px solid var(--border)" }}>
-              <div className="px-5 py-4 flex items-center justify-between"
-                style={{ borderBottom: "1px solid var(--border)" }}>
-                <div>
-                  <h2 className="text-[13px] font-semibold" style={{ color: "var(--foreground)" }}>
-                    {t("jobs.title")}
-                  </h2>
-                  <p className="text-[11px] mt-0.5" style={{ color: "var(--foreground-muted)" }}>
-                    {t("jobs.subtitle", { count: completedToday })}
-                  </p>
-                </div>
-                <Link href="/jobs"
-                  className="text-[11px] font-semibold flex items-center gap-1 hover:underline"
-                  style={{ color: "var(--primary)" }}>
-                  {t("jobs.viewAll")} <ArrowRight className="size-3" />
-                </Link>
-              </div>
-              {recentJobs.map((j: any, i: number) => {
-                const ms = j.completedAt
-                  ? new Date(j.completedAt).getTime() - new Date(j.startedAt).getTime()
-                  : null
-                const dur =
-                  ms === null ? "—"
-                  : ms < 1000 ? `${ms}ms`
-                  : ms < 60_000 ? `${(ms / 1000).toFixed(1)}s`
-                  : `${Math.floor(ms / 60_000)}m ${Math.round((ms % 60_000) / 1000)}s`
-                const isLast = i === recentJobs.length - 1
-                return (
-                  <div key={j.id}
-                    className="flex items-center gap-3 px-5 py-3.5 hover:bg-[var(--muted)]/30 transition-colors"
-                    style={{ borderBottom: isLast ? "none" : "1px solid var(--border)" }}>
-                    <div className="shrink-0 size-5 flex items-center justify-center">
-                      {j.status === "RUNNING" && <Loader2 className="size-3.5 animate-spin" style={{ color: "#6366f1" }} />}
-                      {j.status === "COMPLETED" && <CheckCircle2 className="size-3.5" style={{ color: "#16a34a" }} />}
-                      {j.status === "FAILED" && <XCircle className="size-3.5" style={{ color: "#dc2626" }} />}
-                    </div>
-                    <span className="text-[13px] font-medium flex-1 min-w-0 truncate"
-                      style={{ color: "var(--foreground)" }}>
-                      {j.entity.name}
-                    </span>
-                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-md"
-                      style={{ background: "var(--muted)", color: "var(--foreground-muted)" }}>
-                      {j.trigger}
-                    </span>
-                    <span className="text-[11px] tabular-nums hidden sm:block w-24 text-right"
-                      style={{ color: "var(--foreground-muted)" }}>
-                      {t("jobs.records", { count: j.processed.toLocaleString() })}
-                    </span>
-                    <span className="text-[11px] tabular-nums hidden md:block w-10 text-right"
-                      style={{ color: "var(--foreground-subtle)" }}>
-                      {dur}
-                    </span>
-                    <span className="text-[10px] tabular-nums w-9 text-right"
-                      style={{ color: "var(--foreground-subtle)" }}>
-                      {format(new Date(j.startedAt), "HH:mm")}
-                    </span>
-                  </div>
-                )
-              })}
-            </div>
-          ) : (
-            <div className="lg:col-span-3 rounded-2xl flex items-center justify-center py-10"
-              style={{ background: "var(--card)", border: "1px solid var(--border)" }}>
-              <p className="text-[12px]" style={{ color: "var(--foreground-muted)" }}>
-                {t("jobs.empty")}
-              </p>
-            </div>
-          )}
-
-          {/* Integration Pipeline metrics */}
-          <div className="lg:col-span-2 rounded-2xl p-5" style={{ background: "var(--card)", border: "1px solid var(--border)" }}>
-            <div className="flex items-center justify-between mb-3">
-              <h2 className="text-[13px] font-semibold" style={{ color: "var(--foreground)" }}>
-                {t("pipelineMetrics.title")}
-              </h2>
-              {failedDeliveries > 0 && (
-                <span className="flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full"
-                  style={{ background: "#fef2f2", color: "#b91c1c" }}>
-                  <AlertTriangle className="size-2.5" /> {failedDeliveries}
-                </span>
-              )}
-            </div>
-            <div className="space-y-1">
-              {([
-                { label: t("pipelineMetrics.connections"),       value: connections,      href: "/connections", color: "#6366f1", Icon: Plug },
-                { label: t("pipelineMetrics.entities"),          value: entities,         href: "/entities",    color: "#0ea5e9", Icon: GitMerge },
-                { label: t("pipelineMetrics.pendingRecords"),    value: pendingRecords,   href: "/records",     color: "#f59e0b", Icon: Inbox },
-                {
-                  label: t("pipelineMetrics.failedDeliveries"),
-                  value: failedDeliveries,
-                  href: "/records",
-                  color: failedDeliveries > 0 ? "#dc2626" : "#16a34a",
-                  Icon: failedDeliveries > 0 ? XCircle : CheckCircle2,
-                },
-              ] as const).map((item) => (
-                <Link key={item.label} href={item.href}
-                  className="flex items-center justify-between py-2 px-3 rounded-xl hover:bg-[var(--muted)]/50 transition-colors">
-                  <div className="flex items-center gap-2">
-                    <item.Icon className="size-3.5" style={{ color: item.color }} />
-                    <span className="text-[12px]" style={{ color: "var(--foreground-muted)" }}>
-                      {item.label}
-                    </span>
-                  </div>
-                  <span className="text-[13px] font-bold tabular-nums" style={{ color: item.color }}>
-                    {item.value.toLocaleString()}
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* System status grid + Sync activity */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-
-          <div className="rounded-2xl p-5" style={{ background: "var(--card)", border: "1px solid var(--border)" }}>
-            <div className="flex items-center justify-between mb-4">
-              <div>
-                <h2 className="text-[13px] font-semibold" style={{ color: "var(--foreground)" }}>
-                  {t("systemStatus.title")}
-                </h2>
-                <p className="text-[11px] mt-0.5" style={{ color: "var(--foreground-muted)" }}>
-                  {t("systemStatus.subtitle")}
-                </p>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <StatusDot on={systemHealthy} />
-                <span className="text-[11px] font-semibold"
-                  style={{ color: systemHealthy ? "#15803d" : "#b91c1c" }}>
-                  {systemHealthy ? t("systemStatus.allHealthy") : t("systemStatus.attention")}
-                </span>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-3">
-              {/* DLQ */}
-              <Link href="/dlq" className="rounded-xl p-3.5 flex flex-col gap-2 hover:shadow-sm transition-all group"
-                style={{
-                  background: dlqUnresolved > 0 ? "#fef2f2" : "#f0fdf4",
-                  border: `1px solid ${dlqUnresolved > 0 ? "#fecaca" : "#dcfce7"}`,
-                }}>
-                <div className="flex items-center justify-between">
-                  <AlertCircle className="size-4" style={{ color: dlqUnresolved > 0 ? "#dc2626" : "#16a34a" }} />
-                  <ChevronRight className="size-3.5 opacity-0 group-hover:opacity-60 transition-opacity"
-                    style={{ color: dlqUnresolved > 0 ? "#dc2626" : "#16a34a" }} />
-                </div>
-                <p className="text-[22px] font-bold tabular-nums leading-none"
-                  style={{ color: dlqUnresolved > 0 ? "#b91c1c" : "#15803d" }}>
-                  {dlqUnresolved}
-                </p>
-                <p className="text-[11px] font-semibold"
-                  style={{ color: dlqUnresolved > 0 ? "#dc2626" : "#16a34a" }}>
-                  {t("systemStatus.dlq")}
-                </p>
-              </Link>
-
-              {/* Backup */}
-              <Link href="/backups" className="rounded-xl p-3.5 flex flex-col gap-2 hover:shadow-sm transition-all group"
-                style={{
-                  background: !lastBackup || lastBackup.status === "FAILED" ? "#fef2f2" : "#f0fdf4",
-                  border: `1px solid ${!lastBackup || lastBackup.status === "FAILED" ? "#fecaca" : "#dcfce7"}`,
-                }}>
-                <div className="flex items-center justify-between">
-                  <Database className="size-4"
-                    style={{ color: !lastBackup || lastBackup.status === "FAILED" ? "#dc2626" : "#16a34a" }} />
-                  <ChevronRight className="size-3.5 opacity-0 group-hover:opacity-60 transition-opacity"
-                    style={{ color: !lastBackup || lastBackup.status === "FAILED" ? "#dc2626" : "#16a34a" }} />
-                </div>
-                <p className="text-[14px] font-bold leading-tight"
-                  style={{ color: !lastBackup || lastBackup.status === "FAILED" ? "#b91c1c" : "#15803d" }}>
-                  {lastBackup
-                    ? lastBackup.status === "COMPLETED"
-                      ? timeAgo(lastBackup.completedAt ?? lastBackup.createdAt, timeAgoT)
-                      : lastBackup.status
-                    : t("systemStatus.never")}
-                </p>
-                <div>
-                  <p className="text-[11px] font-semibold"
-                    style={{ color: !lastBackup || lastBackup.status === "FAILED" ? "#dc2626" : "#16a34a" }}>
-                    {t("systemStatus.lastBackup")}
-                  </p>
-                  {lastBackup?.fileSizeBytes && (
-                    <p className="text-[10px]" style={{ color: "var(--foreground-subtle)" }}>
-                      {formatBytes(lastBackup.fileSizeBytes)}
-                    </p>
-                  )}
-                </div>
-              </Link>
-
-              {/* XML Feeds */}
-              <Link href="/xml-feeds" className="rounded-xl p-3.5 flex flex-col gap-2 hover:shadow-sm transition-all group"
-                style={{ background: "#f0f9ff", border: "1px solid #bae6fd" }}>
-                <div className="flex items-center justify-between">
-                  <Rss className="size-4" style={{ color: "#0ea5e9" }} />
-                  <ChevronRight className="size-3.5 opacity-0 group-hover:opacity-60 transition-opacity"
-                    style={{ color: "#0ea5e9" }} />
-                </div>
-                <p className="text-[22px] font-bold tabular-nums leading-none" style={{ color: "#0369a1" }}>
-                  {activeXmlFeeds}
-                </p>
-                <p className="text-[11px] font-semibold" style={{ color: "#0ea5e9" }}>
-                  {t("systemStatus.activeFeeds")}
-                </p>
-              </Link>
-
-              {/* Sync failures */}
-              <Link href="/sync-configs" className="rounded-xl p-3.5 flex flex-col gap-2 hover:shadow-sm transition-all group"
-                style={{
-                  background: syncFailedToday > 0 ? "#fef2f2" : "#faf5ff",
-                  border: `1px solid ${syncFailedToday > 0 ? "#fecaca" : "#e9d5ff"}`,
-                }}>
-                <div className="flex items-center justify-between">
-                  <RefreshCw className="size-4" style={{ color: syncFailedToday > 0 ? "#dc2626" : "#7c3aed" }} />
-                  <ChevronRight className="size-3.5 opacity-0 group-hover:opacity-60 transition-opacity"
-                    style={{ color: syncFailedToday > 0 ? "#dc2626" : "#7c3aed" }} />
-                </div>
-                <p className="text-[22px] font-bold tabular-nums leading-none"
-                  style={{ color: syncFailedToday > 0 ? "#b91c1c" : "#6d28d9" }}>
-                  {syncFailedToday}
-                </p>
-                <p className="text-[11px] font-semibold"
-                  style={{ color: syncFailedToday > 0 ? "#dc2626" : "#7c3aed" }}>
-                  {t("systemStatus.syncFailures")}
-                </p>
-              </Link>
-            </div>
-          </div>
-
-          {/* Recent Sync Jobs */}
-          <div className="rounded-2xl overflow-hidden" style={{ background: "var(--card)", border: "1px solid var(--border)" }}>
-            <div className="px-5 py-4 flex items-center justify-between"
-              style={{ borderBottom: "1px solid var(--border)" }}>
-              <div>
-                <h2 className="text-[13px] font-semibold" style={{ color: "var(--foreground)" }}>
-                  {t("syncActivity.title")}
-                </h2>
-                <p className="text-[11px] mt-0.5" style={{ color: "var(--foreground-muted)" }}>
-                  {t("syncActivity.subtitle")}
-                </p>
-              </div>
-              <Link href="/sync-configs"
-                className="text-[11px] font-semibold flex items-center gap-1 hover:underline"
-                style={{ color: "var(--primary)" }}>
-                {t("syncActivity.configure")} <ArrowRight className="size-3" />
-              </Link>
-            </div>
-
-            {recentSyncJobs.length === 0 ? (
-              <div className="flex flex-col items-center justify-center py-10 gap-2">
-                <RefreshCw className="size-6" style={{ color: "var(--foreground-subtle)" }} />
-                <p className="text-[12px]" style={{ color: "var(--foreground-muted)" }}>
-                  {t("syncActivity.empty")}
-                </p>
-              </div>
-            ) : recentSyncJobs.map((j: any, i: number) => {
-              const isOk = j.status === "COMPLETED"
-              const isPartial = j.status === "PARTIAL_FAILURE"
-              const isFailed = j.status === "FAILED"
-              const statusColor = isOk ? "#16a34a" : isPartial ? "#f59e0b" : isFailed ? "#dc2626" : "#6366f1"
-              const statusLabel = isOk
-                ? t("syncActivity.status.completed")
-                : isPartial
-                ? t("syncActivity.status.partial")
-                : isFailed
-                ? t("syncActivity.status.failed")
-                : j.status
-              const pct = j.totalRecords > 0 ? Math.round((j.recordsSuccessful / j.totalRecords) * 100) : 100
-              const isLast = i === recentSyncJobs.length - 1
-              return (
-                <div key={j.id}
-                  className="px-5 py-3.5"
-                  style={{ borderBottom: isLast ? "none" : "1px solid var(--border)" }}>
-                  <div className="flex items-center justify-between mb-1.5">
-                    <div className="flex items-center gap-2">
-                      {isOk && <CheckCircle2 className="size-3.5" style={{ color: "#16a34a" }} />}
-                      {isPartial && <AlertCircle className="size-3.5" style={{ color: "#f59e0b" }} />}
-                      {isFailed && <XCircle className="size-3.5" style={{ color: "#dc2626" }} />}
-                      {!isOk && !isPartial && !isFailed && <Loader2 className="size-3.5 animate-spin" style={{ color: "#6366f1" }} />}
-                      <span className="text-[12px] font-semibold" style={{ color: "var(--foreground)" }}>
-                        {j.operation}
-                      </span>
-                      <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full"
-                        style={{ background: statusColor + "18", color: statusColor }}>
-                        {statusLabel}
-                      </span>
-                    </div>
-                    <span className="text-[11px]" style={{ color: "var(--foreground-subtle)" }}>
-                      {timeAgo(new Date(j.lastAttempt), timeAgoT)}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <div className="flex-1 h-1 rounded-full overflow-hidden" style={{ background: "var(--muted)" }}>
-                      <div className="h-full rounded-full"
-                        style={{ width: `${pct}%`, background: statusColor }} />
-                    </div>
-                    <span className="text-[10px] tabular-nums shrink-0" style={{ color: "var(--foreground-subtle)" }}>
-                      {j.recordsSuccessful}/{j.totalRecords}
-                    </span>
-                  </div>
-                </div>
-              )
-            })}
-          </div>
-        </div>
-      </SystemSection>
-
       {/* ── Stats Footer Strip (slim, 3 items) ────────────────────────────── */}
       <div className="grid grid-cols-3 gap-3">
         {([
           { label: t("statsFooter.teamMembers"),  value: totalUsers,               Icon: Users,  color: "#7c3aed", href: "/users" },
           { label: t("statsFooter.mediaFiles"),   value: totalMedia,               Icon: Image,  color: "#0ea5e9", href: "/media" },
-          { label: t("statsFooter.activePipes"),  value: connections + entities,   Icon: MapPin, color: "#16a34a", href: "/connections" },
+          { label: t("statsFooter.activePipes"),  value: connections,              Icon: MapPin, color: "#16a34a", href: "/connections" },
         ] as const).map(({ label, value, Icon, color, href }) => (
           <Link key={label} href={href}
             className="flex items-center gap-3 rounded-xl px-4 py-3 hover:shadow-sm transition-all"

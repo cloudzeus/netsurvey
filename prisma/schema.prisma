@@ -1,0 +1,731 @@
+// NetSurvey — Prisma Schema (MySQL 8)
+// CRM + site-survey platform for a network / installations / security company.
+// Run: npx prisma db push
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── RBAC ─────────────────────────────────────────────────────────────────────
+
+model RolePermission {
+  id        String   @id @default(cuid())
+  role      String   // ADMIN | OPERATOR | VIEWER
+  resource  String   // e.g. "customers" | "site-surveys" | "media"
+  canRead   Boolean  @default(false)
+  canAdd    Boolean  @default(false)
+  canEdit   Boolean  @default(false)
+  canDelete Boolean  @default(false)
+  updatedAt DateTime @updatedAt
+
+  @@unique([role, resource])
+  @@index([role])
+}
+
+// ─── App / Company Settings ───────────────────────────────────────────────────
+
+model AppSettings {
+  id          String   @id @default("singleton")
+  companyName String   @default("")
+  companyLogo String?  @db.Text
+  address     String?
+  city        String?
+  zip         String?
+  country     String?
+  phone       String?
+  email       String?
+  website     String?
+  taxId       String?
+  taxOffice   String?
+  updatedAt   DateTime @updatedAt
+}
+
+// ─── Media Library ────────────────────────────────────────────────────────────
+
+model MediaFolder {
+  id        String   @id @default(cuid())
+  name      String
+  parentId  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  parent   MediaFolder?  @relation("FolderTree", fields: [parentId], references: [id])
+  children MediaFolder[] @relation("FolderTree")
+  files    MediaFile[]
+
+  @@index([parentId])
+}
+
+model MediaFile {
+  id         String   @id @default(cuid())
+  name       String   // original filename
+  cdnUrl     String   @db.Text
+  mimeType   String
+  size       Int      // bytes (original size before conversion)
+  width      Int?
+  height     Int?
+  folderId   String?
+  uploadedBy String?
+  createdAt  DateTime @default(now())
+
+  folder MediaFolder? @relation(fields: [folderId], references: [id], onDelete: SetNull)
+
+  @@index([folderId])
+  @@index([mimeType])
+  @@index([createdAt])
+}
+
+// ─── Customers ────────────────────────────────────────────────────────────────
+// Company/customer records. AADE (ΑΑΔΕ) + GEMI (ΓΕΜΗ) lookup fills these by VAT.
+
+model Customer {
+  id          Int       @id @default(autoincrement())
+  trdr        Int?      @unique           // legacy external key (null = local-only)
+  code        String?   @db.VarChar(20)
+  name        String?   @db.VarChar(200)
+  afm         String?   @db.VarChar(20)
+  sotitle     String?   @db.VarChar(200)
+  isprosp     Int       @default(0)      @db.SmallInt  // 0 = customer | 1 = prospect
+  country     Int?
+  address     String?   @db.VarChar(200)
+  zip         String?   @db.VarChar(20)
+  district    String?   @db.VarChar(100)
+  city        String?   @db.VarChar(100)
+  area        String?   @db.VarChar(100)
+  latitude    Float?
+  longitude   Float?
+  phone01     String?   @db.VarChar(50)
+  phone02     String?   @db.VarChar(50)
+  jobtype     Int?
+  jobtypetrd  String?   @db.VarChar(100)
+  trdpgroup   Int?
+  webpage     String?   @db.VarChar(200)
+  email       String?   @db.VarChar(200)
+  emailacc    String?   @db.VarChar(200)
+  trdbusiness Int?
+  irsdata           String?   @db.VarChar(50)
+  consent           Boolean   @default(false)
+  prjcs             Int?
+  remark            String?   @db.Text
+  registrationDate  DateTime?
+  numberOfEmployees Int?
+  gemiCode          String?   @db.VarChar(50)
+
+  // ─── GEMI-sourced fields ──
+  nameEn          String?   @db.VarChar(200)
+  titleEn         String?   @db.VarChar(200)
+  legalForm       String?   @db.VarChar(150)
+  gemiStatus      String?   @db.VarChar(100)
+  gemiStatusDate  DateTime?
+  gemiOffice      String?   @db.VarChar(150)
+  prefecture      String?   @db.VarChar(100)
+  municipality    String?   @db.VarChar(100)
+  objective       String?   @db.Text
+  isBranch        Boolean?  @default(false)
+  gemiSnapshot    Json?
+  gemiSyncedAt    DateTime?
+
+  insdate           DateTime?
+  upddate           DateTime?
+
+  kads        CompanyKad[]
+  contacts    CustomerContact[]
+  branches    TrdBranch[]
+  files       File[]
+  siteSurveys SiteSurvey[]
+  capitals    CustomerCapital[]
+  persons     CustomerPerson[]
+  documents   CustomerDocument[]
+
+  @@index([trdr])
+  @@index([code])
+  @@index([afm])
+  @@index([upddate])
+  @@index([insdate])
+}
+
+// ─── Company KAD ─────────────────────────────────────────────────────────────
+// Κωδικοί Αριθμοί Δραστηριότητας linked to a Customer (from AADE).
+
+model CompanyKad {
+  id             Int      @id @default(autoincrement())
+  customerId     Int
+  kadCode        String   @db.VarChar(20)
+  kadDescription String   @db.VarChar(500)
+  kadType        String   @db.VarChar(5)   // "1" = ΚΥΡΙΑ, "2" = ΔΕΥΤΕΡΕΥΟΥΣΑ
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  customer Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+
+  @@unique([customerId, kadCode])
+  @@index([customerId])
+  @@index([kadCode])
+}
+
+// ─── Customer Branches ───────────────────────────────────────────────────────
+
+model TrdBranch {
+  id          Int      @id @default(autoincrement())
+  customerId  Int
+  trdbranch   Int?     @unique
+  code        String?  @db.VarChar(20)
+  name        String?  @db.VarChar(200)
+  country     Int?
+  irsdata     String?  @db.VarChar(50)
+  address     String?  @db.VarChar(200)
+  areas       String?  @db.VarChar(100)
+  district    String?  @db.VarChar(100)
+  zip         String?  @db.VarChar(20)
+  latitude    Float?
+  longitude   Float?
+  phone1      String?  @db.VarChar(50)
+  phone2      String?  @db.VarChar(50)
+  email       String?  @db.VarChar(200)
+  emailacc    String?  @db.VarChar(200)
+  jobtype     Int?
+  jobtypetrd  String?  @db.VarChar(100)
+  remarks     String?  @db.Text
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  customer Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+
+  @@index([customerId])
+  @@index([trdbranch])
+}
+
+// ─── Customer Capital (from GEMI) ────────────────────────────────────────────
+
+model CustomerCapital {
+  id            Int      @id @default(autoincrement())
+  customerId    Int
+  capitalStock  Decimal  @db.Decimal(18, 2)
+  currency      String   @db.VarChar(10)
+  ecsokefalaiikes Decimal? @db.Decimal(18, 2)
+  eggiitikes      Decimal? @db.Decimal(18, 2)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  customer Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+
+  @@index([customerId])
+}
+
+// ─── Customer Persons (from GEMI) ────────────────────────────────────────────
+
+model CustomerPerson {
+  id          Int      @id @default(autoincrement())
+  customerId  Int
+  fullName    String?  @db.VarChar(255)
+  role        String?  @db.VarChar(150)
+  afm         String?  @db.VarChar(20)
+  startDate   DateTime?
+  endDate     DateTime?
+  raw         Json?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  customer Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+
+  @@index([customerId])
+}
+
+// ─── Customer Documents (from GEMI) ──────────────────────────────────────────
+
+model CustomerDocument {
+  id            Int      @id @default(autoincrement())
+  customerId    Int
+  kind          String   @db.VarChar(20)    // "DECISION" | "PUBLICATION"
+  code          String?  @db.VarChar(50)
+  subject       String?  @db.VarChar(500)
+  summary       String?  @db.Text
+  decisionDate  DateTime?
+  announcedDate DateTime?
+  registratedDate DateTime?
+  status        String?  @db.VarChar(150)
+  downloadUrl   String?  @db.VarChar(500)
+  raw           Json?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  customer Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+
+  @@index([customerId])
+  @@index([customerId, kind])
+}
+
+// ─── Customer Contacts ────────────────────────────────────────────────────────
+
+model CustomerContact {
+  id         Int      @id @default(autoincrement())
+  customerId Int
+  name       String?  @db.VarChar(200)
+  position   String?  @db.VarChar(200)
+  email      String?  @db.VarChar(200)
+  phone      String?  @db.VarChar(50)
+  mobile     String?  @db.VarChar(50)
+  address    String?  @db.VarChar(200)
+  zip        String?  @db.VarChar(20)
+  city       String?  @db.VarChar(100)
+  country    String?  @db.VarChar(100)
+  remarks    String?  @db.Text
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  customer Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+
+  @@index([customerId])
+}
+
+// ─── Files ────────────────────────────────────────────────────────────────────
+// Unified file attachment model for customers and site surveys.
+
+model File {
+  id          Int      @id @default(autoincrement())
+  customerId  Int
+  surveyId    Int?
+  section     String?  @db.VarChar(100)
+  type        String?  @db.VarChar(100)
+  name        String   @db.VarChar(200)
+  cdnUrl      String   @db.Text
+  bunnyPath   String   @db.Text
+  mimeType    String   @db.VarChar(100)
+  size        Int
+  uploadedBy  String?  @db.VarChar(200)
+  createdAt   DateTime @default(now())
+
+  customer Customer    @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  survey   SiteSurvey? @relation(fields: [surveyId], references: [id], onDelete: SetNull)
+
+  @@index([customerId])
+  @@index([surveyId])
+  @@index([createdAt])
+}
+
+// ─── Auth.js v5 ───────────────────────────────────────────────────────────────
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  emailVerified DateTime?
+  image         String?   @db.Text
+  password      String?
+  role          String    @default("VIEWER") // ADMIN | OPERATOR | VIEWER
+  jobPosition   String?
+  phone         String?
+  mobile        String?
+  address       String?
+  city          String?
+  zip           String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  accounts             Account[]
+  sessions             Session[]
+  siteSurveys          SiteSurvey[]
+  proposalAssignments  ProposalAssignee[]
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// ─── Database Backups ─────────────────────────────────────────────────────────
+
+model DatabaseBackup {
+  id            String    @id @default(cuid())
+  filename      String
+  bunnyUrl      String?   @db.Text
+  bunnyPath     String?   @db.Text
+  fileSizeBytes BigInt?
+  status        String    @default("PENDING") // PENDING | COMPLETED | FAILED
+  notes         String?   @db.Text
+  createdAt     DateTime  @default(now())
+  completedAt   DateTime?
+  restoredAt    DateTime?
+
+  @@index([status])
+  @@index([createdAt])
+}
+
+// ─── Site Survey ──────────────────────────────────────────────────────────────
+
+model SiteSurvey {
+  id            Int      @id @default(autoincrement())
+  name          String   @db.VarChar(200)
+  description   String?  @db.Text
+  date          DateTime
+  customerId    Int
+  surveyorId    String
+  status        String   @default("DRAFT") // DRAFT | SCHEDULED | IN_PROGRESS | COMPLETED | CANCELLED
+  type          String   @default("SURVEY") // SURVEY | PROJECT
+
+  // Branches selected for this survey (stored as JSON array of TrdBranch ids)
+  branchIds     Json     @default("[]")
+
+  // Sections to cover (stored as JSON array of section keys)
+  sections      Json     @default("[]")
+
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  files             File[]
+  results           SurveyResult[]
+  resultHistory     SurveyResultHistory[]
+  clientRequirements ClientRequirement[]
+  proposal          SurveyProposal?
+  invitations       SurveyInvitation[]
+
+  customer  Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  surveyor  User     @relation(fields: [surveyorId], references: [id])
+
+  @@index([customerId])
+  @@index([surveyorId])
+  @@index([status])
+  @@index([date])
+}
+
+// ─── Survey Invitations (customer-facing questionnaire links) ─────────────────
+
+model SurveyInvitation {
+  id          Int       @id @default(autoincrement())
+  surveyId    Int
+  sectionKey  String    @db.VarChar(50)
+  token       String    @unique @db.VarChar(64)
+  email       String    @db.VarChar(300)
+  expiresAt   DateTime
+  completedAt DateTime?
+  createdAt   DateTime  @default(now())
+
+  survey SiteSurvey @relation(fields: [surveyId], references: [id], onDelete: Cascade)
+
+  @@index([token])
+  @@index([surveyId])
+}
+
+// ─── Survey Question Library (Master Template) ────────────────────────────────
+
+model SurveyQuestion {
+  id            Int           @id @default(autoincrement())
+  section       SurveySection
+  label         String        @db.VarChar(300)
+  key           String        @unique @db.VarChar(100)
+  type          QuestionType
+  optionsSource String?       @db.VarChar(100)
+  options       Json?
+  order         Int           @default(0)
+  isActive      Boolean       @default(true)
+
+  results SurveyResult[]
+  history SurveyResultHistory[]
+
+  @@index([section])
+  @@index([order])
+}
+
+// ─── Survey Results (Per-survey captured data) ────────────────────────────────
+
+model SurveyResult {
+  id          Int    @id @default(autoincrement())
+  surveyId    Int
+  questionId  Int
+  answerValue String? @db.Text
+
+  survey   SiteSurvey    @relation(fields: [surveyId],   references: [id], onDelete: Cascade)
+  question SurveyQuestion @relation(fields: [questionId], references: [id])
+
+  @@unique([surveyId, questionId])
+  @@index([surveyId])
+  @@index([questionId])
+}
+
+// ─── Survey Result History (audit trail of all answer changes) ────────────────
+
+model SurveyResultHistory {
+  id            Int      @id @default(autoincrement())
+  surveyId      Int
+  questionId    Int
+  answerValue   String?  @db.Text
+  changedBy     String   @db.VarChar(300) // admin user id OR customer email
+  changedByType String   @db.VarChar(10)  // "ADMIN" | "CUSTOMER"
+  invitationId  Int?
+  createdAt     DateTime @default(now())
+
+  survey   SiteSurvey    @relation(fields: [surveyId],   references: [id], onDelete: Cascade)
+  question SurveyQuestion @relation(fields: [questionId], references: [id])
+
+  @@index([surveyId])
+  @@index([questionId])
+  @@index([invitationId])
+  @@index([createdAt])
+}
+
+// ─── Client Requirements (per-survey) ────────────────────────────────────────
+
+model ClientRequirement {
+  id           Int           @id @default(autoincrement())
+  surveyId     Int
+  section      SurveySection
+  source       String        @default("CUSTOMER") @db.VarChar(10) // CUSTOMER | COMPANY
+  title        String        @db.VarChar(300)
+  description  String?       @db.Text
+  fileUrl      String?       @db.Text
+  filePath     String?       @db.Text
+  fileName     String?       @db.VarChar(200)
+  fileMimeType String?       @db.VarChar(100)
+  fileSize     Int?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  survey            SiteSurvey @relation(fields: [surveyId], references: [id], onDelete: Cascade)
+  proposalResponses ProposalRequirementResponse[]
+
+  @@index([surveyId])
+  @@index([section])
+}
+
+// ─── Survey Proposals ─────────────────────────────────────────────────────────
+
+model SurveyProposal {
+  id          Int      @id @default(autoincrement())
+  surveyId    Int      @unique
+  title       String   @db.VarChar(300)
+  description String?  @db.LongText
+  status      String   @default("DRAFT") // DRAFT | SENT | ACCEPTED | REJECTED
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  survey    SiteSurvey                   @relation(fields: [surveyId], references: [id], onDelete: Cascade)
+  responses ProposalRequirementResponse[]
+  assignees ProposalAssignee[]
+
+  @@index([surveyId])
+}
+
+model ProposalRequirementResponse {
+  id            Int      @id @default(autoincrement())
+  proposalId    Int
+  requirementId Int
+  response      String?  @db.LongText
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  proposal    SurveyProposal    @relation(fields: [proposalId], references: [id], onDelete: Cascade)
+  requirement ClientRequirement @relation(fields: [requirementId], references: [id], onDelete: Cascade)
+
+  @@unique([proposalId, requirementId])
+  @@index([proposalId])
+  @@index([requirementId])
+}
+
+model ProposalAssignee {
+  id         Int      @id @default(autoincrement())
+  proposalId Int
+  userId     String
+  createdAt  DateTime @default(now())
+
+  proposal SurveyProposal @relation(fields: [proposalId], references: [id], onDelete: Cascade)
+  user     User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([proposalId, userId])
+  @@index([proposalId])
+}
+
+enum SurveySection {
+  SOFTWARE
+  WEB_ECOMMERCE
+  IOT_AI
+  HARDWARE_NETWORK
+  COMPLIANCE
+  VOIP
+}
+
+enum QuestionType {
+  TEXT
+  BOOLEAN
+  NUMBER
+  DROPDOWN
+  MULTI_SELECT
+  DEVICE_LIST
+}
+
+// ─── Master Options ───────────────────────────────────────────────────────────
+
+enum MasterCategory {
+  NETWORKING
+  SECURITY
+  COMPUTING
+  STORAGE
+  IOT
+  POWER
+  VOIP
+}
+
+enum SoftwareType {
+  ERP
+  CRM
+  WMS
+  RETAIL
+  MOBILE_SFA
+  E_INVOICING
+  E_COMMERCE
+  HR_PAYROLL
+  BI_ANALYTICS
+  CYBERSECURITY
+  PRODUCTIVITY
+  BACKUP
+  AI_TOOL
+}
+
+model Brand {
+  id         Int            @id @default(autoincrement())
+  name       String         @unique @db.VarChar(120)
+  categories Json           @default("[]") // MasterCategory[]
+  isCommon   Boolean        @default(true)
+
+  products   BrandProduct[]
+}
+
+model BrandProduct {
+  id          Int     @id @default(autoincrement())
+  brandId     Int
+  modelName   String  @db.VarChar(200)
+  description String? @db.Text
+  category    String? @db.VarChar(100)
+  isActive    Boolean @default(true)
+
+  brand       Brand   @relation(fields: [brandId], references: [id], onDelete: Cascade)
+
+  @@unique([brandId, modelName])
+  @@index([brandId])
+  @@index([category])
+}
+
+model AssetType {
+  id       Int            @id @default(autoincrement())
+  name     String         @unique @db.VarChar(120)
+  category MasterCategory
+
+  @@index([category])
+}
+
+model SoftwareVendor {
+  id       Int               @id @default(autoincrement())
+  name     String            @unique @db.VarChar(120)
+  products SoftwareProduct[]
+}
+
+model SoftwareProduct {
+  id       Int            @id @default(autoincrement())
+  name     String         @unique @db.VarChar(160)
+  type     SoftwareType
+  vendorId Int
+
+  vendor   SoftwareVendor @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+
+  @@index([vendorId])
+  @@index([type])
+}
+
+// ─── Web & Digital Presence ───────────────────────────────────────────────────
+
+enum WebCategory {
+  CMS
+  ECOMMERCE
+  HEADLESS_CMS
+  LANDING_PAGE_BUILDER
+}
+
+enum DigitalToolType {
+  ANALYTICS
+  SEO_SUITE
+  ADS_PLATFORM
+  HEATMAP_UX
+  MARKETING_AUTOMATION
+}
+
+model WebPlatform {
+  id       Int         @id @default(autoincrement())
+  name     String      @unique @db.VarChar(120)
+  category WebCategory
+  isSaaS   Boolean     @default(true)
+
+  @@index([category])
+}
+
+model DigitalTool {
+  id   Int             @id @default(autoincrement())
+  name String          @unique @db.VarChar(120)
+  type DigitalToolType
+
+  @@index([type])
+}
+
+// ─── IoT & Computer Vision ────────────────────────────────────────────────────
+
+enum IotTech {
+  LORAWAN
+  AI_VISION
+  WIFI_HALOW
+  FIVE_G
+}
+
+model IotCategory {
+  id       Int          @id @default(autoincrement())
+  name     String       @unique @db.VarChar(120)
+  products IotProduct[]
+}
+
+model IotProduct {
+  id          Int         @id @default(autoincrement())
+  modelName   String      @unique @db.VarChar(120)
+  description String?     @db.VarChar(255)
+  technology  IotTech     @default(LORAWAN)
+  categoryId  Int
+
+  category    IotCategory @relation(fields: [categoryId], references: [id])
+
+  @@index([categoryId])
+  @@index([technology])
+}

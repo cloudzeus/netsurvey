@@ -1,0 +1,776 @@
+{
+  "common": {
+    "language": "Γλώσσα",
+    "greek": "Ελληνικά",
+    "english": "English",
+    "close": "Κλείσιμο",
+    "save": "Αποθήκευση",
+    "delete": "Διαγραφή",
+    "edit": "Επεξεργασία",
+    "add": "Προσθήκη",
+    "cancel": "Ακύρωση",
+    "loading": "Φόρτωση...",
+    "error": "Σφάλμα",
+    "success": "Επιτυχία"
+  },
+  "navigation": {
+    "groups": {
+      "platform": "Πλατφόρμα",
+      "orchestration": "Ενορχήστρωση",
+      "siteSurvey": "Έρευνα Θέσης",
+      "masterOptions": "Κύριες Επιλογές",
+      "tools": "Εργαλεία",
+      "usersManagement": "Διαχείριση Χρηστών",
+      "liveRecords": "Ζωντανές Εγγραφές",
+      "settings": "Ρυθμίσεις"
+    },
+    "items": {
+      "overview": "Επισκόπηση",
+      "connections": "Συνδέσεις",
+      "entities": "Οντότητες",
+      "mappings": "Αντιστοιχίσεις",
+      "records": "Εγγραφές",
+      "jobs": "Εργασίες",
+      "monitoring": "Παρακολούθηση",
+      "allSurveys": "Όλες οι Έρευνες",
+      "audit": "Audit Συμμόρφωσης",
+      "projects": "Έργα",
+      "customers": "Πελάτες",
+      "brands": "Μάρκες",
+      "assetTypes": "Τύποι Εξοπλισμού",
+      "softwareVendors": "Προμηθευτές Λογισμικού",
+      "softwareProducts": "Προϊόντα Λογισμικού",
+      "webPlatforms": "Πλατφόρμες Web",
+      "digitalTools": "Ψηφιακά Εργαλεία",
+      "iotCategories": "Κατηγορίες IoT",
+      "iotProducts": "Προϊόντα IoT",
+      "surveyQuestions": "Ερωτήσεις Έρευνας",
+      "vatLookup": "Αναζήτηση ΦΠΑ AADE",
+      "media": "Βιβλιοθήκη Πολυμέσων",
+      "import": "Εισαγωγή Excel",
+      "xmlFeeds": "XML Feeds",
+      "backups": "Αντίγραφα Ασφαλείας ΒΔ",
+      "users": "Χρήστες",
+      "roles": "Ρόλοι",
+      "settings": "Ρυθμίσεις",
+      "translations": "Μεταφράσεις"
+    },
+    "actions": {
+      "license": "Άδεια Χρήσης",
+      "signOut": "Αποσύνδεση",
+      "changeLanguage": "Αλλαγή Γλώσσας",
+      "collapseSidebar": "Σύμπτυξη πλαϊνής μπάρας",
+      "expandSidebar": "Επέκταση πλαϊνής μπάρας"
+    }
+  },
+  "survey": {
+    "title": "Έρευνες Θέσης",
+    "description": "Έρευνες θέσης και αξιολογήσεις σε ιστοσελίδες πελατών"
+  },
+  "projects": {
+    "title": "Έργα",
+    "description": "Έργα χωρίς έρευνα θέσης — απαιτήσεις, προτάσεις και πρόταση",
+    "newProject": "Νέο Έργο",
+    "editProject": "Επεξεργασία Έργου",
+    "deleteConfirm": "Διαγραφή αυτού του έργου;",
+    "noProjects": "Δεν υπάρχουν έργα",
+    "statuses": {
+      "DRAFT": "Προχείρο",
+      "IN_PROGRESS": "Σε εξέλιξη",
+      "COMPLETED": "Ολοκληρώθηκε",
+      "CANCELLED": "Ακυρώθηκε"
+    },
+    "sections": {
+      "hardware_network": "Υποδομή & Δίκτυα",
+      "software": "Λογισμικό",
+      "web_ecommerce": "Web & E-commerce",
+      "compliance": "Συμμόρφωση",
+      "iot_ai": "IoT & AI"
+    },
+    "fields": {
+      "name": "Όνομα Έργου",
+      "customer": "Πελάτης",
+      "description": "Περιγραφή",
+      "sections": "Ενότητες",
+      "status": "Κατάσταση"
+    },
+    "columns": {
+      "name": "Έργο",
+      "customer": "Πελάτης",
+      "sections": "Ενότητες",
+      "status": "Κατάσταση",
+      "requirements": "Απαιτήσεις",
+      "createdAt": "Δημιουργήθηκε"
+    },
+    "actions": {
+      "edit": "Επεξεργασία",
+      "delete": "Διαγραφή",
+      "aiAnalysis": "AI Ανάλυση",
+      "proposal": "Πρόταση",
+      "requirements": "Απαιτήσεις"
+    }
+  },
+  "translationsPage": {
+    "title": "Διαχείριση Μεταφράσεων",
+    "subtitle": "Επεξεργαστείτε τα κείμενα της εφαρμογής. Χρησιμοποιήστε το DeepSeek για αυτόματη μετάφραση.",
+    "searchPlaceholder": "Αναζήτηση κλειδιού ή περιεχομένου…",
+    "missingOnly": "Μόνο ελλιπή",
+    "translateAllMissing": "Μετάφραση όλων των ελλιπών (EN → EL)",
+    "saveChanges": "Αποθήκευση ({count})",
+    "translateFrom": "Μετάφραση από {from}",
+    "noSourceText": "Δεν υπάρχει κείμενο πηγής για μετάφραση",
+    "noResults": "Δεν βρέθηκαν κλειδιά",
+    "showing": "Εμφάνιση {filtered} από {total} κλειδιά",
+    "saved": "Αποθηκεύτηκαν {count} αλλαγές",
+    "bulkDone": "Μεταφράστηκαν {count} καταχωρήσεις",
+    "bulkErrorAt": "Σφάλμα στο {path}: {error}",
+    "colKey": "Κλειδί",
+    "locale": {
+      "el": "Ελληνικά",
+      "en": "English"
+    }
+  },
+  "siteSurveysTable": {
+    "columns": {
+      "name": "Έρευνα",
+      "customer": "Πελάτης",
+      "date": "Ημερομηνία",
+      "surveyor": "Αξιολογητής",
+      "sections": "Ενότητες",
+      "status": "Κατάσταση",
+      "createdAt": "Δημιουργήθηκε"
+    },
+    "search": "Αναζήτηση ερευνών, πελατών, αξιολογητών…",
+    "actions": {
+      "new": "Νέα Έρευνα",
+      "edit": "Επεξεργασία",
+      "delete": "Διαγραφή",
+      "viewReport": "Προβολή Αναφοράς",
+      "proposal": "Πρόταση",
+      "uploadFiles": "Μεταφόρτωση Αρχείων",
+      "sendMail": "Αποστολή Email",
+      "aiAnalysis": "Ανάλυση AI",
+      "columns": "Στήλες",
+      "locked": "κλειδωμένο",
+      "clear": "Εκκαθάριση",
+      "selected": "{count} επιλεγμένα",
+      "rowsPerPage": "Γραμμές ανά σελίδα",
+      "rowsRange": "{from}–{to} από {total}",
+      "zeroSurveys": "0 έρευνες"
+    },
+    "status": {
+      "draft": "Πρόχειρο",
+      "scheduled": "Προγραμματισμένο",
+      "in_progress": "Σε Εξέλιξη",
+      "completed": "Ολοκληρώθηκε",
+      "cancelled": "Ακυρώθηκε"
+    },
+    "sections": {
+      "hardware_network": "Υλικό & Δίκτυο",
+      "software": "Λογισμικό",
+      "web_ecommerce": "Web & E-commerce",
+      "compliance": "Συμμόρφωση",
+      "iot_ai": "IoT & AI"
+    },
+    "tabs": {
+      "details": "Λεπτομέρειες",
+      "sections": "Ενότητες ({count})",
+      "branches": "Υποκαταστήματα ({count})",
+      "files": "Αρχεία",
+      "filesWithCount": "Αρχεία ({count})",
+      "requirements": "Απαιτήσεις",
+      "proposal": "Πρόταση",
+      "results": "Αποτελέσματα",
+      "history": "Ιστορικό"
+    },
+    "detailsTab": {
+      "description": "Περιγραφή",
+      "customer": "Πελάτης",
+      "surveyor": "Αξιολογητής",
+      "date": "Ημερομηνία",
+      "status": "Κατάσταση",
+      "lastUpdated": "Τελευταία Ενημέρωση"
+    },
+    "sectionsTab": {
+      "empty": "Δεν έχουν επιλεγεί ενότητες.",
+      "fillOut": "Συμπλήρωση",
+      "sendToCustomer": "Αποστολή στον πελάτη",
+      "removeSection": "Αφαίρεση ενότητας"
+    },
+    "branchesTab": {
+      "empty": "Όλα τα υποκαταστήματα / Κεντρικά — δεν έχουν επιλεγεί συγκεκριμένα υποκαταστήματα.",
+      "selected": "{count} υποκαταστήματα επιλεγμένα",
+      "selectedSingular": "{count} υποκατάστημα επιλεγμένο",
+      "branchPrefix": "Υποκ."
+    },
+    "filesTab": {
+      "loading": "Φόρτωση αρχείων…",
+      "empty": "Δεν έχουν μεταφορτωθεί αρχεία.",
+      "download": "Λήψη",
+      "delete": "Διαγραφή",
+      "upload": "Μεταφόρτωση αρχείου",
+      "uploadTitle": "Μεταφόρτωση Αρχείων Έρευνας"
+    },
+    "requirementsTab": {
+      "loading": "Φόρτωση απαιτήσεων…",
+      "emptyTitle": "Δεν υπάρχουν απαιτήσεις ακόμη",
+      "emptyHint": "Προσθέστε απαιτήσεις πελάτη ανά ενότητα",
+      "add": "Προσθήκη απαίτησης",
+      "editTitle": "Επεξεργασία Απαίτησης",
+      "newTitle": "Νέα Απαίτηση",
+      "sectionLabel": "Ενότητα",
+      "titleLabel": "Τίτλος",
+      "titlePlaceholder": "Τίτλος απαίτησης…",
+      "descriptionLabel": "Περιγραφή",
+      "descriptionPlaceholder": "Προαιρετική περιγραφή — ή χρησιμοποιήστε AI για αυτόματη δημιουργία στα Ελληνικά…",
+      "enterTitleFirst": "Εισάγετε πρώτα έναν τίτλο",
+      "generateWithAi": "Δημιουργία με AI",
+      "generating": "Δημιουργία…",
+      "generatingDescription": "Δημιουργία περιγραφής…",
+      "attachment": "Συνημμένο",
+      "replaceBelow": "Αντικατάσταση παρακάτω",
+      "chooseFile": "Επιλογή αρχείου",
+      "saving": "Αποθήκευση αλλαγών",
+      "adding": "Προσθήκη απαίτησης",
+      "edit": "Επεξεργασία",
+      "delete": "Διαγραφή",
+      "cancel": "Ακύρωση"
+    },
+    "proposalTab": {
+      "title": "Πρόταση",
+      "subtitle": "Δημιουργήστε ή επεξεργαστείτε την πρόταση για αυτήν την έρευνα",
+      "open": "Άνοιγμα Πρότασης"
+    },
+    "resultsTab": {
+      "loading": "Φόρτωση αποτελεσμάτων έρευνας…",
+      "noneTitle": "Δεν υπάρχουν διαθέσιμα αποτελέσματα",
+      "noneSubtitle": "Η έρευνα δεν έχει ολοκληρωθεί ακόμη",
+      "filledByCustomer": "Συμπληρώθηκε από τον Πελάτη",
+      "filledByAdmin": "Συμπληρώθηκε από Διαχειριστή",
+      "answered": "{answered}/{total} απαντημένες",
+      "noAnswer": "Χωρίς απάντηση",
+      "noDevicesRecorded": "Δεν καταχωρήθηκαν συσκευές",
+      "devices": "{count} συσκευές",
+      "devicesSingular": "{count} συσκευή",
+      "yes": "Ναι",
+      "no": "Όχι",
+      "brandModel": "Μάρκα / Μοντέλο",
+      "serial": "Σειριακός #",
+      "location": "Τοποθεσία",
+      "ip": "Διεύθυνση IP"
+    },
+    "historyTab": {
+      "loading": "Φόρτωση ιστορικού…",
+      "empty": "Δεν έχουν καταγραφεί αλλαγές ακόμη.",
+      "customer": "Πελάτης",
+      "admin": "Διαχειριστής",
+      "cleared": "εκκαθαρίστηκε"
+    },
+    "invitation": {
+      "customerSubmitted": "Υποβλήθηκε από πελάτη",
+      "awaitingResponse": "Αναμονή απάντησης",
+      "submittedBy": "Υποβλήθηκε από",
+      "linkSentTo": "Αποστολή συνδέσμου σε",
+      "expires": "λήγει",
+      "customerSubmittedTitle": "Ο πελάτης υπέβαλε αυτήν την ενότητα"
+    },
+    "empty": {
+      "noSurveys": "Δεν βρέθηκαν έρευνες"
+    }
+  },
+  "dashboard": {
+    "greeting": {
+      "morning": "Καλημέρα",
+      "afternoon": "Καλησπέρα",
+      "evening": "Καλό απόγευμα"
+    },
+    "subtitle": "{surveys} έρευνες · {customers} πελάτες · {users} μέλη ομάδας",
+    "cta": {
+      "newSurvey": "Νέα Έρευνα",
+      "customers": "Πελάτες"
+    },
+    "kpi": {
+      "customers": "Πελάτες",
+      "surveys": "Έρευνες Θέσης",
+      "proposals": "Προτάσεις",
+      "surveysSubtitle": "{count} ολοκληρωμένες",
+      "customersSubtitle": "+{count} αυτόν τον μήνα",
+      "proposalsSubtitle": "{accepted} αποδεκτές · {sent} σε αναμονή",
+      "winRate": "{rate}% κερδισμένες",
+      "activeBadge": "{count} ενεργές",
+      "deltaBadge": "{delta}% MoM"
+    },
+    "alert": {
+      "failedDeliveries": "{count} αποτυχημένες αποστολές απαιτούν προσοχή — εγγραφές pipeline δεν ήταν δυνατό να παραδοθούν.",
+      "review": "Έλεγχος"
+    },
+    "pipeline": {
+      "title": "Ροή Ερευνών",
+      "subtitle": "Κατανομή κατάστασης σε {total} έρευνες",
+      "viewAll": "Όλες",
+      "empty": "Δεν υπάρχουν έρευνες ακόμη",
+      "createFirst": "Δημιουργία πρώτης έρευνας"
+    },
+    "proposals": {
+      "title": "Προτάσεις",
+      "totalCount": "{count} σύνολο",
+      "winRate": "Ποσοστό Επιτυχίας",
+      "empty": "Δεν υπάρχουν προτάσεις ακόμη"
+    },
+    "recentSurveys": {
+      "title": "Πρόσφατες Έρευνες",
+      "subtitle": "Τελευταίες αξιολογήσεις πεδίου",
+      "viewAll": "Όλες",
+      "empty": "Δεν υπάρχουν έρευνες ακόμη"
+    },
+    "topCustomers": {
+      "title": "Κορυφαίοι Πελάτες",
+      "subtitle": "Με βάση τον αριθμό ερευνών",
+      "empty": "Δεν υπάρχουν δεδομένα ακόμη"
+    },
+    "recentProposals": {
+      "title": "Πρόσφατες Προτάσεις",
+      "subtitle": "Τελευταίες δημιουργημένες προτάσεις",
+      "viewAll": "Όλες",
+      "empty": "Δεν υπάρχουν προτάσεις ακόμη"
+    },
+    "quickAccess": {
+      "title": "Γρήγορη Πρόσβαση",
+      "newSurvey": "Νέα Έρευνα",
+      "customers": "Πελάτες",
+      "vatLookup": "Αναζήτηση ΦΠΑ/ΓΕΜΗ",
+      "media": "Βιβλιοθήκη Πολυμέσων",
+      "surveyQuestions": "Ερωτήσεις Έρευνας",
+      "import": "Εισαγωγή Excel"
+    },
+    "systemSection": {
+      "title": "Σύστημα & Ολοκλήρωση",
+      "subtitle": "Διαγνωστικά πλατφόρμας",
+      "expand": "Εμφάνιση",
+      "collapse": "Απόκρυψη"
+    },
+    "jobs": {
+      "title": "Εργασίες Pipeline",
+      "subtitle": "{count} ολοκληρώθηκαν σήμερα",
+      "viewAll": "Προβολή όλων",
+      "records": "{count} εγγραφές",
+      "empty": "Δεν υπάρχουν εργασίες"
+    },
+    "pipelineMetrics": {
+      "title": "Ολοκλήρωση Pipeline",
+      "connections": "Συνδέσεις",
+      "entities": "Οντότητες",
+      "pendingRecords": "Εκκρεμείς εγγραφές",
+      "failedDeliveries": "Αποτυχημένες αποστολές"
+    },
+    "systemStatus": {
+      "title": "Κατάσταση Συστήματος",
+      "subtitle": "Υγεία υποσυστημάτων με μια ματιά",
+      "allHealthy": "Όλα τα συστήματα λειτουργούν",
+      "attention": "Απαιτείται προσοχή",
+      "dlq": "Εκκρεμή DLQ",
+      "lastBackup": "Τελευταίο Αντίγραφο",
+      "never": "Ποτέ",
+      "activeFeeds": "Ενεργά XML Feeds",
+      "syncFailures": "Αποτυχίες Συγχρονισμού Σήμερα"
+    },
+    "syncActivity": {
+      "title": "Δραστηριότητα Συγχρονισμού",
+      "subtitle": "Πρόσφατες εργασίες ERP Softone",
+      "configure": "Διαμόρφωση",
+      "empty": "Δεν υπάρχουν εργασίες συγχρονισμού",
+      "status": {
+        "completed": "Ολοκληρώθηκε",
+        "partial": "Μερική",
+        "failed": "Απέτυχε"
+      }
+    },
+    "timeline": {
+      "title": "Χρονολόγιο Δραστηριοτήτων",
+      "subtitle": "Πρόσφατα γεγονότα στην πλατφόρμα",
+      "surveyType": "Έρευνα · {customer}",
+      "proposalType": "Πρόταση · {customer}",
+      "jobType": "Εργασία Pipeline · {trigger} · {records} εγγραφές"
+    },
+    "statsFooter": {
+      "teamMembers": "Μέλη Ομάδας",
+      "mediaFiles": "Αρχεία Πολυμέσων",
+      "activePipes": "Ενεργές Συνδέσεις"
+    },
+    "timeAgo": {
+      "justNow": "μόλις τώρα",
+      "minutes": "{count}λ πριν",
+      "hours": "{count}ω πριν",
+      "yesterday": "χθες",
+      "days": "{count}η πριν"
+    },
+    "surveyStatus": {
+      "draft": "Πρόχειρο",
+      "scheduled": "Προγραμματισμένο",
+      "in_progress": "Σε Εξέλιξη",
+      "completed": "Ολοκληρώθηκε",
+      "cancelled": "Ακυρώθηκε"
+    },
+    "proposalStatus": {
+      "draft": "Πρόχειρη",
+      "sent": "Στάλθηκε",
+      "accepted": "Αποδεκτή",
+      "rejected": "Απορρίφθηκε"
+    }
+  },
+  "loginPage": {
+    "tagline": "Επαγγελματική Έκδοση",
+    "headline1": "Έρευνα πιο έξυπνα,",
+    "headline2": "παράδοση πιο γρήγορα.",
+    "description": "Η ολοκληρωμένη πλατφόρμα για επαγγελματικές ομάδες έρευνας θέσης.",
+    "feature1": "Ακριβής διαχείριση ερευνών θέσης",
+    "feature2": "Αυτόματη δημιουργία προτάσεων",
+    "feature3": "Πρόσβαση βάσει ρόλου & ιστορικό",
+    "welcomeBack": "Καλώς ήλθατε ξανά",
+    "subtitle": "Συνδεθείτε στον χώρο εργασίας σας",
+    "noAccess": "Χρειάζεστε πρόσβαση;",
+    "contactAdmin": "Επικοινωνήστε με τον διαχειριστή",
+    "microsoftSignIn": "Σύνδεση με Microsoft 365",
+    "or": "ή",
+    "errorNotImportedTitle": "Δεν έχετε πρόσβαση",
+    "errorNotImportedBody": "Ο λογαριασμός σας Microsoft δεν έχει εισαχθεί. Επικοινωνήστε με τον διαχειριστή.",
+    "errorNoEmailTitle": "Λείπει το email",
+    "errorNoEmailBody": "Ο λογαριασμός Microsoft δεν επέστρεψε διεύθυνση email."
+  },
+  "loginForm": {
+    "invalidCredentials": "Λάθος email ή κωδικός. Δοκιμάστε ξανά.",
+    "emailLabel": "Διεύθυνση email",
+    "emailPlaceholder": "you@company.com",
+    "passwordLabel": "Κωδικός",
+    "showPassword": "Εμφάνιση κωδικού",
+    "hidePassword": "Απόκρυψη κωδικού",
+    "signIn": "Σύνδεση →",
+    "signingIn": "Σύνδεση…"
+  },
+  "customersPage": {
+    "title": "Πελάτες",
+    "subtitle": "Διαχείριση πελατών συγχρονισμένων με Softone ERP"
+  },
+  "customerDialog": {
+    "newTitle": "Νέος πελάτης",
+    "editTitle": "Επεξεργασία πελάτη",
+    "trdrLabel": "TRDR: {trdr}",
+    "trdrLocalOnly": "τοπικό μόνο",
+    "fillAndSave": "Συμπληρώστε τα στοιχεία και αποθηκεύστε",
+    "tabGeneral": "Γενικά",
+    "tabDetails": "Λεπτομέρειες",
+    "typeLabel": "Τύπος",
+    "typeCustomer": "Πελάτης",
+    "typeProspect": "Υποψήφιος",
+    "sectionIdentity": "Ταυτότητα",
+    "sectionAddress": "Διεύθυνση",
+    "sectionContact": "Επικοινωνία",
+    "sectionClassification": "Κατάταξη",
+    "sectionLocation": "Τοποθεσία",
+    "sectionOther": "Άλλα",
+    "fieldCode": "Κωδικός",
+    "fieldAfm": "ΑΦΜ",
+    "fieldSoTitle": "Επωνυμία SO",
+    "fieldAddress": "Διεύθυνση",
+    "fieldCity": "Πόλη",
+    "fieldZip": "ΤΚ",
+    "fieldDistrict": "Νομός",
+    "fieldArea": "Περιοχή",
+    "fieldCountry": "Χώρα",
+    "fieldPhone01": "Τηλέφωνο 1",
+    "fieldPhone02": "Τηλέφωνο 2",
+    "fieldEmail": "Email",
+    "fieldEmailAcc": "Email (λογιστήριο)",
+    "fieldWebpage": "Ιστοσελίδα",
+    "fieldJobType": "Είδος Εργασίας",
+    "fieldJobTypeTrd": "Είδος Εργασίας TRD",
+    "fieldTrdGroup": "Ομάδα TRD",
+    "fieldTrdBusiness": "Επιχείρηση TRD",
+    "fieldIrsData": "Δεδομένα ΔΟΥ",
+    "fieldPrjcs": "PRJCS",
+    "fieldRegistrationDate": "Ημερομηνία Εγγραφής",
+    "fieldEmployees": "Υπάλληλοι",
+    "fieldGemiCode": "Κωδικός ΓΕΜΗ",
+    "fieldLatitude": "Γεωγρ. Πλάτος",
+    "fieldLongitude": "Γεωγρ. Μήκος",
+    "fieldConsent": "Έχει δοθεί συγκατάθεση",
+    "fieldRemark": "Παρατήρηση",
+    "fieldName": "Όνομα *",
+    "namePlaceholder": "Επωνυμία ή όνομα πελάτη",
+    "selectCountry": "Επιλέξτε χώρα…",
+    "selectJobType": "Επιλέξτε είδος εργασίας…",
+    "selectGroup": "Επιλέξτε ομάδα…",
+    "selectBusiness": "Επιλέξτε επιχείρηση…",
+    "comboSearch": "Αναζήτηση…",
+    "comboNone": "— Κανένα",
+    "comboNoResults": "Κανένα αποτέλεσμα",
+    "geocodeBtn": "Λήψη συντεταγμένων από διεύθυνση",
+    "geocoding": "Εντοπισμός…",
+    "aadeBtn": "AADE",
+    "aadeLookupTitle": "Αναζήτηση στοιχείων από AADE",
+    "pushS1": "Αποστολή σε S1",
+    "pushing": "Αποστολή…",
+    "pushedSuccess": "Εστάλη στο Softone",
+    "nameRequired": "Το όνομα είναι υποχρεωτικό",
+    "saveChanges": "Αποθήκευση αλλαγών",
+    "creating": "Δημιουργία…",
+    "saving": "Αποθήκευση…",
+    "create": "Δημιουργία πελάτη",
+    "cancel": "Ακύρωση"
+  },
+  "auditPage": {
+    "title": "Αρχείο Ελέγχου",
+    "recordCount": "{count} εγγραφή",
+    "recordCountPlural": "{count} εγγραφές",
+    "filteredBy": "· φιλτράρισμα ανά {action}"
+  },
+  "auditTable": {
+    "colAction": "Ενέργεια",
+    "colRecordId": "ID Εγγραφής",
+    "colConfig": "Διαμόρφωση",
+    "colExecutedBy": "Εκτελέστηκε από",
+    "colWhen": "Πότε",
+    "noRecords": "Δεν υπάρχουν εγγραφές ελέγχου",
+    "showing": "{from}–{to} από {total}",
+    "page": "{page} / {total}"
+  },
+  "usersPage": {
+    "title": "Χρήστες",
+    "subtitle": "{count} χρήστης",
+    "subtitlePlural": "{count} χρήστες",
+    "importFromM365": "Εισαγωγή από Microsoft 365"
+  },
+  "usersTable": {
+    "colName": "Όνομα",
+    "colPosition": "Θέση",
+    "colRole": "Ρόλος",
+    "colPhone": "Τηλέφωνο",
+    "colMobile": "Κινητό",
+    "colAddress": "Διεύθυνση",
+    "colCity": "Πόλη",
+    "colZip": "ΤΚ",
+    "colCreated": "Δημιουργήθηκε",
+    "you": "εσείς",
+    "noUsers": "Δεν υπάρχουν χρήστες ακόμη. Προσθέστε τον πρώτο παραπάνω.",
+    "addUser": "Προσθήκη χρήστη",
+    "editUser": "Επεξεργασία χρήστη",
+    "copyEmail": "Αντιγραφή email",
+    "deleteUser": "Διαγραφή χρήστη",
+    "toggleColumns": "Εναλλαγή στηλών",
+    "locked": "κλειδωμένο",
+    "rowsPerPage": "Γραμμές ανά σελίδα",
+    "selected": "{count} επιλεγμένα",
+    "deleteSelected": "Διαγραφή επιλεγμένων",
+    "clear": "Εκκαθάριση",
+    "columns": "Στήλες",
+    "addUserTitle": "Προσθήκη νέου χρήστη",
+    "editUserTitle": "Επεξεργασία χρήστη",
+    "deleteUserTitle": "Διαγραφή χρήστη;",
+    "deleteUserBody": "Το {email} θα αφαιρεθεί οριστικά.",
+    "bulkDeleteTitle": "Διαγραφή {count} χρηστών;",
+    "bulkDeleteBody": "Η ενέργεια αυτή διαγράφει τους επιλεγμένους χρήστες οριστικά.",
+    "sectionAccount": "Λογαριασμός",
+    "sectionPassword": "Κωδικός",
+    "sectionContact": "Επικοινωνία",
+    "sectionAddress": "Διεύθυνση",
+    "sectionSecurity": "Ασφάλεια",
+    "fieldFullName": "Πλήρες όνομα",
+    "fieldRole": "Ρόλος",
+    "fieldEmail": "Email *",
+    "fieldPassword": "Κωδικός *",
+    "fieldPasswordNew": "Νέος κωδικός",
+    "fieldJobPosition": "Θέση εργασίας",
+    "fieldPhone": "Τηλέφωνο",
+    "fieldMobile": "Κινητό",
+    "fieldStreetAddress": "Οδός",
+    "fieldCity": "Πόλη",
+    "fieldZip": "ΤΚ / Ταχυδρομικός κώδικας",
+    "passwordHint": "Ο χρήστης μπορεί να αλλάξει τον κωδικό μετά την πρώτη σύνδεση.",
+    "passwordBlankKeep": "Αφήστε κενό για να διατηρηθεί ο τρέχων κωδικός",
+    "emailRequired": "Το email είναι υποχρεωτικό",
+    "passwordRequired": "Ο κωδικός είναι υποχρεωτικός",
+    "changePhoto": "Αλλαγή φωτογραφίας",
+    "uploadPhoto": "Μεταφόρτωση φωτογραφίας",
+    "removePhoto": "Αφαίρεση",
+    "photoFormats": "JPEG · PNG · WebP · GIF — μέγ. 5 MB",
+    "cancel": "Ακύρωση",
+    "createUser": "Δημιουργία χρήστη",
+    "saveChanges": "Αποθήκευση αλλαγών",
+    "delete": "Διαγραφή"
+  },
+  "brandsTable": {
+    "searchPlaceholder": "Αναζήτηση μαρκών…",
+    "addBrand": "Προσθήκη μάρκας",
+    "editBrand": "Επεξεργασία μάρκας",
+    "importProducts": "Εισαγωγή Προϊόντων",
+    "colName": "Όνομα",
+    "colCategories": "Κατηγορίες",
+    "colCommon": "Κοινό",
+    "nameRequired": "Το όνομα είναι υποχρεωτικό",
+    "categoryRequired": "Επιλέξτε τουλάχιστον μία κατηγορία",
+    "selectAtLeastOne": "Επιλέξτε τουλάχιστον μία",
+    "markAsCommon": "Σήμανση ως κοινή μάρκα",
+    "nameStar": "Όνομα *",
+    "categoriesStar": "Κατηγορίες *",
+    "noMatch": "Δεν βρέθηκαν μάρκες για την αναζήτησή σας",
+    "noItems": "Δεν υπάρχουν μάρκες ακόμη — προσθέστε μία παραπάνω",
+    "yes": "Ναι",
+    "no": "Όχι",
+    "edit": "Επεξεργασία",
+    "delete": "Διαγραφή",
+    "cancel": "Ακύρωση",
+    "create": "Δημιουργία",
+    "save": "Αποθήκευση",
+    "selected": "{count} επιλεγμένα",
+    "deleteSelected": "Διαγραφή επιλεγμένων",
+    "clear": "Εκκαθάριση",
+    "rowsPerPage": "Γραμμές ανά σελίδα",
+    "columns": "Στήλες",
+    "categoryNetworking": "Δικτύωση",
+    "categorySecurity": "Ασφάλεια",
+    "categoryComputing": "Υπολογιστικά",
+    "categoryStorage": "Αποθήκευση",
+    "categoryIot": "IoT",
+    "categoryPower": "Ισχύς",
+    "categoryVoip": "VoIP",
+    "namePlaceholder": "π.χ. Cisco",
+    "importTitle": "Εισαγωγή καταλόγου προϊόντων μάρκας από Excel"
+  },
+  "masterOptions": {
+    "brandsTitle": "Μάρκες",
+    "brandsSubtitle": "Διαχείριση μαρκών εξοπλισμού",
+    "assetTypesTitle": "Τύποι Εξοπλισμού",
+    "assetTypesSubtitle": "Διαχείριση τύπων εξοπλισμού",
+    "softwareVendorsTitle": "Προμηθευτές Λογισμικού",
+    "softwareVendorsSubtitle": "Διαχείριση προμηθευτών λογισμικού",
+    "softwareProductsTitle": "Προϊόντα Λογισμικού",
+    "softwareProductsSubtitle": "Διαχείριση προϊόντων λογισμικού",
+    "webPlatformsTitle": "Πλατφόρμες Web",
+    "webPlatformsSubtitle": "Διαχείριση πλατφορμών web",
+    "digitalToolsTitle": "Ψηφιακά Εργαλεία",
+    "digitalToolsSubtitle": "Διαχείριση ψηφιακών εργαλείων",
+    "iotCategoriesTitle": "Κατηγορίες IoT",
+    "iotCategoriesSubtitle": "Διαχείριση κατηγοριών IoT",
+    "iotProductsTitle": "Προϊόντα IoT",
+    "iotProductsSubtitle": "Διαχείριση προϊόντων IoT",
+    "surveyQuestionsTitle": "Ερωτήσεις Έρευνας",
+    "surveyQuestionsSubtitle": "Διαχείριση ερωτήσεων έρευνας"
+  },
+  "rolesPage": {
+    "title": "Ρόλοι & Δικαιώματα",
+    "subtitle": "Διαχείριση δικαιωμάτων πρόσβασης ανά ρόλο χρήστη",
+    "adminAlwaysFull": "Ο Admin έχει πάντα πλήρη πρόσβαση σε κάθε πόρο — δεν απαιτείται διαμόρφωση.",
+    "colResource": "Πόρος",
+    "colRead": "Ανάγνωση",
+    "colAdd": "Προσθήκη",
+    "colEdit": "Επεξεργασία",
+    "colDelete": "Διαγραφή",
+    "colAll": "Όλα",
+    "grantAll": "Παραχώρηση όλων",
+    "revokeAll": "Ανάκληση όλων",
+    "grant": "Παραχώρηση",
+    "revoke": "Ανάκληση",
+    "savedImmediately": "Οι αλλαγές αποθηκεύονται άμεσα. Τα δικαιώματα ισχύουν στην επόμενη φόρτωση σελίδας.",
+    "networkError": "Σφάλμα δικτύου — το δικαίωμα δεν αποθηκεύτηκε",
+    "failedToSave": "Αποτυχία αποθήκευσης δικαιώματος",
+    "adminRoleLabel": "Admin",
+    "roleOperator": "Operator",
+    "roleViewer": "Viewer"
+  },
+  "settingsPage": {
+    "title": "Ρυθμίσεις",
+    "subtitle": "Διαχείριση ρυθμίσεων πλατφόρμας"
+  },
+  "connectionPage": {
+    "title": "Συνδέσεις",
+    "subtitle": "Διαχείριση ενσωματώσεων"
+  },
+  "backupsPage": {
+    "title": "Αντίγραφα Ασφαλείας ΒΔ",
+    "subtitle": "Διαχείριση αντιγράφων ασφαλείας"
+  },
+  "jobsPage": {
+    "title": "Εργασίες Pipeline",
+    "subtitle": "Παρακολούθηση εργασιών συγχρονισμού"
+  },
+  "monitoringPage": {
+    "title": "Παρακολούθηση",
+    "subtitle": "Υγεία συγχρονισμού και αποτελέσματα"
+  },
+  "importPage": {
+    "title": "Εισαγωγή Excel",
+    "subtitle": "Εισαγωγή δεδομένων από αρχείο Excel"
+  },
+  "vatLookupPage": {
+    "title": "Αναζήτηση ΦΠΑ & ΓΕΜΗ",
+    "subtitle": "Αναζήτηση στοιχείων επιχείρησης"
+  },
+  "mediaPage": {
+    "title": "Βιβλιοθήκη Πολυμέσων",
+    "subtitle": "Διαχείριση αρχείων πολυμέσων"
+  },
+  "xmlFeedsPage": {
+    "title": "XML Feeds",
+    "subtitle": "Διαχείριση XML feeds"
+  },
+  "dlqPage": {
+    "title": "Dead Letter Queue",
+    "subtitle": "Εγγραφές που δεν παραδόθηκαν"
+  },
+  "entitiesPage": {
+    "title": "Οντότητες",
+    "subtitle": "Διαχείριση οντοτήτων δεδομένων"
+  },
+  "mappingsPage": {
+    "title": "Αντιστοιχίσεις",
+    "subtitle": "Διαμόρφωση αντιστοιχίσεων πεδίων"
+  },
+  "recordsPage": {
+    "title": "Εγγραφές",
+    "subtitle": "Ζωντανές εγγραφές"
+  },
+  "surveyWizard": {
+    "loading": "Φόρτωση ερωτήσεων…",
+    "loadError": "Αποτυχία φόρτωσης ερωτήσεων",
+    "noQuestions": "Δεν έχουν οριστεί ερωτήσεις για αυτήν την ενότητα ακόμη.",
+    "noQuestionsHint": "Προσθέστε ερωτήσεις στις Κύριες Επιλογές → Ερωτήσεις Έρευνας.",
+    "progress": "Πρόοδος",
+    "answered": "{answered} / {total} απαντημένες",
+    "saveAnswers": "Αποθήκευση απαντήσεων",
+    "savedSuccessfully": "Αποθηκεύτηκε με επιτυχία",
+    "saveFailed": "Αποτυχία αποθήκευσης ({status})",
+    "customerSubmittedTitle": "Ο πελάτης έχει ήδη υποβάλει αυτήν την ενότητα",
+    "customerSubmittedBody": "συμπλήρωσε αυτό το ερωτηματολόγιο. Οποιεσδήποτε αλλαγές αποθηκεύσετε εδώ θα αντικαταστήσουν τις απαντήσεις του και θα καταγραφούν στο ιστορικό.",
+    "devicesRecorded": "{count} συσκευές καταχωρήθηκαν",
+    "devicesRecordedSingular": "{count} συσκευή καταχωρήθηκε",
+    "boolean": {
+      "yes": "Ναι",
+      "no": "Όχι",
+      "clear": "Εκκαθάριση"
+    },
+    "dropdown": {
+      "placeholder": "— Επιλέξτε —"
+    },
+    "device": {
+      "brand": "Μάρκα",
+      "brandPlaceholder": "π.χ. Fortinet",
+      "model": "Μοντέλο",
+      "modelPlaceholder": "π.χ. FortiGate 100F",
+      "modelDisabledPlaceholder": "Επιλέξτε πρώτα μάρκα",
+      "serial": "Σειριακός #",
+      "serialPlaceholder": "π.χ. FG100F1234",
+      "location": "Τοποθεσία",
+      "locationPlaceholder": "π.χ. Server Room A",
+      "ip": "Διεύθυνση IP",
+      "ipPlaceholder": "π.χ. 192.168.1.1",
+      "cancel": "Ακύρωση",
+      "saveDevice": "Αποθήκευση συσκευής",
+      "addDevice": "Προσθήκη συσκευής",
+      "searching": "Αναζήτηση…",
+      "noBrands": "Δεν βρέθηκαν μάρκες",
+      "noModelsForBrand": "Δεν υπάρχουν μοντέλα για {brand} ακόμη",
+      "addBrand": "Προσθήκη «{name}» ως νέας μάρκας",
+      "addModel": "Προσθήκη «{name}» στη μάρκα {brand}"
+    }
+  }
+}

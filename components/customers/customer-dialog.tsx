@@ -127,10 +127,10 @@ function DateInput({ value, onChange }: { value: string | null; onChange: (v: st
 
 function Section({ title, children, color = "indigo" }: { title: string; children: React.ReactNode; color?: "indigo" | "violet" | "sky" | "emerald" }) {
   const accent: Record<string, string> = {
-    indigo: "border-indigo-500/50 text-indigo-400",
-    violet: "border-violet-500/50 text-violet-400",
-    sky:    "border-sky-500/50 text-sky-400",
-    emerald:"border-emerald-500/50 text-emerald-400",
+    indigo: "border-[var(--primary)] text-[var(--primary)]",
+    violet: "border-violet-500 text-violet-700",
+    sky:    "border-sky-500 text-sky-700",
+    emerald:"border-emerald-500 text-emerald-700",
   }
   return (
     <div className="rounded-xl border border-[var(--border)] bg-[var(--muted)]/50 p-4 space-y-3">
@@ -411,7 +411,7 @@ export function CustomerDialog({
                 className={cn(
                   "py-2.5 px-1 mr-6 text-sm font-semibold border-b-2 -mb-px transition-colors",
                   tab === t.key
-                    ? "border-indigo-500 text-[var(--foreground)]"
+                    ? "border-[var(--primary)] text-[var(--foreground)]"
                     : "border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                 )}
               >
@@ -427,14 +427,14 @@ export function CustomerDialog({
             {tab === "general" && (
               <>
                 {/* Name – prominent hero field */}
-                <div className="rounded-xl border-2 border-indigo-500/30 bg-indigo-500/5 px-4 pt-3 pb-4">
-                  <label className="block text-[10px] font-bold uppercase tracking-wider mb-1.5 text-indigo-400">Name *</label>
+                <div className="rounded-xl border-2 border-[var(--primary)]/30 bg-[var(--primary)]/5 px-4 pt-3 pb-4">
+                  <label className="block text-[10px] font-bold uppercase tracking-wider mb-1.5 text-[var(--primary)]">Name *</label>
                   <input
                     type="text"
                     value={form.name ?? ""}
                     onChange={(e) => set("name", e.target.value)}
                     placeholder="Company or customer name"
-                    className="w-full bg-transparent text-[12px] font-semibold text-[var(--foreground)] placeholder:text-indigo-300/40 focus:outline-none"
+                    className="w-full bg-transparent text-[12px] font-semibold text-[var(--foreground)] placeholder:text-[var(--foreground-subtle)] focus:outline-none"
                   />
                 </div>
 
@@ -448,8 +448,8 @@ export function CustomerDialog({
                       className={cn(
                         "flex-1 rounded-lg px-3 py-2 text-[12px] font-semibold border transition-all",
                         form.isprosp === 0
-                          ? "bg-indigo-500/15 border-indigo-500/40 text-indigo-400"
-                          : "border-[var(--border)] text-[var(--muted-foreground)] hover:border-indigo-500/30 hover:text-indigo-400/70"
+                          ? "bg-[var(--primary-light)] border-[var(--primary)] text-[var(--primary)]"
+                          : "border-[var(--border-strong)] text-[var(--muted-foreground)] hover:border-[var(--primary)]/40 hover:text-[var(--foreground)]"
                       )}
                     >
                       Customer
@@ -460,8 +460,8 @@ export function CustomerDialog({
                       className={cn(
                         "flex-1 rounded-lg px-3 py-2 text-[12px] font-semibold border transition-all",
                         form.isprosp === 1
-                          ? "bg-orange-500/15 border-orange-500/40 text-orange-400"
-                          : "border-[var(--border)] text-[var(--muted-foreground)] hover:border-orange-500/30 hover:text-orange-400/70"
+                          ? "bg-amber-50 border-amber-400 text-amber-700"
+                          : "border-[var(--border-strong)] text-[var(--muted-foreground)] hover:border-amber-400/60 hover:text-amber-700"
                       )}
                     >
                       Prospect
@@ -488,7 +488,7 @@ export function CustomerDialog({
                           onClick={handleAfmLookup}
                           disabled={!form.afm?.trim() || afmLooking}
                           title="Lookup company info from AADE"
-                          className="flex-shrink-0 flex items-center gap-1.5 rounded-lg border border-indigo-500/40 bg-indigo-500/10 px-2.5 text-[11px] font-semibold text-indigo-400 hover:bg-indigo-500/20 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                          className="flex-shrink-0 flex items-center gap-1.5 rounded-lg border border-[var(--primary)]/40 bg-[var(--primary-light)] px-2.5 text-[11px] font-semibold text-[var(--primary)] hover:bg-[var(--primary)]/15 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                         >
                           {afmLooking
                             ? <Loader2 className="size-3 animate-spin" />
@@ -497,7 +497,7 @@ export function CustomerDialog({
                         </button>
                       </div>
                       {afmError && (
-                        <p className="mt-1 text-[10px] text-red-400">{afmError}</p>
+                        <p className="mt-1 text-[10px] text-[var(--danger)]">{afmError}</p>
                       )}
                     </Field>
                     <Field label="SO Title" full>
@@ -616,13 +616,13 @@ export function CustomerDialog({
                     <Field label="Latitude">
                       <div className="relative">
                         <NumInput value={form.latitude} onChange={(v) => set("latitude", v)} placeholder="e.g. 37.9838" />
-                        {geocoding && <Loader2 className="absolute right-2.5 top-1/2 -translate-y-1/2 size-3 animate-spin text-sky-400" />}
+                        {geocoding && <Loader2 className="absolute right-2.5 top-1/2 -translate-y-1/2 size-3 animate-spin text-sky-600" />}
                       </div>
                     </Field>
                     <Field label="Longitude">
                       <div className="relative">
                         <NumInput value={form.longitude} onChange={(v) => set("longitude", v)} placeholder="e.g. 23.7275" />
-                        {geocoding && <Loader2 className="absolute right-2.5 top-1/2 -translate-y-1/2 size-3 animate-spin text-sky-400" />}
+                        {geocoding && <Loader2 className="absolute right-2.5 top-1/2 -translate-y-1/2 size-3 animate-spin text-sky-600" />}
                       </div>
                     </Field>
                   </div>
@@ -634,12 +634,12 @@ export function CustomerDialog({
                       postalCode: form.zip     || undefined,
                       city:       form.city    || undefined,
                     })}
-                    className="flex items-center gap-1.5 rounded-lg border border-sky-500/40 bg-sky-500/10 px-2.5 py-1.5 text-[11px] font-semibold text-sky-400 hover:bg-sky-500/20 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="flex items-center gap-1.5 rounded-lg border border-sky-500/50 bg-sky-50 px-2.5 py-1.5 text-[11px] font-semibold text-sky-700 hover:bg-sky-100 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     {geocoding ? <Loader2 className="size-3 animate-spin" /> : <MapPin className="size-3" />}
                     {geocoding ? "Locating…" : "Get coordinates from address"}
                   </button>
-                  {geocodeError && <p className="text-[10px] text-red-400">{geocodeError}</p>}
+                  {geocodeError && <p className="text-[10px] text-[var(--danger)]">{geocodeError}</p>}
                 </Section>
 
                 <Section title="Other" color="emerald">
@@ -650,8 +650,8 @@ export function CustomerDialog({
                       className={cn(
                         "flex items-center gap-2.5 rounded-lg px-3 py-2 text-[12px] font-medium border transition-all w-full",
                         form.consent
-                          ? "bg-emerald-500/15 border-emerald-500/40 text-emerald-400"
-                          : "border-[var(--border)] text-[var(--muted-foreground)] hover:border-emerald-500/30"
+                          ? "bg-emerald-50 border-emerald-500 text-emerald-700"
+                          : "border-[var(--border-strong)] text-[var(--muted-foreground)] hover:border-emerald-500/40"
                       )}
                     >
                       <div className={cn("size-4 rounded flex items-center justify-center border-2 transition-all flex-shrink-0",

@@ -246,7 +246,7 @@ export function BranchDialog({
           <div className="p-6 space-y-4">
 
             {/* Identity */}
-            <SectionBox accent="border-indigo-500/50 text-indigo-400" title="Identity">
+            <SectionBox accent="border-[var(--primary)] text-[var(--primary)]" title="Identity">
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 <Field label="Code">
                   <input type="text" value={form.code ?? ""} onChange={(e) => set("code", e.target.value)} placeholder="Branch code" className={inputBase} />
@@ -261,7 +261,7 @@ export function BranchDialog({
             </SectionBox>
 
             {/* Location */}
-            <SectionBox accent="border-emerald-500/50 text-emerald-400" title="Location">
+            <SectionBox accent="border-emerald-500 text-emerald-700" title="Location">
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 <Field label="Country">
                   <Combobox value={form.country} onChange={(v) => set("country", v)} items={countries} loading={false} placeholder="Select country…" />
@@ -288,7 +288,7 @@ export function BranchDialog({
             </SectionBox>
 
             {/* Contact */}
-            <SectionBox accent="border-sky-500/50 text-sky-400" title="Contact">
+            <SectionBox accent="border-sky-500 text-sky-700" title="Contact">
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 <Field label="Phone 1">
                   <input type="text" value={form.phone1 ?? ""} onChange={(e) => set("phone1", e.target.value)} placeholder="+30 210…" className={inputBase} />
@@ -306,7 +306,7 @@ export function BranchDialog({
             </SectionBox>
 
             {/* Classification */}
-            <SectionBox accent="border-violet-500/50 text-violet-400" title="Classification">
+            <SectionBox accent="border-violet-500 text-violet-700" title="Classification">
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 <Field label="Job Type">
                   <Combobox value={form.jobtype} onChange={(v) => set("jobtype", v)} items={jobtypes} loading={false} placeholder="Select job type…" />
@@ -318,7 +318,7 @@ export function BranchDialog({
             </SectionBox>
 
             {/* Remarks */}
-            <SectionBox accent="border-rose-500/50 text-rose-400" title="Remarks">
+            <SectionBox accent="border-rose-500 text-rose-700" title="Remarks">
               <textarea
                 value={form.remarks ?? ""}
                 onChange={(e) => set("remarks", e.target.value)}
@@ -329,7 +329,7 @@ export function BranchDialog({
             </SectionBox>
 
             {error && (
-              <div className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-[12px] text-red-400">{error}</div>
+              <div className="rounded-xl border border-[var(--danger)]/30 bg-[var(--danger)]/5 px-4 py-3 text-[12px] text-[var(--danger)]">{error}</div>
             )}
           </div>
 

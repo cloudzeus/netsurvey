@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NetSurvey · Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap&subset=greek,latin" rel="stylesheet">
+<style>
+:root{
+  /* ---- brand accent (WWA navy, used sparingly) ---- */
+  --brand:#2B3A86; --brand-hover:#22306F; --brand-strong:#1B2559;
+  --brand-50:#EEF1FA; --brand-100:#E2E7F5; --brand-200:#C7D0EC;
+  --accent-soft:#6B78C4; --violet:#6A5AC9;
+
+  /* ---- soft neutral shell (calm, shadcn-admin) ---- */
+  --bg:#F7F8FA; --sidebar:#FFFFFF; --sidebar-active:#F0F3FB;
+  --surface:#FFFFFF; --surface-2:#FAFBFC; --muted:#F1F2F5;
+  --rule:#ECEEF2; --rule-2:#E4E7EC;
+  --ink:#222733; --fg-2:#565D6B; --fg-3:#8A91A0; --fg-4:#AAB0BC;
+
+  /* ---- muted semantic (not loud) ---- */
+  --success:#2E7D55; --success-50:#EAF4EF;
+  --warning:#9A6314; --warning-50:#F8F0E2;
+  --danger:#C44E45; --danger-50:#FBEDEB;
+  --info:var(--brand); --info-50:var(--brand-50);
+
+  --r-sm:.375rem; --r:.5rem; --r-lg:.75rem; --r-xl:.875rem; --r-pill:999px;
+  --e1:0 1px 2px rgba(34,39,51,.04),0 1px 2px rgba(34,39,51,.04);
+  --e2:0 2px 8px rgba(34,39,51,.06),0 6px 16px rgba(34,39,51,.06);
+  --e3:0 12px 32px -10px rgba(34,39,51,.18);
+
+  --font:'Roboto',system-ui,'Segoe UI',Arial,sans-serif;
+  --fs-11:.6875rem; --fs-12:.75rem; --fs-13:.8125rem; --fs-14:.875rem;
+  --fs-15:.9375rem; --fs-16:1rem;
+  --fs-18:clamp(1rem,.95rem + .22vw,1.125rem);
+  --fs-20:clamp(1.0625rem,.95rem + .5vw,1.25rem);
+  --fs-26:clamp(1.25rem,1.05rem + .85vw,1.625rem);
+
+  --h-ctl:2.25rem; --h-ctl-sm:1.875rem; --h-ctl-lg:2.5rem;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:100%}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);font-size:var(--fs-14);font-weight:400;line-height:1.55;-webkit-font-smoothing:antialiased}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.app{display:grid;grid-template-columns:14.5rem 1fr;min-height:100vh}
+.nav{background:var(--sidebar);color:var(--fg-2);position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--rule)}
+.nav .brand{height:3.5rem;display:flex;align-items:center;gap:.6rem;padding:0 1.125rem;border-bottom:1px solid var(--rule);position:sticky;top:0;background:var(--sidebar);z-index:2}
+.nav .brand .mk{width:1.75rem;height:1.75rem;border-radius:.5rem;background:var(--brand);display:flex;align-items:center;justify-content:center}
+.nav .brand .mk svg{width:1rem;height:1rem;color:#fff}
+.nav .brand b{color:var(--ink);font-weight:600;font-size:var(--fs-15)}
+.nav .brand small{display:block;color:var(--fg-3);font-size:.5625rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-top:.1rem}
+.nav .grp{font-size:var(--fs-11);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-3);padding:1rem 1.125rem .35rem}
+.nav a.item{display:flex;align-items:center;gap:.6rem;padding:.45rem .75rem;margin:0 .5rem;border-radius:var(--r);font-size:var(--fs-13);font-weight:400;color:var(--fg-2);transition:.12s var(--ease)}
+.nav a.item svg{width:1rem;height:1rem;color:var(--fg-3);flex:0 0 auto}
+.nav a.item:hover{color:var(--ink);background:var(--muted)}
+.nav a.item.on{color:var(--brand);font-weight:500;background:var(--sidebar-active)}
+.nav a.item.on svg{color:var(--brand)}
+
+.main{min-width:0}
+.hd{height:3.5rem;position:sticky;top:0;z-index:10;background:rgba(247,248,250,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);display:flex;align-items:center;gap:.75rem;padding:0 1.75rem}
+.hd h1{font-size:var(--fs-16);font-weight:600}
+.hd .v{font-size:var(--fs-11);color:var(--fg-3);border:1px solid var(--rule);padding:.125rem .5rem;border-radius:var(--r-pill)}
+.content{padding:1.75rem;max-width:70rem}
+section.block{margin-bottom:2.5rem;scroll-margin-top:4.5rem}
+.sec-h{display:flex;align-items:baseline;gap:.6rem;margin-bottom:.875rem}
+.sec-h .i{font-weight:600;color:var(--fg-4);font-size:var(--fs-12);font-variant-numeric:tabular-nums}
+.sec-h h2{font-size:var(--fs-20);font-weight:600}
+.sec-h p{margin:0;color:var(--fg-3);font-size:var(--fs-12)}
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-xl);box-shadow:var(--e1);padding:1.125rem}
+.grid{display:grid;gap:.875rem}
+.sub{font-size:var(--fs-11);font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--fg-3);margin:0 0 .625rem}
+
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:.625rem}
+.swatch{border:1px solid var(--rule);border-radius:var(--r);overflow:hidden;background:var(--surface)}
+.swatch .c{height:3rem}
+.swatch .m{padding:.4rem .55rem}
+.swatch .m b{display:block;font-size:var(--fs-12);font-weight:500}
+.swatch .m code{color:var(--fg-3);font-family:ui-monospace,monospace;font-size:.625rem}
+
+.tr{display:flex;align-items:baseline;gap:1rem;padding:.5rem 0;border-bottom:1px dashed var(--rule)}
+.tr:last-child{border:0}.tr .tag{width:7rem;flex:0 0 7rem;color:var(--fg-3);font-size:var(--fs-11);font-family:ui-monospace,monospace}
+
+/* buttons — compact, 500 weight, soft */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;height:var(--h-ctl);padding:0 .875rem;border-radius:var(--r);font-family:var(--font);font-size:var(--fs-13);font-weight:500;cursor:pointer;border:1px solid transparent;transition:background .14s var(--ease),box-shadow .14s var(--ease),transform .1s var(--ease);background:var(--brand);color:#fff;white-space:nowrap}
+.btn:hover{background:var(--brand-hover)}
+.btn:active{transform:translateY(.5px)}
+.btn .ic{width:.9375rem;height:.9375rem}
+.btn.sec{background:var(--muted);color:var(--ink);border-color:var(--rule-2)}
+.btn.sec:hover{background:#E8EAEF}
+.btn.out{background:var(--surface);color:var(--ink);border-color:var(--rule-2)}
+.btn.out:hover{background:var(--muted)}
+.btn.ghost{background:transparent;color:var(--fg-2)}
+.btn.ghost:hover{background:var(--muted)}
+.btn.dng{background:var(--danger);color:#fff}
+.btn.dng:hover{filter:brightness(.95)}
+.btn.lnk{background:transparent;color:var(--brand);height:auto;padding:0;text-decoration:underline;text-underline-offset:2px}
+.btn.sm{height:var(--h-ctl-sm);padding:0 .625rem;font-size:var(--fs-12)}
+.btn.lg{height:var(--h-ctl-lg);padding:0 1.125rem;font-size:var(--fs-14)}
+.btn.pill{border-radius:var(--r-pill)}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.btn.iconly{width:var(--h-ctl);padding:0}
+.spin{width:.875rem;height:.875rem;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+.badge{display:inline-flex;align-items:center;gap:.3rem;height:1.375rem;padding:0 .5rem;border-radius:var(--r-pill);font-size:var(--fs-11);font-weight:500;border:1px solid transparent}
+.badge .d{width:.375rem;height:.375rem;border-radius:50%}
+.badge.neu{background:var(--muted);color:var(--fg-2)}
+.badge.nav{background:var(--brand-50);color:var(--brand);border-color:var(--brand-100)}
+.badge.ok{background:var(--success-50);color:var(--success)}
+.badge.warn{background:var(--warning-50);color:var(--warning)}
+.badge.dng{background:var(--danger-50);color:var(--danger)}
+.badge.out{background:transparent;color:var(--fg-2);border-color:var(--rule-2)}
+.badge.sol{background:var(--brand);color:#fff}
+
+.field{max-width:18rem}
+.field label{display:block;font-size:var(--fs-12);font-weight:500;margin-bottom:.35rem}
+.field .hint{font-size:var(--fs-11);color:var(--fg-3);margin-top:.3rem}
+.field .err{font-size:var(--fs-11);color:var(--danger);margin-top:.3rem;display:flex;gap:.3rem;align-items:center}
+.inp{width:100%;height:var(--h-ctl);border:1px solid var(--rule-2);border-radius:var(--r);padding:0 .7rem;font-family:var(--font);font-size:var(--fs-13);background:var(--surface);color:var(--ink);transition:.14s var(--ease)}
+.inp:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(43,58,134,.12)}
+.inp.bad{border-color:var(--danger)}.inp.bad:focus{box-shadow:0 0 0 3px rgba(196,78,69,.12)}
+textarea.inp{height:auto;padding:.5rem .7rem;resize:vertical}
+.sw-tgl{width:2.25rem;height:1.25rem;border-radius:999px;background:var(--rule-2);position:relative;cursor:pointer;transition:.18s var(--ease)}
+.sw-tgl.on{background:var(--brand)}
+.sw-tgl i{position:absolute;top:.125rem;left:.125rem;width:1rem;height:1rem;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:.18s var(--ease)}
+.sw-tgl.on i{left:1.125rem}
+.chk{width:1.125rem;height:1.125rem;border-radius:.3rem;border:1.5px solid var(--rule-2);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.chk.on{background:var(--brand);border-color:var(--brand)}.chk svg{width:.75rem;height:.75rem;color:#fff}
+
+.cardrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(12.5rem,1fr));gap:.875rem}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-xl);box-shadow:var(--e1);transition:.16s var(--ease)}
+.card.hoverable:hover{box-shadow:var(--e2);transform:translateY(-2px)}
+.card .ch{padding:.75rem .875rem;border-bottom:1px solid var(--rule);display:flex;align-items:center;gap:.5rem}
+.card .ch h3{font-size:var(--fs-13);font-weight:600}.card .ch .s{font-size:var(--fs-11);color:var(--fg-3)}
+.card .cb{padding:.875rem}
+.kpi{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-xl);box-shadow:var(--e1);padding:.875rem .95rem;position:relative;overflow:hidden}
+.kpi .tp{display:flex;align-items:center;justify-content:space-between}
+.kpi .ico{width:1.75rem;height:1.75rem;border-radius:.5rem;background:var(--brand-50);color:var(--brand);display:flex;align-items:center;justify-content:center}
+.kpi .ico svg{width:.9375rem;height:.9375rem}
+.kpi .v{font-size:var(--fs-26);font-weight:600;margin-top:.5rem;line-height:1}
+.kpi .l{font-size:var(--fs-12);color:var(--fg-3);margin-top:.25rem}
+.kpi .sp{position:absolute;right:0;bottom:0;width:6rem;height:2rem;opacity:.6}
+.delta{font-size:var(--fs-11);font-weight:500;padding:.1rem .4rem;border-radius:999px;display:inline-flex;align-items:center;gap:.2rem}
+.delta.up{background:var(--success-50);color:var(--success)}
+
+.alert{display:flex;gap:.6rem;padding:.7rem .8rem;border-radius:var(--r);border:1px solid;font-size:var(--fs-12);align-items:flex-start}
+.alert svg{width:1rem;height:1rem;flex:0 0 1rem;margin-top:.05rem}
+.alert b{font-weight:600}
+.alert.info{background:var(--brand-50);border-color:var(--brand-100);color:var(--brand)}
+.alert.ok{background:var(--success-50);border-color:#CDE6D9;color:var(--success)}
+.alert.warn{background:var(--warning-50);border-color:#EAD9BB;color:var(--warning)}
+.alert.dng{background:var(--danger-50);border-color:#F0CFCB;color:var(--danger)}
+
+.seg{display:inline-flex;background:var(--muted);padding:.2rem;border-radius:var(--r);gap:.15rem}
+.seg button{border:0;background:transparent;padding:.35rem .75rem;font-family:var(--font);font-size:var(--fs-12);font-weight:500;color:var(--fg-3);border-radius:.4rem;cursor:pointer;transition:.14s var(--ease)}
+.seg button.on{background:var(--surface);color:var(--ink);box-shadow:var(--e1)}
+.utabs{display:flex;gap:.25rem;border-bottom:1px solid var(--rule)}
+.utabs button{border:0;background:transparent;padding:.55rem .75rem;font-family:var(--font);font-size:var(--fs-13);font-weight:500;color:var(--fg-3);border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer}
+.utabs button.on{color:var(--brand);border-color:var(--brand)}
+
+.tbl{width:100%;border-collapse:collapse;font-size:var(--fs-13)}
+.tbl th{text-align:left;font-size:var(--fs-11);font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--fg-3);padding:.55rem .75rem;border-bottom:1px solid var(--rule);background:var(--surface-2);cursor:pointer}
+.tbl th .ar{opacity:.5;font-size:.5625rem}
+.tbl td{padding:.6rem .75rem;border-bottom:1px solid var(--rule)}
+.tbl tbody tr{transition:background .12s}
+.tbl tbody tr:hover td{background:var(--surface-2)}
+.tbl tr:last-child td{border-bottom:0}
+.ava{width:1.6rem;height:1.6rem;border-radius:.4rem;background:var(--brand-50);color:var(--brand);font-size:var(--fs-11);font-weight:600;display:inline-flex;align-items:center;justify-content:center;margin-right:.5rem;vertical-align:middle}
+
+.dlg{border:1px solid var(--rule);border-radius:var(--r-xl);background:var(--surface);box-shadow:var(--e3);max-width:24rem;overflow:hidden}
+.dlg .dh{padding:1rem 1.125rem 0}.dlg .dh h3{font-size:var(--fs-16);font-weight:600}.dlg .dh p{margin:.4rem 0 0;font-size:var(--fs-13);color:var(--fg-3)}
+.dlg .df{padding:1rem 1.125rem;display:flex;justify-content:flex-end;gap:.5rem}
+.scrim{background:rgba(34,39,51,.32);border-radius:var(--r-xl);padding:1.5rem;display:flex;align-items:center;justify-content:center}
+
+.ico-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(5.5rem,1fr));gap:.5rem}
+.ico-cell{display:flex;flex-direction:column;align-items:center;gap:.4rem;padding:.75rem .4rem;border:1px solid var(--rule);border-radius:var(--r);background:var(--surface-2)}
+.ico-cell svg{width:1.25rem;height:1.25rem;color:var(--brand)}
+.ico-cell span{font-size:.625rem;color:var(--fg-3);font-family:ui-monospace,monospace}
+
+pre{background:var(--brand-strong);color:#DBE2F5;border-radius:var(--r);padding:.875rem 1rem;font:400 var(--fs-12)/1.65 ui-monospace,monospace;overflow:auto;margin:0}
+pre .k{color:#9FB0E8}
+.note{font-size:var(--fs-12);color:var(--fg-3);margin-top:.5rem}
+
+.reveal{opacity:0;transform:translateY(1rem)}
+.reveal.in{opacity:1;transform:none;transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.motiondot{width:2.75rem;height:2.75rem;border-radius:.75rem;background:var(--brand)}
+.press{transition:transform .12s var(--ease)}.press:active{transform:scale(.96)}
+.spring{animation:spring 2.4s var(--ease) infinite}
+@keyframes spring{0%,100%{transform:translateY(0)}50%{transform:translateY(-.6rem)}}
+
+.mini{height:7.5rem}.mini svg{width:100%;height:100%}
+.flex{display:flex;flex-wrap:wrap;gap:.625rem;align-items:center}
+.stack{display:flex;flex-direction:column;gap:.875rem}
+.pt{font-size:var(--fs-11);color:var(--fg-3);font-family:ui-monospace,monospace}
+
+.topo{background:radial-gradient(circle at 1px 1px,var(--rule-2) 1px,transparent 0);background-size:1.375rem 1.375rem;border:1px solid var(--rule);border-radius:var(--r-xl)}
+.lnk{stroke:var(--brand-200);stroke-width:2;fill:none}.lnk.trunk{stroke:var(--brand);stroke-width:2.5}.lnk.wl{stroke:var(--violet);stroke-dasharray:4 4}
+.zoneR{fill:var(--brand-50);opacity:.6;stroke:var(--brand-100)}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="nav">
+    <div class="brand">
+      <span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v3M12 10l-6 7M12 10l6 7"/></svg></span>
+      <span><b>NetSurvey</b><small>by WWA</small></span>
+    </div>
+    <div class="grp">Foundations</div>
+    <a class="item on" href="#colors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 1 0 0 20c.9 0 1.5-.7 1.5-1.5 0-.4-.2-.8-.5-1.1-.3-.3-.5-.7-.5-1.1 0-.8.7-1.5 1.5-1.5H16a4 4 0 0 0 4-4 8 8 0 0 0-8-8z"/></svg>Χρώματα</a>
+    <a class="item" href="#type"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7V5h16v2M9 20h6M12 5v15"/></svg>Τυπογραφία</a>
+    <a class="item" href="#space"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>Spacing & Grid</a>
+    <a class="item" href="#shape"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>Radius & Elevation</a>
+    <a class="item" href="#motion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Motion</a>
+    <div class="grp">Components</div>
+    <a class="item" href="#buttons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="10" rx="3"/><path d="M7 12h10"/></svg>Buttons</a>
+    <a class="item" href="#badges"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.6 11.6 12.4 3.4A2 2 0 0 0 11 3H5a2 2 0 0 0-2 2v6c0 .5.2 1 .6 1.4l8.2 8.2a2 2 0 0 0 2.8 0l6-6a2 2 0 0 0 0-2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>Badges & Status</a>
+    <a class="item" href="#inputs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="6" rx="2"/><path d="M7 7h2M3 15h12"/><rect x="3" y="18" width="18" height="3" rx="1"/></svg>Form controls</a>
+    <a class="item" href="#cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>Cards & KPIs</a>
+    <a class="item" href="#alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>Alerts</a>
+    <a class="item" href="#tabs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 4v5"/></svg>Tabs</a>
+    <a class="item" href="#table"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 4v16"/></svg>Data table</a>
+    <a class="item" href="#overlay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/><circle cx="6" cy="7" r=".6"/><circle cx="8" cy="7" r=".6"/></svg>Dialog & Sheet</a>
+    <div class="grp">Patterns</div>
+    <a class="item" href="#charts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 15l3-4 3 2 4-6"/></svg>Charts</a>
+    <a class="item" href="#topology"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M11 12l-4.5 5M13 12l4.5 5"/></svg>Topology nodes</a>
+    <a class="item" href="#icons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Icons</a>
+    <a class="item" href="#stack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9zM2 10v4M22 10v4M10 2h4M10 22h4"/></svg>Tech & mapping</a>
+  </aside>
+
+  <main class="main">
+    <header class="hd"><h1>NetSurvey — Design System</h1><span class="v">v3 · light · soft · react-icons</span><span style="flex:1"></span><button class="btn sm sec press">Export tokens</button></header>
+    <div class="content">
+
+      <section class="block" id="colors">
+        <div class="sec-h"><span class="i">01</span><h2>Χρώματα</h2><p>Ήπια ουδέτερη βάση, navy accent με μέτρο. Semantic απαλά — όχι έντονα/κουραστικά.</p></div>
+        <div class="panel">
+          <p class="sub">Accent (WWA navy)</p>
+          <div class="sw">
+            <div class="swatch"><div class="c" style="background:#2B3A86"></div><div class="m"><b>Primary</b><code>#2B3A86</code></div></div>
+            <div class="swatch"><div class="c" style="background:#22306F"></div><div class="m"><b>Primary hover</b><code>#22306F</code></div></div>
+            <div class="swatch"><div class="c" style="background:#1B2559"></div><div class="m"><b>Strong / text</b><code>#1B2559</code></div></div>
+            <div class="swatch"><div class="c" style="background:#E2E7F5"></div><div class="m"><b>Accent-100</b><code>#E2E7F5</code></div></div>
+            <div class="swatch"><div class="c" style="background:#EEF1FA"></div><div class="m"><b>Accent-50</b><code>#EEF1FA</code></div></div>
+          </div>
+          <p class="sub" style="margin-top:1.125rem">Neutrals (shell)</p>
+          <div class="sw">
+            <div class="swatch"><div class="c" style="background:#F7F8FA"></div><div class="m"><b>Canvas</b><code>#F7F8FA</code></div></div>
+            <div class="swatch"><div class="c" style="background:#FFFFFF;box-shadow:inset 0 0 0 1px #ECEEF2"></div><div class="m"><b>Surface / sidebar</b><code>#FFFFFF</code></div></div>
+            <div class="swatch"><div class="c" style="background:#ECEEF2"></div><div class="m"><b>Rule</b><code>#ECEEF2</code></div></div>
+            <div class="swatch"><div class="c" style="background:#565D6B"></div><div class="m"><b>Muted fg</b><code>#565D6B</code></div></div>
+            <div class="swatch"><div class="c" style="background:#222733"></div><div class="m"><b>Ink</b><code>#222733</code></div></div>
+          </div>
+          <p class="sub" style="margin-top:1.125rem">Semantic (muted)</p>
+          <div class="sw">
+            <div class="swatch"><div class="c" style="background:#2E7D55"></div><div class="m"><b>Success</b><code>#2E7D55</code></div></div>
+            <div class="swatch"><div class="c" style="background:#9A6314"></div><div class="m"><b>Warning</b><code>#9A6314</code></div></div>
+            <div class="swatch"><div class="c" style="background:#C44E45"></div><div class="m"><b>Danger</b><code>#C44E45</code></div></div>
+            <div class="swatch"><div class="c" style="background:#6A5AC9"></div><div class="m"><b>Violet (focus)</b><code>#6A5AC9</code></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="type">
+        <div class="sec-h"><span class="i">02</span><h2>Τυπογραφία</h2><p>Roboto παντού (greek + latin), rem/clamp. Βάρη 400/500/600 — όχι all-bold.</p></div>
+        <div class="panel">
+          <div class="tr"><span class="tag">Display 26 · 600</span><span style="font-size:var(--fs-26);font-weight:600">Αποτύπωση Δικτύου & Ασφάλειας</span></div>
+          <div class="tr"><span class="tag">H2 20 · 600</span><span style="font-size:var(--fs-20);font-weight:600">Audit Συμμόρφωσης</span></div>
+          <div class="tr"><span class="tag">H3 13 · 600</span><span style="font-size:var(--fs-13);font-weight:600">Πρόσφατες έρευνες</span></div>
+          <div class="tr"><span class="tag">Body 14 · 400</span><span style="font-size:var(--fs-14)">Η συνολική βαθμολογία αντιστοιχεί σε μερική συμμόρφωση με κύρια κενά στη συνέχεια λειτουργίας.</span></div>
+          <div class="tr"><span class="tag">Small 12 · 400</span><span style="font-size:var(--fs-12);color:var(--fg-2)">Τελευταία ενημέρωση 10/12/2026 · Μηχανικός Γ. Κοζύρης</span></div>
+          <div class="tr"><span class="tag">Number tnum</span><span class="num" style="font-size:var(--fs-26);font-weight:600">66% · €7.370 · 10.0.20.0/24</span></div>
+        </div>
+      </section>
+
+      <section class="block" id="space">
+        <div class="sec-h"><span class="i">03</span><h2>Spacing & Grid</h2><p>Βήμα 0.25rem (4px). Άνετο αλλά συμπαγές — χωρίς τεράστια κενά.</p></div>
+        <div class="panel">
+          <div class="flex" style="align-items:flex-end;gap:1.25rem">
+            <div style="text-align:center"><div style="width:.25rem;height:.25rem;background:var(--brand);margin:0 auto .4rem"></div><span class="pt">4</span></div>
+            <div style="text-align:center"><div style="width:.5rem;height:.5rem;background:var(--brand);margin:0 auto .4rem"></div><span class="pt">8</span></div>
+            <div style="text-align:center"><div style="width:.75rem;height:.75rem;background:var(--brand);margin:0 auto .4rem"></div><span class="pt">12</span></div>
+            <div style="text-align:center"><div style="width:1rem;height:1rem;background:var(--brand);margin:0 auto .4rem"></div><span class="pt">16</span></div>
+            <div style="text-align:center"><div style="width:1.5rem;height:1.5rem;background:var(--brand);margin:0 auto .4rem"></div><span class="pt">24</span></div>
+            <div style="text-align:center"><div style="width:2rem;height:2rem;background:var(--brand);margin:0 auto .4rem"></div><span class="pt">32</span></div>
+          </div>
+          <p class="note">Container admin: max 82.5rem · gutter 1.5rem · card padding 0.875–1rem · gap 0.875rem · controls 2.25rem. Όλα σε rem → scale με zoom.</p>
+        </div>
+      </section>
+
+      <section class="block" id="shape">
+        <div class="sec-h"><span class="i">04</span><h2>Radius & Elevation</h2><p>Πολύ διακριτικές σκιές (soft). Κάρτες 0.875rem, controls 0.5rem, inputs 0.5rem.</p></div>
+        <div class="panel flex" style="gap:1.25rem">
+          <div style="text-align:center"><div style="width:5.25rem;height:3.5rem;background:#fff;border:1px solid var(--rule);border-radius:.5rem;box-shadow:var(--e1);margin-bottom:.5rem"></div><span class="pt">e1</span></div>
+          <div style="text-align:center"><div style="width:5.25rem;height:3.5rem;background:#fff;border:1px solid var(--rule);border-radius:.875rem;box-shadow:var(--e2);margin-bottom:.5rem"></div><span class="pt">e2 hover</span></div>
+          <div style="text-align:center"><div style="width:5.25rem;height:3.5rem;background:#fff;border:1px solid var(--rule);border-radius:.875rem;box-shadow:var(--e3);margin-bottom:.5rem"></div><span class="pt">e3 modal</span></div>
+          <div style="text-align:center"><div style="width:5.25rem;height:2.25rem;background:var(--brand);border-radius:999px;margin:.625rem 0 .5rem"></div><span class="pt">pill</span></div>
+        </div>
+      </section>
+
+      <section class="block" id="motion">
+        <div class="sec-h"><span class="i">05</span><h2>Motion</h2><p>Micro 120–200ms, transitions 240–400ms, ease <code>cubic-bezier(.2,.8,.2,1)</code>. framer-motion + gsap.</p></div>
+        <div class="grid" style="grid-template-columns:1fr 1fr">
+          <div class="panel">
+            <p class="sub">Demos (hover/scroll)</p>
+            <div class="flex" style="gap:1.25rem;align-items:center">
+              <div style="text-align:center"><div class="motiondot press" style="margin-bottom:.5rem"></div><span class="pt">press .96</span></div>
+              <div style="text-align:center"><div class="motiondot spring" style="margin-bottom:.5rem"></div><span class="pt">spring</span></div>
+              <div style="text-align:center"><div class="motiondot reveal" style="margin-bottom:.5rem"></div><span class="pt">reveal</span></div>
+            </div>
+            <table class="tbl" style="margin-top:.875rem"><tbody>
+              <tr><td>Button/press</td><td class="num">120ms</td><td>scale .96</td></tr>
+              <tr><td>Card hover</td><td class="num">160ms</td><td>y -2 + e2</td></tr>
+              <tr><td>Dialog</td><td class="num">220ms</td><td>fade+scale .96</td></tr>
+              <tr><td>List stagger</td><td class="num">40ms/row</td><td>y 12→0</td></tr>
+            </tbody></table>
+          </div>
+          <div class="panel">
+            <p class="sub">Code mapping</p>
+            <pre><span class="k">// framer-motion — card</span>
+&lt;motion.div
+  initial={{opacity:0,y:12}}
+  whileInView={{opacity:1,y:0}}
+  whileHover={{y:-2}}
+  transition={{duration:.24,ease:[.2,.8,.2,1]}} /&gt;
+
+<span class="k">// gsap — stagger rows</span>
+gsap.from("tr",{y:12,opacity:0,
+  stagger:.04,ease:"power2.out",
+  scrollTrigger:"#table"})</pre>
+            <p class="note">prefers-reduced-motion → καμία κίνηση.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="buttons">
+        <div class="sec-h"><span class="i">06</span><h2>Buttons</h2><p>Συμπαγή, weight 500. Outline/secondary ουδέτερα, primary navy με μέτρο.</p></div>
+        <div class="panel stack">
+          <div class="flex"><button class="btn press">Primary</button><button class="btn sec press">Secondary</button><button class="btn out press">Outline</button><button class="btn ghost press">Ghost</button><button class="btn dng press">Destructive</button><button class="btn lnk">Link</button></div>
+          <div class="flex"><button class="btn sm press">Small</button><button class="btn press">Default</button><button class="btn lg press">Large</button><button class="btn pill out press">Pill</button><button class="btn out iconly press"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          <div class="flex"><button class="btn press"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg>Export PDF</button><button class="btn sec press"><span class="spin" style="border-color:rgba(43,58,134,.3);border-top-color:var(--brand)"></span>Loading…</button><button class="btn" disabled>Disabled</button></div>
+        </div>
+      </section>
+
+      <section class="block" id="badges">
+        <div class="sec-h"><span class="i">07</span><h2>Badges & Status</h2><p>Pill, 1.375rem, απαλά tints. Status με dot + semantic.</p></div>
+        <div class="panel stack">
+          <div class="flex"><span class="badge nav">Navy</span><span class="badge neu">Neutral</span><span class="badge out">Outline</span><span class="badge sol">Solid</span></div>
+          <div class="flex"><span class="badge ok"><span class="d" style="background:var(--success)"></span>Ολοκληρωμένη</span><span class="badge nav"><span class="d" style="background:var(--brand)"></span>Προγραμματισμένη</span><span class="badge warn"><span class="d" style="background:var(--warning)"></span>Σε εξέλιξη</span><span class="badge neu"><span class="d" style="background:var(--fg-3)"></span>Πρόχειρη</span><span class="badge dng"><span class="d" style="background:var(--danger)"></span>Ακυρώθηκε</span></div>
+          <div class="flex"><span class="badge ok">82% συμμόρφωση</span><span class="badge warn">66%</span><span class="badge dng">Υψηλό κενό</span><span class="badge nav">NIS2</span><span class="badge nav">ISO 27001</span></div>
+        </div>
+      </section>
+
+      <section class="block" id="inputs">
+        <div class="sec-h"><span class="i">08</span><h2>Form controls</h2><p>Ορατό label, helper κάτω, error κοντά στο πεδίο, focus ring navy.</p></div>
+        <div class="panel grid" style="grid-template-columns:repeat(3,1fr)">
+          <div class="field"><label>Επωνυμία πελάτη</label><input class="inp" value="MediHealth Κλινική ΑΕ"><div class="hint">Όπως εμφανίζεται στα παραστατικά.</div></div>
+          <div class="field"><label>ΑΦΜ</label><input class="inp bad" value="5566"><div class="err"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Το ΑΦΜ πρέπει να έχει 9 ψηφία.</div></div>
+          <div class="field"><label>Τομέας</label><select class="inp"><option>Υγεία</option><option>Λιανική</option><option>Ναυτιλία</option></select></div>
+          <div class="field" style="grid-column:span 2"><label>Σημειώσεις</label><textarea class="inp" rows="2">Αναβάθμιση core switch & δομημένης καλωδίωσης Cat6A.</textarea></div>
+          <div class="field"><label>Επιλογές</label>
+            <div class="flex" style="margin-top:.25rem"><span class="chk on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><span style="font-size:var(--fs-13)">PoE+</span>
+              <span class="sw-tgl on" style="margin-left:.75rem"><i></i></span><span style="font-size:var(--fs-13)">Fiber</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="cards">
+        <div class="sec-h"><span class="i">09</span><h2>Cards & KPIs</h2><p>KPI συμπαγές με sparkline· κάρτα με header/body.</p></div>
+        <div class="cardrow" style="margin-bottom:.875rem">
+          <div class="kpi hoverable"><div class="tp"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><span class="delta up">▲ +2</span></div><div class="v num">6</div><div class="l">Ενεργές έρευνες</div><div class="sp" id="sk1"></div></div>
+          <div class="kpi hoverable"><div class="tp"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span><span class="delta up">▲ +10</span></div><div class="v num">10</div><div class="l">Πελάτες</div><div class="sp" id="sk2"></div></div>
+          <div class="kpi hoverable"><div class="tp"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span class="badge nav">NIS2+ISO</span></div><div class="v num">66%</div><div class="l">Μ.Ο. συμμόρφωσης</div><div class="sp" id="sk3"></div></div>
+        </div>
+        <div class="card hoverable" style="max-width:26rem"><div class="ch"><h3>Πρόταση έργου</h3><span class="s">NS-2026-0042</span></div><div class="cb" style="font-size:var(--fs-13);color:var(--fg-2)">Αναβάθμιση δικτύου & Wi‑Fi 6. Σύνολο <b class="num" style="color:var(--ink);font-weight:600">€7.370</b> προ ΦΠΑ.<div class="flex" style="margin-top:.75rem"><button class="btn sm press">Άνοιγμα</button><button class="btn sm out press">Export</button></div></div></div>
+      </section>
+
+      <section class="block" id="alerts">
+        <div class="sec-h"><span class="i">10</span><h2>Alerts</h2><p>Semantic απαλά, εικονίδιο + τίτλος + ενέργεια.</p></div>
+        <div class="panel stack">
+          <div class="alert info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><div><b>Η έρευνα είναι σε εξέλιξη.</b> Συμπληρώστε το ερωτηματολόγιο συμμόρφωσης για βαθμολόγηση.</div></div>
+          <div class="alert ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg><div><b>Η μελέτη εξήχθη.</b> Το PDF αποθηκεύτηκε στον φάκελο του πελάτη.</div></div>
+          <div class="alert warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg><div><b>Μερική συμμόρφωση (66%).</b> Εκκρεμεί BCP/DRP και Δήλωση Εφαρμοσιμότητας.</div></div>
+          <div class="alert dng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg><div><b>Αποτυχία σύνδεσης στη βάση.</b> <a href="#" style="text-decoration:underline">Δοκιμή ξανά</a></div></div>
+        </div>
+      </section>
+
+      <section class="block" id="tabs">
+        <div class="sec-h"><span class="i">11</span><h2>Tabs</h2><p>Segmented (views/φίλτρα) & underline (πλοήγηση σελίδας).</p></div>
+        <div class="panel stack">
+          <div class="seg"><button class="on">Επισκόπηση</button><button>Ερωτηματολόγιο</button><button>Τοπολογία</button><button>Αρχεία</button></div>
+          <div class="utabs"><button class="on">Στοιχεία</button><button>Υποκαταστήματα</button><button>Επαφές</button><button>ΚΑΔ</button><button>Έρευνες</button></div>
+        </div>
+      </section>
+
+      <section class="block" id="table">
+        <div class="sec-h"><span class="i">12</span><h2>Data table</h2><p>Sticky header, sortable, row hover, status badges.</p></div>
+        <div class="card"><table class="tbl">
+          <thead><tr><th>Πελάτης</th><th>ΑΦΜ</th><th>Πόλη</th><th>Έρευνες <span class="ar">▼</span></th><th>Τελ. audit</th></tr></thead>
+          <tbody>
+            <tr><td><span class="ava">ΑΠ</span>Αφοί Παπαδόπουλοι ΑΒΕΕ</td><td class="num">094123456</td><td>Θεσσαλονίκη</td><td class="num">2</td><td><span class="badge ok">82%</span></td></tr>
+            <tr><td><span class="ava">MH</span>MediHealth Κλινική ΑΕ</td><td class="num">556677889</td><td>Αθήνα</td><td class="num">1</td><td><span class="badge warn">66%</span></td></tr>
+            <tr><td><span class="ava">ΝΑ</span>Ναυτιλιακή Αιγαίου ΕΠΕ</td><td class="num">112233445</td><td>Πειραιάς</td><td class="num">1</td><td><span class="badge nav">Σε εξέλιξη</span></td></tr>
+            <tr><td><span class="ava">LE</span>Logistics Express ΑΕ</td><td class="num">223344556</td><td>Ασπρόπυργος</td><td class="num">1</td><td><span class="badge neu">—</span></td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section class="block" id="overlay">
+        <div class="sec-h"><span class="i">13</span><h2>Dialog & Sheet</h2><p>Modal με scrim ~32%. Οι έρευνες ανοίγουν ως <b>full page</b>, όχι right sheet.</p></div>
+        <div class="scrim">
+          <div class="dlg">
+            <div class="dh"><h3>Διαγραφή έρευνας;</h3><p>Η ενέργεια δεν αναιρείται. Θα διαγραφούν και οι απαντήσεις.</p></div>
+            <div class="df"><button class="btn sec press">Άκυρο</button><button class="btn dng press">Διαγραφή</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="charts">
+        <div class="sec-h"><span class="i">14</span><h2>Charts</h2><p>Navy primary, violet secondary, semantic status. Gridlines πολύ διακριτικές.</p></div>
+        <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+          <div class="card"><div class="ch"><h3>Trend</h3></div><div class="cb mini" id="cLine"></div></div>
+          <div class="card"><div class="ch"><h3>Comparison</h3></div><div class="cb mini" id="cBar"></div></div>
+          <div class="card"><div class="ch"><h3>Proportion</h3></div><div class="cb mini" id="cDon"></div></div>
+        </div>
+      </section>
+
+      <section class="block" id="topology">
+        <div class="sec-h"><span class="i">15</span><h2>Topology nodes</h2><p>Node style για το εργαλείο (React Flow): κάρτα + icon tile, subnet zone, edges trunk/copper/wireless.</p></div>
+        <div class="panel">
+          <div class="topo" style="height:16.25rem"><svg viewBox="0 0 640 260" width="100%" id="topoDemo"></svg></div>
+          <div class="flex" style="margin-top:.75rem;font-size:var(--fs-11);color:var(--fg-3)">
+            <span class="flex" style="gap:.4rem"><i style="width:1rem;height:3px;background:var(--brand);border-radius:2px;display:inline-block"></i>Trunk/Uplink</span>
+            <span class="flex" style="gap:.4rem"><i style="width:1rem;height:3px;background:var(--brand-200);display:inline-block"></i>Copper</span>
+            <span class="flex" style="gap:.4rem"><i style="width:1rem;height:3px;display:inline-block;background-image:repeating-linear-gradient(90deg,var(--violet) 0 3px,transparent 3px 6px)"></i>Wireless</span>
+            <span class="flex" style="gap:.4rem"><i style="width:.9rem;height:.65rem;background:var(--brand-50);border:1px solid var(--brand-100);display:inline-block;border-radius:3px"></i>VLAN / subnet</span>
+          </div>
+          <p class="note">Υλοποίηση: <b>React Flow</b> (@xyflow/react) + dagre auto-layout, custom node ανά τύπο συσκευής, export SVG/PNG/PDF.</p>
+        </div>
+      </section>
+
+      <section class="block" id="icons">
+        <div class="sec-h"><span class="i">16</span><h2>Icons</h2><p>react-icons — ποικιλία families (Feather/Heroicons/Tabler/Lucide), ενιαίο stroke ~1.8, ~1rem. Δείγμα δικτυακών/UI icons:</p></div>
+        <div class="panel">
+          <div class="ico-grid">
+            <div class="ico-cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg><span>cloud</span></div>
+            <div class="ico-cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>firewall</span></div>
+            <div class="ico-cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="5" rx="1"/><rect x="3" y="13" width="18" height="5" rx="1"/><path d="M7 8.5h.01M7 15.5h.01"/></svg><span>switch</span></div>
+            <div class="ico-cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><path d="M12 19h.01"/></svg><span>wifi/ap</span></div>
+            <div class="ico-cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="7" rx="1"/><rect x="3" y="13" width="18" height="7" rx="1"/><path d="M7 7.5h.01M7 16.5h.01"/></svg><span>server</span></div>
+            <div class="ico-cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>workstation</span></div>
+            <div class="ico-cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 7h6M9 11h6"/></svg><span>nvr/cam</span></div>
+            <div class="ico-cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>security</span></div>
+            <div class="ico-cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 15l3-4 3 2 4-6"/></svg><span>analytics</span></div>
+            <div class="ico-cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h8M8 14h5"/></svg><span>report</span></div>
+            <div class="ico-cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>search</span></div>
+            <div class="ico-cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span>edit</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="stack">
+        <div class="sec-h"><span class="i">17</span><h2>Tech & mapping</h2><p>Πώς μεταφράζεται στον κώδικα.</p></div>
+        <div class="panel">
+          <table class="tbl"><tbody>
+            <tr><td><b>Tokens</b></td><td>globals.css <code>@theme</code> (Tailwind v4), όλα σε rem · light + dark</td></tr>
+            <tr><td><b>Components</b></td><td>shadcn/ui (new-york) · Button/Badge/Card/Input/Select/Tabs/Dialog/Sheet/Table/Alert (μέσω shadcn MCP)</td></tr>
+            <tr><td><b>Font</b></td><td>next/font Roboto, subsets <code>["greek","latin"]</code>, weights 400/500/600/700</td></tr>
+            <tr><td><b>Icons</b></td><td><code>react-icons</code> (fi/hi2/tb/lu families) · ποικιλία, stroke ~1.8, ~1rem</td></tr>
+            <tr><td><b>Animations</b></td><td>framer-motion (components, stagger) · gsap + ScrollTrigger (reveals, counters)</td></tr>
+            <tr><td><b>Charts</b></td><td>recharts με το theme palette</td></tr>
+            <tr><td><b>Topology</b></td><td>@xyflow/react (React Flow) + dagre auto-layout</td></tr>
+          </tbody></table>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<script>
+const C={br:'#2B3A86',vi:'#6A5AC9',ok:'#2E7D55',wn:'#9A6314',dn:'#C44E45',n2:'#C7D0EC',mut:'#8A91A0',ln:'#ECEEF2'};
+const $=id=>document.getElementById(id);
+function spk(id,d,c){if(!$(id))return;const W=96,H=32,mx=Math.max(...d),mn=Math.min(...d);
+  const p=d.map((v,i)=>[i/(d.length-1)*W,H-3-((v-mn)/((mx-mn)||1))*(H-6)]);
+  const l=p.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' ');
+  $(id).innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" width="100%" height="100%"><path d="${l} L${W} ${H} L0 ${H}Z" fill="${c}22"/><path d="${l}" fill="none" stroke="${c}" stroke-width="2"/></svg>`;}
+function line(){const W=300,H=120,pl=8,pb=8,pt=8,pr=8,d=[2,3,2,4,3,5,4,6],mx=6;
+  const x=i=>pl+i/(d.length-1)*(W-pl-pr),y=v=>pt+(1-v/mx)*(H-pt-pb);
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" height="100%">`;
+  for(let g=0;g<=mx;g+=2)s+=`<line x1="${pl}" y1="${y(g)}" x2="${W-pr}" y2="${y(g)}" stroke="${C.ln}"/>`;
+  const lp=d.map((v,i)=>(i?'L':'M')+x(i)+' '+y(v)).join(' ');
+  s+=`<path d="${lp} L${x(d.length-1)} ${H-pb} L${pl} ${H-pb}Z" fill="${C.br}12"/><path d="${lp}" fill="none" stroke="${C.br}" stroke-width="2.5"/>`;
+  d.forEach((v,i)=>s+=`<circle cx="${x(i)}" cy="${y(v)}" r="2.6" fill="${C.br}"/>`);$('cLine').innerHTML=s+'</svg>';}
+function bar(){const W=300,H=120,pl=8,pb=8,pt=8,v=[{v:9,c:C.br},{v:5,c:C.vi},{v:4,c:C.ok},{v:3,c:C.wn},{v:2,c:C.n2}],mx=9,n=v.length;
+  const iw=W-pl-8;let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" height="100%">`;const bw=iw/n*0.55;
+  v.forEach((b,i)=>{const x=pl+(i+0.5)/n*iw,h=(b.v/mx)*(H-pt-pb);s+=`<rect x="${x-bw/2}" y="${H-pb-h}" width="${bw}" height="${h}" rx="4" fill="${b.c}"/>`;});
+  $('cBar').innerHTML=s+'</svg>';}
+function don(){const W=300,H=120,cx=150,cy=60,r=48,ri=30,seg=[{v:9,c:C.br},{v:5,c:C.vi},{v:4,c:C.ok},{v:3,c:C.wn}],t=seg.reduce((a,b)=>a+b.v,0);
+  let a=-Math.PI/2,s=`<svg viewBox="0 0 ${W} ${H}" width="100%" height="100%">`;
+  seg.forEach(g=>{const a2=a+g.v/t*2*Math.PI,x1=cx+r*Math.cos(a),y1=cy+r*Math.sin(a),x2=cx+r*Math.cos(a2),y2=cy+r*Math.sin(a2),xi1=cx+ri*Math.cos(a2),yi1=cy+ri*Math.sin(a2),xi2=cx+ri*Math.cos(a),yi2=cy+ri*Math.sin(a),la=(a2-a)>Math.PI?1:0;
+    s+=`<path d="M${x1} ${y1} A${r} ${r} 0 ${la} 1 ${x2} ${y2} L${xi1} ${yi1} A${ri} ${ri} 0 ${la} 0 ${xi2} ${yi2}Z" fill="${g.c}" stroke="#fff" stroke-width="1.5"/>`;a=a2;});
+  s+=`<text x="${cx}" y="${cy+5}" text-anchor="middle" font-family="Roboto" font-weight="600" font-size="17" fill="#222733">${t}</text>`;$('cDon').innerHTML=s+'</svg>';}
+
+const ICON={
+ cloud:'<path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>',
+ fw:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+ sw:'<rect x="3" y="6" width="18" height="5" rx="1"/><rect x="3" y="13" width="18" height="5" rx="1"/><path d="M7 8.5h.01M7 15.5h.01"/>',
+ ap:'<path d="M5 12.5a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><path d="M12 19h.01"/>',
+ srv:'<rect x="3" y="4" width="18" height="7" rx="1"/><rect x="3" y="13" width="18" height="7" rx="1"/><path d="M7 7.5h.01M7 16.5h.01"/>'
+};
+function tnode(n){const w=n.w||120,h=40,x=n.x-w/2,y=n.y-h/2;
+ return `<g>${n.sel?`<rect x="${x-3}" y="${y-3}" width="${w+6}" height="${h+6}" rx="11" fill="none" stroke="${C.br}" stroke-width="2"/>`:''}
+  <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="#fff" stroke="${C.ln}"/>
+  <rect x="${x+7}" y="${y+h/2-11}" width="22" height="22" rx="6" fill="${C.br}14"/>
+  <g transform="translate(${x+11},${y+h/2-7}) scale(.6)" fill="none" stroke="${C.br}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[n.ic]}</g>
+  <text x="${x+36}" y="${y+h/2-1}" font-family="Roboto" font-weight="600" font-size="11" fill="#222733">${n.label}</text>
+  <text x="${x+36}" y="${y+h/2+11}" font-family="Roboto" font-size="9" fill="#8A91A0">${n.sub||''}</text></g>`;}
+function tedge(a,b,k){const y1=a.y+20,y2=b.y-20,my=(y1+y2)/2,c=k==='trunk'?'lnk trunk':k==='wl'?'lnk wl':'lnk';
+ return `<path class="${c}" d="M${a.x} ${y1} V${my} H${b.x} V${y2}"/>`;}
+function topo(){const N={
+  wan:{x:320,y:34,ic:'cloud',label:'Internet',sub:'FTTH 1Gbps',w:128},
+  fw:{x:320,y:94,ic:'fw',label:'Firewall',sub:'MikroTik CCR'},
+  core:{x:320,y:150,ic:'sw',label:'Core Switch',sub:'L3 · 48×1G',sel:true,w:132},
+  sw1:{x:150,y:210,ic:'sw',label:'Access SW-1',sub:'VLAN 10'},
+  ap:{x:320,y:210,ic:'ap',label:'AP ×4',sub:'VLAN 20 Wi-Fi'},
+  srv:{x:500,y:210,ic:'srv',label:'Servers ×2',sub:'VLAN 90'}};
+  const zones=[{x:40,y:186,w:210,h:66,t:'VLAN 10 · LAN',ip:'10.0.10.0/24'},{x:260,y:186,w:120,h:66,t:'VLAN 20',ip:'Wi-Fi'},{x:410,y:186,w:190,h:66,t:'VLAN 90 · Servers',ip:'10.0.90.0/24'}];
+  let s='';
+  zones.forEach(z=>{s+=`<rect class="zoneR" x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="10"/><text x="${z.x+10}" y="${z.y+16}" font-family="Roboto" font-weight="600" font-size="9.5" fill="${C.br}">${z.t}</text><text x="${z.x+10}" y="${z.y+28}" font-family="Roboto" font-size="8.5" fill="#8A91A0">${z.ip}</text>`;});
+  s+=tedge(N.wan,N.fw,'trunk')+tedge(N.fw,N.core,'trunk')+tedge(N.core,N.sw1,'trunk')+tedge(N.core,N.ap,'trunk')+tedge(N.core,N.srv,'trunk');
+  Object.values(N).forEach(n=>s+=tnode(n));
+  $('topoDemo').innerHTML=s;}
+
+spk('sk1',[2,3,2,4,3,5,4,6],C.br);spk('sk2',[1,2,3,4,6,7,9,10],C.br);spk('sk3',[50,55,52,60,58,63,64,66],C.ok);
+line();bar();don();topo();
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.2});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const links=[...document.querySelectorAll('.nav a.item')];
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section.block').forEach(s=>spy.observe(s));
+document.querySelectorAll('.seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{g.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}));
+document.querySelectorAll('.utabs').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{g.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}));
+document.querySelectorAll('.sw-tgl').forEach(t=>t.onclick=()=>t.classList.toggle('on'));
+document.querySelectorAll('.chk').forEach(c=>c.onclick=()=>c.classList.toggle('on'));
+</script>
+</body>
+</html>

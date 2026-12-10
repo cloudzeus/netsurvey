@@ -38,21 +38,22 @@ import { pathnameToPageResource } from "@/lib/rbac-resources"
 import { userCanReadResource } from "@/lib/rbac-builtins"
 import type { ResourceKey } from "@/lib/rbac-resources"
 
-// ─── DG Design tokens (Mica sidebar) ─────────────────────────────────────────
+// ─── WWA design tokens (light sidebar) ───────────────────────────────────────
 const S = {
-  bg:          "#1B1917",
-  border:      "rgba(255,255,255,0.07)",
-  text:        "rgba(255,255,255,0.50)",
-  textHover:   "rgba(255,255,255,0.87)",
-  textActive:  "#ffffff",
-  icon:        "rgba(255,255,255,0.35)",
-  iconHover:   "rgba(255,255,255,0.75)",
-  iconActive:  "#60B0F8",
-  activeBg:    "rgba(0,120,212,0.20)",
-  hoverBg:     "rgba(255,255,255,0.06)",
-  groupLabel:  "rgba(255,255,255,0.30)",
-  ease:        "cubic-bezier(0.33,0,0.67,1)",
+  bg:          "#ffffff",
+  border:      "#eceef2",
+  text:        "#565d6b",
+  textHover:   "#222733",
+  textActive:  "#2b3a86",
+  icon:        "#8a91a0",
+  iconHover:   "#565d6b",
+  iconActive:  "#2b3a86",
+  activeBg:    "#f0f3fb",
+  hoverBg:     "#f1f2f5",
+  groupLabel:  "#8a91a0",
+  ease:        "cubic-bezier(0.2,0.8,0.2,1)",
 } as const
+const GROUP_LABEL_HOVER = "#565d6b"
 
 export interface AuthUser {
   email?: string | null
@@ -163,7 +164,7 @@ function NavLink({
       {active && !collapsed && (
         <span
           className="absolute left-0 top-1/2 -translate-y-1/2 w-[2px] rounded-full"
-          style={{ height: "60%", background: "#0078D4" }}
+          style={{ height: "60%", background: "#2b3a86" }}
         />
       )}
 
@@ -238,7 +239,7 @@ function NavGroup({
           color: S.groupLabel,
           transition: `color 80ms ${S.ease}`,
         }}
-        onMouseEnter={(e) => (e.currentTarget.style.color = "rgba(255,255,255,0.55)")}
+        onMouseEnter={(e) => (e.currentTarget.style.color = GROUP_LABEL_HOVER)}
         onMouseLeave={(e) => (e.currentTarget.style.color = S.groupLabel)}
       >
         <span className="flex-1 text-left text-[10px] font-semibold uppercase tracking-[0.08em] whitespace-nowrap">
@@ -293,8 +294,8 @@ function Avatar({ name, email }: { name?: string | null; email: string }) {
     <div
       className="size-7 rounded-full flex items-center justify-center text-[10px] font-bold text-white flex-shrink-0"
       style={{
-        background: "linear-gradient(135deg, #0078D4 0%, #005A9E 100%)",
-        boxShadow: "0 1px 4px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,255,255,0.08)",
+        background: "linear-gradient(135deg, #2b3a86 0%, #1b2559 100%)",
+        boxShadow: "0 1px 3px rgba(27,37,89,0.25)",
       }}
     >
       {initials}
@@ -563,7 +564,7 @@ export function Sidebar({
                   color: S.icon,
                   transition: `color 80ms ${S.ease}`,
                 }}
-                onMouseEnter={(e) => (e.currentTarget.style.color = "#E84A50")}
+                onMouseEnter={(e) => (e.currentTarget.style.color = "#c44e45")}
                 onMouseLeave={(e) => (e.currentTarget.style.color = S.icon)}
               >
                 <LogOut className="size-[15px]" strokeWidth={1.5} />

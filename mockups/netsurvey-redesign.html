@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NetSurvey · UI/UX Redesign Mockups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#F2800D; --brand-600:#D96E00; --brand-50:#FEF3E6; --brand-100:#FDE4C6;
+  --ink:#17140F; --bg:#F6F7F9; --surface:#FFFFFF; --surface-2:#FBFAF8;
+  --line:#E7E9EE; --line-2:#EFEAE2;
+  --text:#1B2430; --muted:#6B7280; --muted-2:#9AA3AF;
+  --green:#16A34A; --green-50:#E9F7EF; --amber:#D97706; --amber-50:#FDF3E3;
+  --red:#DC2626; --red-50:#FBEAEA; --blue:#2563EB; --blue-50:#EAF0FD;
+  --sidebar:#1B1917; --sidebar-line:rgba(255,255,255,.08);
+  --r:12px; --r-sm:8px; --sh:0 1px 2px rgba(16,24,40,.04),0 1px 3px rgba(16,24,40,.06);
+  --sh-lg:0 8px 28px -8px rgba(16,24,40,.18);
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;font-size:14px;line-height:1.5}
+.num{font-family:var(--mono);font-feature-settings:"tnum" 1;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+.svgc{width:100%;height:100%}.svgc svg{width:100%;height:100%;display:block}
+.spark{position:absolute;bottom:0;left:0;right:0;height:36px}.spark svg{width:100%;height:100%;display:block}
+
+.app{display:grid;grid-template-columns:228px 1fr;min-height:100vh}
+.side{background:var(--sidebar);color:rgba(255,255,255,.55);display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.side .logo{height:56px;display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid var(--sidebar-line)}
+.side .logo .chip{background:#fff;border-radius:7px;padding:4px 8px;display:inline-flex}
+.side .logo svg{display:block;height:22px;width:auto}
+.side nav{padding:10px;overflow:auto;flex:1}
+.grp{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.3);padding:12px 10px 4px}
+.navi{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:7px;font-size:13px;font-weight:500;color:rgba(255,255,255,.55);cursor:pointer;transition:background .12s,color .12s}
+.navi:hover{background:rgba(255,255,255,.06);color:rgba(255,255,255,.9)}
+.navi.on{background:rgba(242,128,13,.18);color:#fff}
+.navi.on .ic{color:var(--brand)}
+.navi .ic{width:16px;height:16px;color:rgba(255,255,255,.4)}
+.side .foot{border-top:1px solid var(--sidebar-line);padding:12px;display:flex;align-items:center;gap:9px}
+.side .foot .av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand-600));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:11px}
+.side .foot .meta{font-size:12px;color:#fff;line-height:1.3}
+.side .foot .meta small{display:block;color:rgba(255,255,255,.4);font-size:10px}
+
+.main{min-width:0}
+.top{height:56px;background:rgba(246,247,249,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 24px;position:sticky;top:0;z-index:20}
+.top h1{font-size:15px;font-weight:700;margin:0;flex:1}
+.btn{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 14px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--text);transition:.12s}
+.btn:hover{border-color:var(--muted-2)}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.pri:hover{background:var(--brand-600);border-color:var(--brand-600)}
+.btn .ic{width:15px;height:15px}
+.wrap{padding:24px;max-width:1320px;margin:0 auto}
+.tabs{display:flex;gap:4px;padding:0 24px;background:rgba(246,247,249,.85);border-bottom:1px solid var(--line);position:sticky;top:56px;z-index:19;overflow-x:auto}
+.tab{padding:11px 14px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tab:hover{color:var(--text)}
+.tab.on{color:var(--brand);border-color:var(--brand)}
+.panel{display:none}
+.panel.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+.row{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g23{grid-template-columns:2fr 1fr}
+@media(max-width:1000px){.g4{grid-template-columns:repeat(2,1fr)}.g3,.g2,.g23{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.card .hd{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.card .hd h3{font-size:13px;font-weight:700;margin:0;flex:1}
+.card .hd .sub{font-size:12px;color:var(--muted);font-weight:500}
+.card .bd{padding:16px}
+
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--sh);position:relative;overflow:hidden}
+.kpi .ico{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.kpi .ico svg{width:18px;height:18px}
+.kpi .v{font-size:30px;font-weight:800;line-height:1}
+.kpi .l{font-size:12px;color:var(--muted);margin-top:6px;font-weight:500;position:relative;z-index:2}
+.kpi .d{position:absolute;top:14px;right:14px;font-size:11px;font-weight:700;padding:3px 7px;border-radius:20px}
+.d.up{background:var(--green-50);color:var(--green)}
+.d.flat{background:var(--surface-2);color:var(--muted)}
+
+.chartbox{position:relative;height:240px}
+.chartbox.sm{height:190px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:9px;height:9px;border-radius:3px}
+
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.tbl td{padding:11px 12px;border-bottom:1px solid var(--line)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tbody tr:hover td{background:var(--surface-2)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px}
+.pill.g{background:var(--green-50);color:var(--green)}
+.pill.a{background:var(--amber-50);color:var(--amber)}
+.pill.r{background:var(--red-50);color:var(--red)}
+.pill.b{background:var(--blue-50);color:var(--blue)}
+.pill.n{background:var(--surface-2);color:var(--muted)}
+.ava{width:26px;height:26px;border-radius:7px;background:var(--brand-50);color:var(--brand-600);font-weight:700;font-size:11px;display:inline-flex;align-items:center;justify-content:center;margin-right:8px}
+
+.gauge{text-align:center}
+.gauge .wrap-g{position:relative;width:180px;height:104px;margin:0 auto}
+.gauge .val{position:absolute;bottom:2px;left:0;right:0;font-size:32px;font-weight:800}
+.gauge .val small{font-size:14px;color:var(--muted);font-weight:600}
+.gauge .band{font-size:12px;font-weight:700;margin-top:6px;padding:4px 10px;border-radius:20px;display:inline-block}
+
+.find{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:1000px){.find{grid-template-columns:1fr}}
+.fcard{border:1px solid var(--line);border-radius:var(--r-sm);padding:13px 14px;background:var(--surface)}
+.fcard .t{font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.fcard .t .b{width:7px;height:7px;border-radius:50%}
+.fcard p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.55}
+
+.topo{background:radial-gradient(circle at 1px 1px,var(--line) 1px,transparent 0);background-size:22px 22px;border:1px solid var(--line);border-radius:var(--r);position:relative;overflow:hidden}
+.node text{font-family:'Inter';font-size:11px;font-weight:600;fill:var(--text)}
+.node .sub{fill:var(--muted);font-weight:500;font-size:9.5px}
+.lnk{stroke:#C7CDD6;stroke-width:2;fill:none}
+.lnk.trunk{stroke:var(--brand);stroke-width:3}
+.lnk.wl{stroke-dasharray:4 4;stroke:var(--blue)}
+
+.sheet{background:#fff;border:1px solid var(--line);box-shadow:var(--sh-lg);border-radius:6px;width:100%;max-width:820px;margin:0 auto 20px;padding:48px 54px;font-size:13px}
+.sheet h2{font-size:22px;margin:0 0 2px}
+.sheet .rule{height:3px;width:54px;background:var(--brand);border-radius:2px;margin:14px 0 22px}
+.sheet .meta-row{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin:18px 0}
+.sheet h4{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--brand-600);margin:26px 0 10px}
+.sheet p{color:#374151;line-height:1.65}
+.pagehint{text-align:center;font-size:11px;color:var(--muted-2);margin:-8px auto 22px;font-family:var(--mono)}
+.sec-note{font-size:12px;color:var(--muted);margin:2px 0 16px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:transparent;padding:7px 12px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer}
+.seg button.on{background:var(--brand);color:#fff}
+.inp{height:34px;border:1px solid var(--line);border-radius:9px;padding:0 12px 0 32px;font-size:13px;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' fill='none' stroke='%239AA3AF' stroke-width='2' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E") no-repeat 10px center;width:240px}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="logo">
+      <span class="chip">
+        <svg viewBox="0 0 230 70" xmlns="http://www.w3.org/2000/svg" aria-label="Wizz IT">
+          <path d="M8 20c6 0 9 22 15 22s7-22 13-22 7 22 13 22 9-22 15-22" fill="none" stroke="#17140F" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="23" cy="13" r="4.5" fill="#F2800D"/><circle cx="49" cy="13" r="4.5" fill="#17140F"/>
+          <text x="78" y="50" font-family="Inter,sans-serif" font-weight="800" font-size="40" fill="#17140F">Wizz</text>
+          <text x="186" y="50" font-family="Inter,sans-serif" font-weight="800" font-size="22" fill="#F2800D">IT</text>
+        </svg>
+      </span>
+    </div>
+    <nav>
+      <div class="grp">Έρευνα Θέσης</div>
+      <div class="navi on" data-go="dash"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>Επισκόπηση</div>
+      <div class="navi" data-go="surv"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Όλες οι Έρευνες</div>
+      <div class="navi" data-go="audit"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Audit Συμμόρφωσης</div>
+      <div class="navi" data-go="topo"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v4M12 11l-6 6M12 11l6 6"/></svg>Τοπολογία Δικτύου</div>
+      <div class="navi" data-go="report"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Μελέτες / PDF</div>
+      <div class="navi" data-go="cust"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/></svg>Πελάτες</div>
+      <div class="grp">Κύριες Επιλογές</div>
+      <div class="navi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Ερωτήσεις Έρευνας</div>
+      <div class="navi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.6 7.4 13 15l-4-4"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg>Μάρκες / Εξοπλισμός</div>
+      <div class="grp">Εργαλεία</div>
+      <div class="navi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Αναζήτηση ΑΦΜ</div>
+      <div class="navi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>Media</div>
+    </nav>
+    <div class="foot">
+      <span class="av">GK</span>
+      <span class="meta">gkozyris@i4ria.com<small>super admin</small></span>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="top">
+      <h1 id="pt">Επισκόπηση</h1>
+      <button class="btn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Νέα Έρευνα</button>
+      <button class="btn pri"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg>Export PDF</button>
+    </header>
+    <div class="tabs">
+      <div class="tab on" data-go="dash">Dashboard</div>
+      <div class="tab" data-go="audit">Compliance Audit</div>
+      <div class="tab" data-go="topo">Τοπολογία Δικτύου</div>
+      <div class="tab" data-go="report">Μελέτη (PDF)</div>
+      <div class="tab" data-go="cust">Πελάτες</div>
+      <div class="tab" data-go="find">Review ευρήματα</div>
+    </div>
+    <div class="wrap">
+
+      <!-- DASHBOARD -->
+      <section class="panel on" id="dash">
+        <div class="row g4" style="margin-bottom:16px">
+          <div class="kpi">
+            <div class="ico" style="background:var(--brand-50);color:var(--brand-600)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+            <div class="v num">6</div><div class="l">Ενεργές Έρευνες</div>
+            <span class="d up">+2</span><div class="spark" id="sp1"></div>
+          </div>
+          <div class="kpi">
+            <div class="ico" style="background:var(--blue-50);color:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+            <div class="v num">10</div><div class="l">Πελάτες</div>
+            <span class="d up">+10</span><div class="spark" id="sp2"></div>
+          </div>
+          <div class="kpi">
+            <div class="ico" style="background:var(--green-50);color:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+            <div class="v num">66<small style="font-size:16px">%</small></div><div class="l">Μ.Ο. Συμμόρφωσης</div>
+            <span class="d flat">NIS2+ISO</span><div class="spark" id="sp3"></div>
+          </div>
+          <div class="kpi">
+            <div class="ico" style="background:var(--amber-50);color:var(--amber)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div>
+            <div class="v num">3</div><div class="l">Προτάσεις σε εκκρεμότητα</div>
+            <span class="d flat">€ 48.2k</span><div class="spark" id="sp4"></div>
+          </div>
+        </div>
+
+        <div class="row g23" style="margin-bottom:16px">
+          <div class="card">
+            <div class="hd"><h3>Έρευνες & Προτάσεις ανά μήνα</h3><span class="sub">Τελευταίοι 8 μήνες</span></div>
+            <div class="bd"><div class="chartbox svgc" id="cTrend"></div>
+              <div class="legend"><span><i class="dot" style="background:var(--brand)"></i>Προτάσεις</span><span><i class="dot" style="background:var(--blue)"></i>Έρευνες</span></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="hd"><h3>Ροή Ερευνών</h3></div>
+            <div class="bd"><div class="chartbox svgc" id="cFunnel"></div></div>
+          </div>
+        </div>
+
+        <div class="row g23">
+          <div class="card">
+            <div class="hd"><h3>Πρόσφατες Έρευνες</h3><span class="sub">Όλες →</span></div>
+            <table class="tbl">
+              <thead><tr><th>Έρευνα</th><th>Πελάτης</th><th>Τύπος</th><th>Κατάσταση</th><th>Συμμόρφ.</th></tr></thead>
+              <tbody>
+                <tr><td><span class="ava">AI</span>Αποτύπωση IT & Ασφάλειας</td><td>Ξενοδοχεία Αιγαίου</td><td><span class="pill n">Υποδομή</span></td><td><span class="pill b">Προγρ/νη</span></td><td>—</td></tr>
+                <tr><td><span class="ava">N2</span>Audit NIS2 — Προκαταρκτικό</td><td>Ναυτιλιακή Αιγαίου</td><td><span class="pill n">Compliance</span></td><td><span class="pill a">Σε εξέλιξη</span></td><td>—</td></tr>
+                <tr><td><span class="ava">WF</span>Μελέτη Wi-Fi & Switching</td><td>Αφοί Παπαδόπουλοι</td><td><span class="pill n">Δίκτυο</span></td><td><span class="pill b">Προγρ/νη</span></td><td>—</td></tr>
+                <tr><td><span class="ava">SS</span>Site Survey Καταστήματος</td><td>Κρητικά Σούπερ Μάρκετ</td><td><span class="pill n">Δίκτυο</span></td><td><span class="pill g">Ολοκληρ.</span></td><td><span class="num" style="font-weight:700">82%</span></td></tr>
+                <tr><td><span class="ava">MH</span>Audit NIS2 & ISO 27001</td><td>MediHealth Κλινική</td><td><span class="pill n">Compliance</span></td><td><span class="pill a">Σε εξέλιξη</span></td><td><span class="num" style="font-weight:700">66%</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card">
+            <div class="hd"><h3>Κατανομή ανά τομέα</h3></div>
+            <div class="bd"><div class="chartbox sm svgc" id="cDonut"></div>
+              <div class="legend" id="donutLeg"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AUDIT -->
+      <section class="panel" id="audit">
+        <div class="card" style="margin-bottom:16px">
+          <div class="hd"><h3>MediHealth Κλινική ΑΕ — Audit NIS2 & ISO 27001 · 2026</h3><span class="pill a">Σε εξέλιξη</span></div>
+          <div class="bd">
+            <div class="row g3">
+              <div class="gauge"><div class="wrap-g"><div class="svgc" id="gNIS"></div><div class="val num">76<small>%</small></div></div><div style="font-weight:700;margin-top:4px">NIS2</div><div class="band" style="background:var(--blue-50);color:var(--blue)">Καλή συμμόρφωση</div></div>
+              <div class="gauge"><div class="wrap-g"><div class="svgc" id="gISO"></div><div class="val num">55<small>%</small></div></div><div style="font-weight:700;margin-top:4px">ISO/IEC 27001</div><div class="band" style="background:var(--amber-50);color:var(--amber)">Μερική συμμόρφωση</div></div>
+              <div class="gauge"><div class="wrap-g"><div class="svgc" id="gTot"></div><div class="val num">66<small>%</small></div></div><div style="font-weight:700;margin-top:4px">Συνολικά</div><div class="band" style="background:var(--amber-50);color:var(--amber)">Μερική συμμόρφωση</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="row g2" style="margin-bottom:16px">
+          <div class="card"><div class="hd"><h3>NIS2 — Έλεγχοι ανά κατηγορία</h3></div><div class="bd"><div class="chartbox svgc" id="cRadar"></div></div></div>
+          <div class="card"><div class="hd"><h3>ISO 27001 — Annex A controls</h3></div><div class="bd"><div class="chartbox svgc" id="cBars"></div></div></div>
+        </div>
+        <div class="row g2">
+          <div class="card">
+            <div class="hd"><h3>Βασικά κενά (gaps)</h3></div>
+            <table class="tbl"><tbody>
+              <tr><td><span class="pill r">Υψηλό</span></td><td>Σχέδιο επιχειρησιακής συνέχειας (BCP/DRP)</td><td>NIS2</td></tr>
+              <tr><td><span class="pill r">Υψηλό</span></td><td>Δήλωση Εφαρμοσιμότητας (SoA)</td><td>ISO A.5</td></tr>
+              <tr><td><span class="pill a">Μεσαίο</span></td><td>Ασφάλεια προμηθευτών / τρίτων</td><td>NIS2</td></tr>
+              <tr><td><span class="pill a">Μεσαίο</span></td><td>Εσωτερικοί έλεγχοι & ανασκόπηση διοίκησης</td><td>ISO A.5</td></tr>
+              <tr><td><span class="pill a">Μεσαίο</span></td><td>A.6 Έλεγχοι ανθρώπινου παράγοντα</td><td>ISO A.6</td></tr>
+            </tbody></table>
+          </div>
+          <div class="card">
+            <div class="hd"><h3>Επεξήγηση αποτελέσματος</h3></div>
+            <div class="bd" style="font-size:13px;color:#374151;line-height:1.65">
+              <p style="margin-top:0">Η συνολική βαθμολογία <b>66%</b> αντιστοιχεί σε <b>μερική συμμόρφωση</b>. Το NIS2 (76%) είναι σε καλό επίπεδο με αδυναμίες στη <b>συνέχεια λειτουργίας</b> και στην <b>αλυσίδα προμηθευτών</b>. Το ISO 27001 (55%) υστερεί στην <b>τεκμηρίωση ISMS</b> (SoA, εσωτερικοί έλεγχοι).</p>
+              <p><b>Ενέργειες προτεραιότητας:</b></p>
+              <ol style="margin:0;padding-left:18px"><li>Σύνταξη & δοκιμή BCP/DRP</li><li>Έκδοση SoA και πλάνο εσωτερικών ελέγχων</li><li>Συμβατικές ρήτρες ασφάλειας προμηθευτών</li></ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TOPOLOGY -->
+      <section class="panel" id="topo">
+        <div class="toolbar">
+          <div class="seg"><button class="on">Λογική</button><button>Φυσική (rack)</button><button>IP plan</button></div>
+          <span style="font-size:12.5px;color:var(--muted)">Auto-generated από τις απαντήσεις της έρευνας (switches, patch panels, APs, fiber) · drag για αναδιάταξη</span>
+          <span style="flex:1"></span>
+          <button class="btn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg>Export SVG/PDF</button>
+        </div>
+        <div class="card"><div class="bd" style="padding:8px">
+          <div class="topo">
+            <svg viewBox="0 0 980 560" width="100%" style="display:block">
+              <path class="lnk trunk" d="M490 70 L490 130"/>
+              <path class="lnk trunk" d="M490 185 L490 245"/>
+              <path class="lnk trunk" d="M490 300 L250 360"/>
+              <path class="lnk trunk" d="M490 300 L490 360"/>
+              <path class="lnk trunk" d="M490 300 L730 360"/>
+              <path class="lnk" d="M250 415 L140 480"/>
+              <path class="lnk" d="M250 415 L250 480"/>
+              <path class="lnk wl" d="M490 415 L420 480"/>
+              <path class="lnk wl" d="M490 415 L560 480"/>
+              <path class="lnk" d="M730 415 L640 480"/>
+              <path class="lnk" d="M730 415 L820 480"/>
+              <g class="node"><circle cx="490" cy="45" r="26" fill="#fff" stroke="#C7CDD6" stroke-width="2"/><text x="490" y="49" text-anchor="middle">WAN</text><text x="490" y="92" text-anchor="middle" class="sub">Internet · 1Gbps FTTH</text></g>
+              <g class="node"><rect x="440" y="130" width="100" height="42" rx="9" fill="#17140F"/><text x="490" y="151" text-anchor="middle" fill="#fff">Firewall</text><text x="490" y="164" text-anchor="middle" class="sub" style="fill:#F7B778">MikroTik CCR</text></g>
+              <g class="node"><rect x="430" y="245" width="120" height="48" rx="9" fill="#fff" stroke="var(--brand)" stroke-width="2.5"/><text x="490" y="266" text-anchor="middle">Core Switch</text><text x="490" y="281" text-anchor="middle" class="sub">L3 · 48×1G + 4×SFP+</text></g>
+              <g class="node"><rect x="190" y="360" width="120" height="46" rx="9" fill="#fff" stroke="#C7CDD6" stroke-width="2"/><text x="250" y="380" text-anchor="middle">Switch Ορ. 1</text><text x="250" y="395" text-anchor="middle" class="sub">24×PoE+ · Patch A</text></g>
+              <g class="node"><rect x="430" y="360" width="120" height="46" rx="9" fill="#fff" stroke="#C7CDD6" stroke-width="2"/><text x="490" y="380" text-anchor="middle">Switch Ορ. 2</text><text x="490" y="395" text-anchor="middle" class="sub">24×PoE+ · Patch B</text></g>
+              <g class="node"><rect x="670" y="360" width="120" height="46" rx="9" fill="#fff" stroke="#C7CDD6" stroke-width="2"/><text x="730" y="380" text-anchor="middle">Server Switch</text><text x="730" y="395" text-anchor="middle" class="sub">SFP+ · VLAN 90</text></g>
+              <g class="node"><rect x="95" y="480" width="90" height="40" rx="8" fill="var(--surface-2)" stroke="#C7CDD6" stroke-width="1.5"/><text x="140" y="504" text-anchor="middle">22 Clients</text></g>
+              <g class="node"><rect x="205" y="480" width="90" height="40" rx="8" fill="var(--surface-2)" stroke="#C7CDD6" stroke-width="1.5"/><text x="250" y="504" text-anchor="middle">IP Cams ×8</text></g>
+              <g class="node"><rect x="375" y="480" width="90" height="40" rx="8" fill="var(--blue-50)" stroke="var(--blue)" stroke-width="1.5"/><text x="420" y="504" text-anchor="middle" style="fill:var(--blue)">AP ×4</text></g>
+              <g class="node"><rect x="515" y="480" width="90" height="40" rx="8" fill="var(--blue-50)" stroke="var(--blue)" stroke-width="1.5"/><text x="560" y="504" text-anchor="middle" style="fill:var(--blue)">VoIP ×12</text></g>
+              <g class="node"><rect x="595" y="480" width="90" height="40" rx="8" fill="var(--surface-2)" stroke="#C7CDD6" stroke-width="1.5"/><text x="640" y="504" text-anchor="middle">NAS</text></g>
+              <g class="node"><rect x="775" y="480" width="90" height="40" rx="8" fill="var(--surface-2)" stroke="#C7CDD6" stroke-width="1.5"/><text x="820" y="504" text-anchor="middle">Servers ×2</text></g>
+            </svg>
+            <div style="position:absolute;bottom:10px;left:14px;font-size:11px;color:var(--muted);display:flex;gap:16px">
+              <span><i style="background:var(--brand);width:14px;height:3px;border-radius:2px;display:inline-block"></i> Trunk/Uplink</span>
+              <span><i style="background:#C7CDD6;width:14px;height:3px;display:inline-block"></i> Copper</span>
+              <span><i style="width:14px;height:3px;display:inline-block;background-image:repeating-linear-gradient(90deg,var(--blue) 0 3px,transparent 3px 6px)"></i> Wireless</span>
+            </div>
+          </div>
+        </div></div>
+        <div class="card" style="margin-top:16px">
+          <div class="hd"><h3>Inventory εξοπλισμού (από την έρευνα)</h3><span class="sub">auto-generated</span></div>
+          <table class="tbl">
+            <thead><tr><th>Συσκευή</th><th>Τύπος</th><th>Θέση / Rack</th><th>Ports</th><th>VLAN</th><th>PoE</th></tr></thead>
+            <tbody>
+              <tr><td>MikroTik CCR2004</td><td>Firewall/Router</td><td>Rack A · U1</td><td class="num">4×SFP+</td><td class="num">all</td><td>—</td></tr>
+              <tr><td>Core L3 48G</td><td>Switch</td><td>Rack A · U3</td><td class="num">48+4</td><td class="num">10/20/90</td><td><span class="pill g">Ναι</span></td></tr>
+              <tr><td>Access 24-PoE #1</td><td>Switch</td><td>Όροφος 1 · Patch A</td><td class="num">24</td><td class="num">10/20</td><td><span class="pill g">Ναι</span></td></tr>
+              <tr><td>UniFi AP ×4</td><td>Wireless</td><td>Οροφή</td><td class="num">—</td><td class="num">20</td><td><span class="pill g">802.3at</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- REPORT -->
+      <section class="panel" id="report">
+        <div class="toolbar">
+          <span style="font-size:12.5px;color:var(--muted)">Προεπισκόπηση ολοκληρωμένης μελέτης — auto-generated από την έρευνα. Templates:</span>
+          <div class="seg"><button class="on">Τεχνική Μελέτη</button><button>Compliance Report</button><button>Σύνοψη Διοίκησης</button></div>
+          <span style="flex:1"></span>
+          <button class="btn pri"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg>Export PDF</button>
+        </div>
+        <div class="sheet">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start">
+            <div><div style="font-size:11px;letter-spacing:.14em;color:var(--brand-600);font-weight:700">ΤΕΧΝΙΚΗ ΜΕΛΕΤΗ ΥΠΟΔΟΜΗΣ</div>
+              <h2>Αποτύπωση Δικτύου & Ασφάλειας</h2>
+              <div style="color:var(--muted)">MediHealth Κλινική ΑΕ · Υποκατάστημα Αθηνών</div></div>
+            <span style="background:#17140F;border-radius:7px;padding:6px 10px;display:inline-flex"><svg viewBox="0 0 150 56" height="20"><text x="0" y="46" font-family="Inter" font-weight="800" font-size="40" fill="#fff">Wizz</text><text x="108" y="46" font-family="Inter" font-weight="800" font-size="22" fill="#F2800D">IT</text></svg></span>
+          </div>
+          <div class="rule"></div>
+          <div class="meta-row"><span>Αρ. μελέτης: <b class="num">NS-2026-0042</b></span><span>Ημ/νία: <b class="num">10/12/2026</b></span><span>Μηχανικός: <b>Γ. Κοζύρης</b></span></div>
+          <h4>1 · Σύνοψη</h4>
+          <p>Η παρούσα μελέτη αποτυπώνει την υπάρχουσα δικτυακή υποδομή, εντοπίζει αδυναμίες και προτείνει αναβάθμιση δομημένης καλωδίωσης Cat6A, core switching L3 και ενοποιημένου Wi-Fi, με παράλληλη κάλυψη απαιτήσεων NIS2.</p>
+          <h4>2 · Δομημένη Καλωδίωση</h4>
+          <table class="tbl" style="font-size:12.5px"><thead><tr><th>Περιοχή</th><th>Πρίζες</th><th>Κατηγορία</th><th>Patch panel</th></tr></thead>
+          <tbody><tr><td>Όροφος 1 — Γραφεία</td><td class="num">24</td><td>Cat6A</td><td>24p · Rack A</td></tr><tr><td>Όροφος 2 — Εργαστήρια</td><td class="num">18</td><td>Cat6A</td><td>24p · Rack B</td></tr><tr><td>Ισόγειο — Reception</td><td class="num">8</td><td>Cat6</td><td>Patch A</td></tr></tbody></table>
+          <h4>3 · Τοπολογία</h4>
+          <div style="border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--surface-2);text-align:center;color:var(--muted);font-size:12px">[ ενσωματωμένο auto-generated διάγραμμα τοπολογίας — σελίδα 4 ]</div>
+          <h4>4 · Συμμόρφωση NIS2 / ISO 27001</h4>
+          <p>Συνολική βαθμολογία <b>66%</b> (NIS2 76%, ISO 55%). Κύρια κενά: BCP/DRP, SoA, ασφάλεια προμηθευτών. Αναλυτικός πίνακας ευρημάτων στο Παράρτημα Β.</p>
+          <h4>5 · Προτεινόμενη λύση & κόστος</h4>
+          <table class="tbl" style="font-size:12.5px"><thead><tr><th>Είδος</th><th>Ποσ.</th><th>Αξία</th></tr></thead>
+          <tbody><tr><td>Core Switch L3 48G</td><td class="num">1</td><td class="num">€ 3.400</td></tr><tr><td>Access Switch 24-PoE+</td><td class="num">3</td><td class="num">€ 2.850</td></tr><tr><td>Wi-Fi 6 AP</td><td class="num">4</td><td class="num">€ 1.120</td></tr><tr><td style="font-weight:700">Σύνολο (προ ΦΠΑ)</td><td></td><td class="num" style="font-weight:700">€ 7.370</td></tr></tbody></table>
+        </div>
+        <div class="pagehint">σελ. 1 / 9 — Εξώφυλλο · Σύνοψη · Καλωδίωση · Τοπολογία · Compliance · Προσφορά · Παραρτήματα</div>
+      </section>
+
+      <!-- CUSTOMERS -->
+      <section class="panel" id="cust">
+        <div class="toolbar">
+          <input class="inp" placeholder="Αναζήτηση πελάτη, ΑΦΜ, πόλη…">
+          <div class="seg"><button class="on">Όλοι</button><button>Ενεργοί</button><button>Με έρευνες</button></div>
+          <span style="flex:1"></span>
+          <button class="btn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 3H2l8 9.5V19l4 2v-8.5z"/></svg>Φίλτρα</button>
+          <button class="btn pri"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Νέος Πελάτης</button>
+        </div>
+        <div class="card">
+          <table class="tbl">
+            <thead><tr><th>Πελάτης</th><th>ΑΦΜ</th><th>Πόλη</th><th>Κλάδος</th><th>Έρευνες</th><th>Τελ. Audit</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><span class="ava">ΑΠ</span>Αφοί Παπαδόπουλοι ΑΒΕΕ</td><td class="num">094123456</td><td>Θεσσαλονίκη</td><td><span class="pill n">Βιομηχανία</span></td><td class="num">2</td><td><span class="pill g">82%</span></td><td>›</td></tr>
+              <tr><td><span class="ava">ΚΣ</span>Κρητικά Σούπερ Μάρκετ ΑΕ</td><td class="num">998877665</td><td>Ηράκλειο</td><td><span class="pill n">Λιανική</span></td><td class="num">1</td><td><span class="pill g">82%</span></td><td>›</td></tr>
+              <tr><td><span class="ava">ΝΑ</span>Ναυτιλιακή Αιγαίου ΕΠΕ</td><td class="num">112233445</td><td>Πειραιάς</td><td><span class="pill n">Ναυτιλία</span></td><td class="num">1</td><td><span class="pill a">Σε εξέλιξη</span></td><td>›</td></tr>
+              <tr><td><span class="ava">MH</span>MediHealth Κλινική ΑΕ</td><td class="num">556677889</td><td>Αθήνα</td><td><span class="pill n">Υγεία</span></td><td class="num">1</td><td><span class="pill a">66%</span></td><td>›</td></tr>
+              <tr><td><span class="ava">ΞΑ</span>Ξενοδοχεία Αιγαίου Σαντορίνης</td><td class="num">667788990</td><td>Σαντορίνη</td><td><span class="pill n">Τουρισμός</span></td><td class="num">1</td><td><span class="pill n">—</span></td><td>›</td></tr>
+              <tr><td><span class="ava">LE</span>Logistics Express ΑΕ</td><td class="num">223344556</td><td>Ασπρόπυργος</td><td><span class="pill n">Logistics</span></td><td class="num">1</td><td><span class="pill b">Προγρ/νη</span></td><td>›</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- FINDINGS -->
+      <section class="panel" id="find">
+        <h2 style="font-size:19px;margin:4px 0 2px">UI/UX Review — ευρήματα & κατεύθυνση</h2>
+        <p class="sec-note">Αξιολόγηση με ui-ux-pro-max (data-dense dashboard). Brand ευθυγραμμισμένο στο νέο Wizz IT (πορτοκαλί), status green/amber/red, light + dark.</p>
+        <div class="find">
+          <div class="fcard"><div class="t"><span class="b" style="background:var(--red)"></span>Μηδενική οπτικοποίηση</div><p>Τα νούμερα ως κάρτες χωρίς trends. Προσθήκη sparklines, line/bar, donut, radar & gauges.</p></div>
+          <div class="fcard"><div class="t"><span class="b" style="background:var(--red)"></span>Λείπει η τοπολογία</div><p>Auto-generated SVG topology από τις απαντήσεις (switch/patch/AP/fiber), με export.</p></div>
+          <div class="fcard"><div class="t"><span class="b" style="background:var(--red)"></span>Μελέτες/PDF πρόχειρες</div><p>Templated, paginated αναφορές (τεχνική, compliance, σύνοψη) με branding, πίνακες & κόστος.</p></div>
+          <div class="fcard"><div class="t"><span class="b" style="background:var(--amber)"></span>Παλιό χρώμα/brand</div><p>Μπλε #0078D4 → Wizz πορτοκαλί. Ενιαίο σύστημα tokens light/dark.</p></div>
+          <div class="fcard"><div class="t"><span class="b" style="background:var(--amber)"></span>Πυκνότητα & ιεραρχία</div><p>8px rhythm, σαφής τυπογραφική ιεραρχία, tabular αριθμοί.</p></div>
+          <div class="fcard"><div class="t"><span class="b" style="background:var(--amber)"></span>Πίνακες/φίλτρα</div><p>Sortable στήλες, sticky header, row hover, inline φίλτρα & search, empty states.</p></div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<script>
+const C={br:'#F2800D',bl:'#2563EB',gr:'#16A34A',am:'#D97706',gy:'#9AA3AF',ln:'#EFEAE2',mut:'#6B7280'};
+const SVG='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+function svg(vb){return `<svg viewBox="0 0 ${vb[0]} ${vb[1]}" preserveAspectRatio="none" xmlns="${SVG}">`}
+function svgA(vb){return `<svg viewBox="0 0 ${vb[0]} ${vb[1]}" xmlns="${SVG}">`}
+
+// sparkline (area)
+function spark(id,d,c){const W=120,H=36,mx=Math.max(...d),mn=Math.min(...d);
+  const pts=d.map((v,i)=>[i/(d.length-1)*W, H-4-((v-mn)/((mx-mn)||1))*(H-8)]);
+  const line=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+  $(id).innerHTML=svg([W,H])+`<path d="${line} L${W} ${H} L0 ${H} Z" fill="${c}22"/><path d="${line}" fill="none" stroke="${c}" stroke-width="2"/></svg>`;}
+
+// combo: bars + line
+function combo(id,labels,bars,lineD){const W=520,H=240,pl=34,pb=26,pt=10,pr=8;
+  const iw=W-pl-pr,ih=H-pb-pt, mx=Math.max(...bars,...lineD,1), ymax=Math.ceil(mx/2)*2;
+  const x=i=>pl+ (i+0.5)/labels.length*iw;
+  const y=v=>pt+ih-(v/ymax)*ih;
+  let s=svgA([W,H]);
+  for(let g=0;g<=ymax;g+=2){const yy=y(g);s+=`<line x1="${pl}" y1="${yy}" x2="${W-pr}" y2="${yy}" stroke="${C.ln}"/><text x="${pl-6}" y="${yy+3}" text-anchor="end" font-size="10" fill="${C.mut}">${g}</text>`;}
+  const bw=iw/labels.length*0.42;
+  bars.forEach((v,i)=>{const h=(v/ymax)*ih;s+=`<rect x="${x(i)-bw/2}" y="${y(v)}" width="${bw}" height="${h}" rx="4" fill="${C.br}" opacity=".85"/>`;});
+  labels.forEach((l,i)=>s+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="10" fill="${C.mut}">${l}</text>`);
+  const lp=lineD.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join(' ');
+  s+=`<path d="${lp}" fill="none" stroke="${C.bl}" stroke-width="2.5"/>`;
+  lineD.forEach((v,i)=>s+=`<circle cx="${x(i)}" cy="${y(v)}" r="3" fill="${C.bl}"/>`);
+  $(id).innerHTML=s+'</svg>';}
+
+// horizontal bars
+function hbars(id,rows){const W=520,H=240,pl=92,pr=36,pt=8,pb=8,n=rows.length;
+  const iw=W-pl-pr, mx=Math.max(...rows.map(r=>r.v),1), rh=(H-pt-pb)/n, bh=Math.min(26,rh*0.6);
+  let s=svgA([W,H]);
+  rows.forEach((r,i)=>{const cy=pt+i*rh+rh/2, w=(r.v/mx)*iw;
+    s+=`<text x="${pl-8}" y="${cy+4}" text-anchor="end" font-size="11" fill="${C.mut}">${r.l}</text>`;
+    s+=`<rect x="${pl}" y="${cy-bh/2}" width="${iw}" height="${bh}" rx="6" fill="#EDEFF3"/>`;
+    s+=`<rect x="${pl}" y="${cy-bh/2}" width="${w}" height="${bh}" rx="6" fill="${r.c}"/>`;
+    s+=`<text x="${pl+w+8}" y="${cy+4}" font-size="11" font-weight="700" fill="${C.mut}">${r.v}</text>`;});
+  $(id).innerHTML=s+'</svg>';}
+
+// vertical bars
+function vbars(id,rows,max){const W=520,H=240,pl=30,pr=8,pt=12,pb=28,n=rows.length;
+  const iw=W-pl-pr,ih=H-pt-pb,mx=max||Math.max(...rows.map(r=>r.v));
+  const x=i=>pl+(i+0.5)/n*iw, bw=iw/n*0.5;
+  let s=svgA([W,H]);
+  for(let g=0;g<=mx;g+=25){const yy=pt+ih-(g/mx)*ih;s+=`<line x1="${pl}" y1="${yy}" x2="${W-pr}" y2="${yy}" stroke="${C.ln}"/><text x="${pl-6}" y="${yy+3}" text-anchor="end" font-size="10" fill="${C.mut}">${g}</text>`;}
+  rows.forEach((r,i)=>{const h=(r.v/mx)*ih,yy=pt+ih-h;
+    s+=`<rect x="${x(i)-bw/2}" y="${yy}" width="${bw}" height="${h}" rx="5" fill="${r.c}"/>`;
+    s+=`<text x="${x(i)}" y="${yy-5}" text-anchor="middle" font-size="11" font-weight="700" fill="${C.mut}">${r.v}%</text>`;
+    s+=`<text x="${x(i)}" y="${H-9}" text-anchor="middle" font-size="10" fill="${C.mut}">${r.l}</text>`;});
+  $(id).innerHTML=s+'</svg>';}
+
+// donut
+function donut(id,seg){const W=200,H=190,cx=100,cy=95,r=72,rin=44,tot=seg.reduce((a,b)=>a+b.v,0);
+  let a=-Math.PI/2,s=svgA([W,H]);
+  seg.forEach(g=>{const a2=a+g.v/tot*Math.PI*2;
+    const x1=cx+r*Math.cos(a),y1=cy+r*Math.sin(a),x2=cx+r*Math.cos(a2),y2=cy+r*Math.sin(a2);
+    const xi1=cx+rin*Math.cos(a2),yi1=cy+rin*Math.sin(a2),xi2=cx+rin*Math.cos(a),yi2=cy+rin*Math.sin(a);
+    const laf=(a2-a)>Math.PI?1:0;
+    s+=`<path d="M${x1} ${y1} A${r} ${r} 0 ${laf} 1 ${x2} ${y2} L${xi1} ${yi1} A${rin} ${rin} 0 ${laf} 0 ${xi2} ${yi2} Z" fill="${g.c}" stroke="#fff" stroke-width="2"/>`;
+    a=a2;});
+  s+=`<text x="${cx}" y="${cy-2}" text-anchor="middle" font-size="24" font-weight="800" fill="${'#1B2430'}">${tot}</text><text x="${cx}" y="${cy+16}" text-anchor="middle" font-size="10" fill="${C.mut}">σύνολο</text>`;
+  $(id).innerHTML=s+'</svg>';}
+
+// gauge 180deg
+function gauge(id,val,c){const W=180,H=104,cx=90,cy=96,r=74;
+  const pol=(ang)=>[cx+r*Math.cos(Math.PI*(1-ang)),cy-r*Math.sin(Math.PI*(1-ang))];
+  const arc=(f)=>{const[x1,y1]=pol(0),[x2,y2]=pol(f);return `M${x1} ${y1} A${r} ${r} 0 ${f>0.5?1:0} 1 ${x2} ${y2}`};
+  $(id).innerHTML=svgA([W,H])+`<path d="${arc(1)}" fill="none" stroke="#EDEFF3" stroke-width="13" stroke-linecap="round"/><path d="${arc(val/100)}" fill="none" stroke="${c}" stroke-width="13" stroke-linecap="round"/></svg>`;}
+
+// radar
+function radar(id,axes,cur,tgt){const W=520,H=240,cx=260,cy=120,r=92,n=axes.length;
+  const pt=(i,val)=>[cx+r*(val/100)*Math.cos(-Math.PI/2+i/n*2*Math.PI),cy+r*(val/100)*Math.sin(-Math.PI/2+i/n*2*Math.PI)];
+  let s=svgA([W,H]);
+  [25,50,75,100].forEach(g=>{let p=axes.map((_,i)=>pt(i,g));s+=`<polygon points="${p.map(q=>q.join(',')).join(' ')}" fill="none" stroke="${C.ln}"/>`;});
+  axes.forEach((a,i)=>{const[ex,ey]=pt(i,100);s+=`<line x1="${cx}" y1="${cy}" x2="${ex}" y2="${ey}" stroke="${C.ln}"/>`;
+    const[lx,ly]=pt(i,122);s+=`<text x="${lx}" y="${ly+3}" text-anchor="middle" font-size="9.5" fill="${C.mut}">${a}</text>`;});
+  const tp=tgt.map((v,i)=>pt(i,v));s+=`<polygon points="${tp.map(q=>q.join(',')).join(' ')}" fill="none" stroke="${C.gy}" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+  const cp=cur.map((v,i)=>pt(i,v));s+=`<polygon points="${cp.map(q=>q.join(',')).join(' ')}" fill="${C.br}33" stroke="${C.br}" stroke-width="2"/>`;
+  cp.forEach(q=>s+=`<circle cx="${q[0]}" cy="${q[1]}" r="2.5" fill="${C.br}"/>`);
+  s+=`<g font-size="10" fill="${C.mut}"><rect x="420" y="20" width="9" height="9" rx="2" fill="${C.br}"/><text x="434" y="29">Τρέχον</text><rect x="420" y="38" width="9" height="9" rx="2" fill="${C.gy}"/><text x="434" y="47">Στόχος</text></g>`;
+  $(id).innerHTML=s+'</svg>';}
+
+function render(){
+  spark('sp1',[2,3,2,4,3,5,4,6],C.br);spark('sp2',[1,2,3,4,6,7,9,10],C.bl);spark('sp3',[50,55,52,60,58,63,64,66],C.gr);spark('sp4',[1,1,2,1,2,2,3,3],C.am);
+  combo('cTrend',['Μάι','Ιου','Ιουλ','Αυγ','Σεπ','Οκτ','Νοε','Δεκ'],[1,2,1,3,2,3,2,3],[2,3,2,4,3,5,4,6]);
+  hbars('cFunnel',[{l:'Πρόχειρη',v:2,c:C.gy},{l:'Προγρ/νη',v:2,c:C.bl},{l:'Σε εξέλιξη',v:1,c:C.am},{l:'Ολοκληρ.',v:1,c:C.gr}]);
+  const dl=[{l:'Δίκτυο/Υποδομή',v:9,c:C.br},{l:'Compliance',v:5,c:C.bl},{l:'Λογισμικό',v:4,c:C.gr},{l:'IoT/AI',v:3,c:C.am},{l:'VoIP',v:2,c:'#8B5CF6'}];
+  donut('cDonut',dl);
+  $('donutLeg').innerHTML=dl.map(g=>`<span><i class="dot" style="background:${g.c}"></i>${g.l} ${g.v}</span>`).join('');
+  gauge('gNIS',76,C.bl);gauge('gISO',55,C.am);gauge('gTot',66,C.am);
+  radar('cRadar',['Διακυβ.','Διαχ.κινδ.','Περιστ.','Συνέχ.','Backup','Προμηθ.','MFA','Κρυπτ.'],[80,75,85,40,90,45,95,70],[90,90,90,85,90,85,100,90]);
+  vbars('cBars',[{l:'A.5 Οργαν.',v:45,c:C.am},{l:'A.6 Άνθρ.',v:40,c:C.gr=='#16A34A'?'#DC2626':C.gr},{l:'A.7 Φυσ.',v:65,c:C.gr},{l:'A.8 Τεχν.',v:70,c:C.gr}],100);
+}
+render();
+
+const titles={dash:'Επισκόπηση',audit:'Audit Συμμόρφωσης',topo:'Τοπολογία Δικτύου',report:'Μελέτες / PDF',cust:'Πελάτες',surv:'Όλες οι Έρευνες',find:'UI/UX Review'};
+function go(id){if(id==='surv')id='dash';
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===id));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.go===id));
+  document.querySelectorAll('.navi[data-go]').forEach(n=>n.classList.toggle('on',n.dataset.go===id));
+  $('pt').textContent=titles[id]||'Επισκόπηση';window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('[data-go]').forEach(el=>el.addEventListener('click',()=>go(el.dataset.go)));
+document.querySelectorAll('.seg').forEach(s=>s.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{s.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');})));
+</script>
+</body>
+</html>

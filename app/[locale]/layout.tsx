@@ -1,15 +1,15 @@
-import { Inter } from "next/font/google"
+import { Roboto } from "next/font/google"
 import { NextIntlClientProvider, hasLocale } from "next-intl"
 import { getMessages, setRequestLocale } from "next-intl/server"
 import { notFound } from "next/navigation"
 import { locales } from "@/i18n"
 import "../globals.css"
 
-const inter = Inter({
-  subsets: ["latin", "latin-ext"],
-  weight: ["300", "400", "500", "600", "700", "800"],
+const roboto = Roboto({
+  subsets: ["latin", "greek"],
+  weight: ["400", "500", "600", "700"],
   style: ["normal"],
-  variable: "--font-inter",
+  variable: "--font-roboto",
   display: "swap",
   preload: true,
 })
@@ -34,7 +34,7 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale} suppressHydrationWarning>
-      <body className={`${inter.variable} ${inter.className}`}>
+      <body className={`${roboto.variable} ${roboto.className}`}>
         <NextIntlClientProvider locale={locale} messages={messages}>
           {children}
         </NextIntlClientProvider>

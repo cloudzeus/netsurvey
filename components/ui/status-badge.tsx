@@ -31,7 +31,8 @@ export function StatusBadge({ status }: { status: string }) {
   const cfg = STATUS[status]
   if (!cfg) {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-medium bg-gray-100 text-gray-600">
+      <span className="inline-flex items-center gap-1.5 rounded-sm border px-1.5 py-0.5 text-[length:var(--fs-11)] font-semibold uppercase tracking-wide"
+        style={{ borderColor: "var(--border)", color: "var(--foreground-muted)" }}>
         <span className="size-1.5 rounded-full bg-gray-400 flex-shrink-0" />
         {status.replace(/_/g, " ")}
       </span>
@@ -39,7 +40,7 @@ export function StatusBadge({ status }: { status: string }) {
   }
   return (
     <span
-      className="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-medium"
+      className="inline-flex items-center gap-1.5 rounded-sm px-1.5 py-0.5 text-[length:var(--fs-11)] font-semibold uppercase tracking-wide"
       style={{ background: cfg.bg, color: cfg.text }}
     >
       <span

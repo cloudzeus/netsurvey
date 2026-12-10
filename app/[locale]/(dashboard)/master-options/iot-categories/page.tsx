@@ -1,4 +1,5 @@
 import { db } from "@/lib/db"
+import { PageHeader } from "@/components/admin/page"
 import { IotCategoriesTable } from "@/components/master-options/iot-categories-table"
 
 export const metadata = { title: "IoT Categories" }
@@ -10,15 +11,11 @@ export default async function IotCategoriesPage() {
   })
 
   return (
-    <div className="space-y-6 w-full">
-      <div>
-        <h1 className="text-[22px] font-bold tracking-tight" style={{ color: "var(--foreground)" }}>
-          IoT Categories
-        </h1>
-        <p className="text-[12px] mt-0.5" style={{ color: "var(--foreground-muted)" }}>
-          {categories.length} categor{categories.length !== 1 ? "ies" : "y"} · organize IoT and computer vision product groups
-        </p>
-      </div>
+    <div className="space-y-4 w-full">
+      <PageHeader
+        title={<>IoT Categories</>}
+        description={<>{categories.length} categor{categories.length !== 1 ? "ies" : "y"} · organize IoT and computer vision product groups</>}
+      />
       <IotCategoriesTable initialCategories={categories} />
     </div>
   )

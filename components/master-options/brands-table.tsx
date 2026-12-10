@@ -57,8 +57,9 @@ type SortDir = "asc" | "desc"
 function CategoryBadge({ category }: { category: MasterCategory }) {
   const c = CATEGORY_COLORS[category]
   return (
-    <span className="inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold"
+    <span className="inline-flex items-center gap-1 rounded-sm px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide"
       style={{ background: c.bg, color: c.fg }}>
+      <span className="size-1.5 rounded-full" style={{ background: c.fg }} />
       {CATEGORY_LABELS[category]}
     </span>
   )
@@ -493,10 +494,11 @@ export function BrandsTable({ initialBrands }: { initialBrands: BrandRow[] }) {
                     )}
                     {visibleCols.has("isCommon") && (
                       <td className="px-4 py-3.5">
-                        <span className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
+                        <span className="inline-flex items-center gap-1 rounded-sm px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide"
                           style={brand.isCommon
                             ? { background: "#d1fae5", color: "#065f46" }
                             : { background: "var(--muted)", color: "var(--foreground-subtle)" }}>
+                          <span className="size-1.5 rounded-full" style={{ background: brand.isCommon ? "#059669" : "var(--foreground-subtle)" }} />
                           {brand.isCommon ? "Yes" : "No"}
                         </span>
                       </td>

@@ -315,9 +315,10 @@ export function IotCategoriesTable({ initialCategories }: { initialCategories: I
                     <td className="px-4 py-3.5 font-medium truncate"
                       style={{ color: "var(--foreground)" }}>{cat.name}</td>
                     <td className="px-4 py-3.5">
-                      <span className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
+                      <span className="inline-flex items-center gap-1 rounded-sm px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide"
                         style={{ background: cat._count.products > 0 ? "#dbeafe" : "#f1f5f9",
                           color: cat._count.products > 0 ? "#1d4ed8" : "#64748b" }}>
+                        <span className="size-1.5 rounded-full" style={{ background: cat._count.products > 0 ? "#1d4ed8" : "#64748b" }} />
                         {cat._count.products} {cat._count.products === 1 ? "product" : "products"}
                       </span>
                     </td>

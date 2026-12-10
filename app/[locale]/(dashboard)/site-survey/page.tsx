@@ -1,6 +1,8 @@
 import { db } from "@/lib/db"
 import { SiteSurveysTable } from "@/components/site-survey/site-surveys-table"
 import { getTranslations } from "next-intl/server"
+import { PageHeader } from "@/components/admin/page"
+import { ClipboardList } from "lucide-react"
 
 export const metadata = { title: "Site Survey" }
 export const dynamic = "force-dynamic"
@@ -46,15 +48,8 @@ export default async function SiteSurveyPage() {
   }))
 
   return (
-    <div className="p-6 space-y-6">
-      <div>
-        <h1 className="text-[20px] font-semibold tracking-tight" style={{ color: "var(--foreground)" }}>
-          {t("title")}
-        </h1>
-        <p className="text-[13px] mt-1" style={{ color: "var(--muted-foreground)" }}>
-          {t("description")}
-        </p>
-      </div>
+    <div className="space-y-4">
+      <PageHeader title={t("title")} description={t("description")} icon={ClipboardList} />
       <SiteSurveysTable surveys={rows} total={total} users={users} customerOptions={customerOptions} />
     </div>
   )

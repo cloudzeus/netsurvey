@@ -1,4 +1,5 @@
 import { db } from "@/lib/db"
+import { PageHeader } from "@/components/admin/page"
 import { SoftwareVendorsTable } from "@/components/master-options/software-vendors-table"
 
 export const metadata = { title: "Software Vendors" }
@@ -10,15 +11,11 @@ export default async function SoftwareVendorsPage() {
   })
 
   return (
-    <div className="space-y-6 w-full">
-      <div>
-        <h1 className="text-[22px] font-bold tracking-tight" style={{ color: "var(--foreground)" }}>
-          Software Vendors
-        </h1>
-        <p className="text-[12px] mt-0.5" style={{ color: "var(--foreground-muted)" }}>
-          {vendors.length} vendor{vendors.length !== 1 ? "s" : ""} · manage software companies and their products
-        </p>
-      </div>
+    <div className="space-y-4 w-full">
+      <PageHeader
+        title={<>Software Vendors</>}
+        description={<>{vendors.length} vendor{vendors.length !== 1 ? "s" : ""} · manage software companies and their products</>}
+      />
       <SoftwareVendorsTable initialVendors={vendors} />
     </div>
   )

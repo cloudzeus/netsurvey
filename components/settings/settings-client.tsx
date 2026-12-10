@@ -38,7 +38,7 @@ function Field({
 }) {
   return (
     <div>
-      <label className="block text-[11px] font-medium text-[var(--muted-foreground)] mb-1">
+      <label className="block text-xs font-medium text-[var(--muted-foreground)] mb-1">
         {label}{required && <span className="text-[var(--destructive)] ml-0.5">*</span>}
       </label>
       <input

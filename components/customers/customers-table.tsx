@@ -8,6 +8,7 @@ import {
   Paperclip, FileText, FileImage, File as FileIcon, Download, ClipboardList,
 } from "lucide-react"
 import { Btn } from "@/components/ui/btn"
+import { Badge } from "@/components/ui/badge"
 import { cn } from "@/lib/utils"
 import { type ColDef } from "@/hooks/use-table-prefs"
 import { DataTable, type DataColumn, type RowAction } from "@/components/ui/data-table"
@@ -602,7 +603,7 @@ function ExpandedRow({ c, countries, jobtypes, businesses, trdgroups, branchRefr
                         <div key={kad.id} className="flex items-center gap-3 rounded-lg px-3 py-2.5 bg-indigo-500/5 border border-indigo-500/15">
                           <span className="text-[11px] font-mono font-bold text-indigo-400 shrink-0 w-20">{kad.kadCode}</span>
                           <span className="text-[12px] font-medium flex-1" style={{ color: "var(--foreground)" }}>{kad.kadDescription}</span>
-                          <span className="text-[10px] font-bold rounded-full px-2 py-0.5 bg-indigo-500/15 text-indigo-400 border border-indigo-500/25 shrink-0">ΚΥΡΙΑ</span>
+                          <Badge variant="info" className="shrink-0">ΚΥΡΙΑ</Badge>
                         </div>
                       ))}
                     </div>
@@ -618,7 +619,7 @@ function ExpandedRow({ c, countries, jobtypes, businesses, trdgroups, branchRefr
                         <div key={kad.id} className="flex items-center gap-3 rounded-lg px-3 py-2 border border-[var(--border)]/60 hover:bg-[var(--muted)]/30 transition-colors">
                           <span className="text-[11px] font-mono font-semibold shrink-0 w-20" style={{ color: "var(--muted-foreground)" }}>{kad.kadCode}</span>
                           <span className="text-[12px] flex-1" style={{ color: "var(--foreground)" }}>{kad.kadDescription}</span>
-                          <span className="text-[10px] font-bold rounded-full px-2 py-0.5 bg-zinc-500/10 text-zinc-400 border border-zinc-500/20 shrink-0">ΔΕΥΤΕΡ.</span>
+                          <Badge variant="neutral" className="shrink-0">ΔΕΥΤΕΡ.</Badge>
                         </div>
                       ))}
                     </div>
@@ -1012,12 +1013,7 @@ export function CustomersTable({ initialCustomers, total: initialTotal, users }:
       case "email":   return <span className={fg}>{c.email ?? "—"}</span>
       case "isprosp":
         return (
-          <span className={cn("inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-bold border", c.isprosp
-            ? "bg-orange-500/15 text-orange-400 border-orange-500/30"
-            : "bg-indigo-500/15 text-indigo-400 border-indigo-500/30"
-          )}>
-            {c.isprosp ? "Prospect" : "Customer"}
-          </span>
+          <Badge variant={c.isprosp ? "warning" : "info"}>{c.isprosp ? "Prospect" : "Customer"}</Badge>
         )
       case "trdr":    return <span className={cn(muted, "font-mono")}>{c.trdr ?? <span className="opacity-30">—</span>}</span>
       case "address": return <span className={fg}>{c.address ?? "—"}</span>

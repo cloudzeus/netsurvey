@@ -1,5 +1,7 @@
 import { db } from "@/lib/db"
 import { BackupsClient, type BackupRow } from "@/components/backups/backups-client"
+import { PageHeader } from "@/components/admin/page"
+import { Database } from "lucide-react"
 
 export const metadata = { title: "Database Backups" }
 
@@ -21,15 +23,8 @@ export default async function BackupsPage() {
   }))
 
   return (
-    <div className="p-6 space-y-6">
-      <div>
-        <h1 className="text-[20px] font-semibold tracking-tight" style={{ color: "var(--foreground)" }}>
-          Database Backups
-        </h1>
-        <p className="text-[13px] mt-1" style={{ color: "var(--muted-foreground)" }}>
-          Create and restore MySQL backups stored on Bunny CDN
-        </p>
-      </div>
+    <div className="space-y-4">
+      <PageHeader title="Database Backups" description="Create and restore MySQL backups stored on Bunny CDN" icon={Database} />
       <BackupsClient initialBackups={rows} />
     </div>
   )

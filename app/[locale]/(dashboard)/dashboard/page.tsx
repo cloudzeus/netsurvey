@@ -7,65 +7,85 @@ import { getTranslations, getLocale } from "next-intl/server"
 import {
   Building2, ClipboardList, FileText, ArrowRight,
   ChevronRight, Plus, Users, Image,
-  BarChart3, Trophy, MapPin, Clock,
-  Zap, Search,
+  Trophy, MapPin, Clock,
+  Search, BarChart3,
 } from "lucide-react"
+import { PageHeader, KpiTile } from "@/components/admin/page"
 
 export const metadata = { title: "Dashboard" }
 export const dynamic = "force-dynamic"
 
-// ── Constants ────────────────────────────────────────────────────────────────
+// ── Status palette (functional colour only, aligned to design tokens) ─────────
 
 const SURVEY_STATUS = {
-  DRAFT:       { key: "draft",       color: "#94a3b8" },
-  SCHEDULED:   { key: "scheduled",   color: "#3b82f6" },
-  IN_PROGRESS: { key: "in_progress", color: "#f59e0b" },
-  COMPLETED:   { key: "completed",   color: "#16a34a" },
-  CANCELLED:   { key: "cancelled",   color: "#ef4444" },
+  DRAFT:       { color: "var(--foreground-subtle)" },
+  SCHEDULED:   { color: "var(--primary)" },
+  IN_PROGRESS: { color: "var(--warning)" },
+  COMPLETED:   { color: "var(--success)" },
+  CANCELLED:   { color: "var(--danger)" },
 } as const
 
 const PROPOSAL_STATUS = {
-  DRAFT:    { key: "draft",    color: "#94a3b8" },
-  SENT:     { key: "sent",     color: "#2b3a86" },
-  ACCEPTED: { key: "accepted", color: "#16a34a" },
-  REJECTED: { key: "rejected", color: "#ef4444" },
+  DRAFT:    { color: "var(--foreground-subtle)" },
+  SENT:     { color: "var(--primary)" },
+  ACCEPTED: { color: "var(--success)" },
+  REJECTED: { color: "var(--danger)" },
 } as const
 
-// ── Sub-components ───────────────────────────────────────────────────────────
+// ── Primitives (shadcn-admin visual language) ────────────────────────────────
 
-function Sparkline({ values, color }: { values: number[]; color: string }) {
+function Card({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  return (
+    <div
+      className={`rounded-xl border bg-[var(--card)] shadow-[var(--shadow-xs)] ${className}`}
+      style={{ borderColor: "var(--border)" }}
+    >
+      {children}
+    </div>
+  )
+}
+
+function CardHeader({ title, subtitle, action }: { title: string; subtitle?: string; action?: React.ReactNode }) {
+  return (
+    <div className="flex items-center justify-between gap-3 px-5 py-4" style={{ borderBottom: "1px solid var(--border)" }}>
+      <div className="min-w-0">
+        <h2 className="text-sm font-semibold" style={{ color: "var(--foreground)" }}>{title}</h2>
+        {subtitle && <p className="mt-0.5 text-xs" style={{ color: "var(--foreground-muted)" }}>{subtitle}</p>}
+      </div>
+      {action}
+    </div>
+  )
+}
+
+function ViewAll({ href, label }: { href: string; label: string }) {
+  return (
+    <Link href={href} className="flex items-center gap-1 text-xs font-medium hover:underline shrink-0" style={{ color: "var(--primary)" }}>
+      {label} <ArrowRight className="size-3" />
+    </Link>
+  )
+}
+
+// ── Mini area chart (neutral, single accent) ──────────────────────────────────
+
+function AreaChart({ values }: { values: number[] }) {
   if (values.length < 2) return null
   const max = Math.max(...values, 1)
-  const W = 80
-  const H = 28
-  const pad = 2
-  const pts = values
-    .map((v, i) => {
-      const x = (i / (values.length - 1)) * W
-      const y = H - pad - (v / max) * (H - pad * 2)
-      return `${x.toFixed(1)},${y.toFixed(1)}`
-    })
-    .join(" ")
-
+  const W = 100, H = 36, pad = 2
+  const pts = values.map((v, i) => {
+    const x = (i / (values.length - 1)) * W
+    const y = H - pad - (v / max) * (H - pad * 2)
+    return `${x.toFixed(1)},${y.toFixed(1)}`
+  }).join(" ")
   return (
-    <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} fill="none" style={{ overflow: "visible" }}>
+    <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-16 w-full" fill="none">
       <defs>
-        <linearGradient id={`sg-${color.replace("#", "")}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor={color} stopOpacity="0.25" />
-          <stop offset="100%" stopColor={color} stopOpacity="0" />
+        <linearGradient id="area-primary" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="var(--primary)" stopOpacity="0.18" />
+          <stop offset="100%" stopColor="var(--primary)" stopOpacity="0" />
         </linearGradient>
       </defs>
-      <polygon
-        points={`0,${H} ${pts} ${W},${H}`}
-        fill={`url(#sg-${color.replace("#", "")})`}
-      />
-      <polyline
-        points={pts}
-        stroke={color}
-        strokeWidth="1.75"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+      <polygon points={`0,${H} ${pts} ${W},${H}`} fill="url(#area-primary)" />
+      <polyline points={pts} stroke="var(--primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
     </svg>
   )
 }
@@ -131,12 +151,10 @@ export default async function DashboardPage() {
     totalUsers,
     totalMedia,
   ] = await Promise.all([
-    // Customers
     db.customer.count(),
     db.customer.count({ where: { insdate: { gte: thisMonth } } }),
     db.customer.count({ where: { insdate: { gte: lastMonth, lt: thisMonth } } }),
 
-    // Surveys
     db.siteSurvey.groupBy({ by: ["status"], _count: { id: true } }),
     db.siteSurvey.count(),
     db.siteSurvey.findMany({
@@ -148,7 +166,6 @@ export default async function DashboardPage() {
       },
     }),
 
-    // Top customers by survey count
     db.customer.findMany({
       take: 5,
       where: { siteSurveys: { some: {} } },
@@ -161,7 +178,6 @@ export default async function DashboardPage() {
       },
     }),
 
-    // 7-day trends
     db.siteSurvey.findMany({
       where: { createdAt: { gte: sevenDaysAgo } },
       select: { createdAt: true },
@@ -171,7 +187,6 @@ export default async function DashboardPage() {
       select: { insdate: true },
     }),
 
-    // Proposals
     db.surveyProposal.groupBy({ by: ["status"], _count: { id: true } }),
     db.surveyProposal.count(),
     db.surveyProposal.findMany({
@@ -180,10 +195,8 @@ export default async function DashboardPage() {
       include: { survey: { select: { name: true, customer: { select: { name: true } } } } },
     }),
 
-    // Connections
     db.connection.count({ where: { isActive: true } }),
 
-    // Misc
     db.user.count(),
     db.mediaFile.count(),
   ])
@@ -208,7 +221,7 @@ export default async function DashboardPage() {
 
   const customerDelta =
     customersLastMonth > 0
-      ? Number(((customersThisMonth - customersLastMonth) / customersLastMonth) * 100).toFixed(0)
+      ? Math.round(((customersThisMonth - customersLastMonth) / customersLastMonth) * 100)
       : null
 
   const surveysLast7 = bucketByDay(surveysLast7Raw.map((s: { createdAt: Date }) => s.createdAt))
@@ -217,566 +230,279 @@ export default async function DashboardPage() {
       .map((c: { insdate: Date | null }) => c.insdate)
       .filter((d: Date | null): d is Date => d !== null)
   )
+  const surveys7Total = surveysLast7.reduce((a, b) => a + b, 0)
+  const customers7Total = customersLast7.reduce((a, b) => a + b, 0)
 
   const maxTopSurveys = topCustomers[0]?._count.siteSurveys ?? 1
 
-  const timeAgoT: TimeAgoT = (key, values) =>
-    t(`timeAgo.${key}` as never, values as never)
+  const timeAgoT: TimeAgoT = (key, values) => t(`timeAgo.${key}` as never, values as never)
+  const surveyStatusLabel = (status: string) => t(`surveyStatus.${status.toLowerCase()}` as never)
+  const proposalStatusLabel = (status: string) => t(`proposalStatus.${status.toLowerCase()}` as never)
 
-  const surveyStatusLabel = (status: string) =>
-    t(`surveyStatus.${status.toLowerCase()}` as never)
-  const proposalStatusLabel = (status: string) =>
-    t(`proposalStatus.${status.toLowerCase()}` as never)
+  // ── KPI definitions ───────────────────────────────────────────────────────
+
+  const kpis = [
+    {
+      label: t("kpi.surveys"),
+      value: totalSurveys,
+      hint: activeSurveys > 0 ? t("kpi.activeBadge", { count: activeSurveys }) : t("kpi.surveysSubtitle", { count: completedSurveys }),
+      icon: ClipboardList,
+      tone: "blue" as const,
+      change: null,
+      href: "/site-survey",
+    },
+    {
+      label: t("kpi.customers"),
+      value: totalCustomers,
+      hint: customersThisMonth > 0 ? t("kpi.customersSubtitle", { count: customersThisMonth }) : undefined,
+      icon: Building2,
+      tone: "green" as const,
+      change: customerDelta,
+      href: "/customers",
+    },
+    {
+      label: t("kpi.proposals"),
+      value: totalProposals,
+      hint: totalProposals > 0 ? t("kpi.winRate", { rate: acceptanceRate }) : t("kpi.proposalsSubtitle", { accepted: acceptedProposals, sent: proposalMap["SENT"] ?? 0 }),
+      icon: FileText,
+      tone: "amber" as const,
+      change: null,
+      href: "/site-survey",
+    },
+    {
+      label: t("statsFooter.teamMembers"),
+      value: totalUsers,
+      hint: `${t("statsFooter.mediaFiles")} · ${totalMedia.toLocaleString()}`,
+      icon: Users,
+      tone: "violet" as const,
+      change: null,
+      href: "/users",
+    },
+  ]
 
   // ── Render ──────────────────────────────────────────────────────────────────
 
   return (
-    <div className="space-y-5 pb-10 max-w-[1440px]">
+    <div className="space-y-6 pb-10 max-w-[1440px]">
 
-      {/* ── Accent line ───────────────────────────────────────────────────── */}
-      <div className="h-[3px] rounded-full -mx-2" style={{
-        background: "linear-gradient(90deg, #2b3a86 0%, #8b5cf6 25%, #0ea5e9 50%, #16a34a 75%, #f59e0b 100%)",
-        opacity: 0.6,
-      }} />
-
-      {/* ── Hero header ───────────────────────────────────────────────────── */}
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <p className="text-[11px] font-semibold uppercase tracking-widest"
-            style={{ color: "var(--foreground-subtle)" }}>
-            {format(now, "EEEE · d MMMM yyyy", { locale: dateLocale })}
-          </p>
-          <h1 className="text-[24px] font-bold tracking-tight mt-0.5" style={{ color: "var(--foreground)" }}>
-            {t(greetingKey as never)},{" "}
-            <span style={{ color: "var(--primary)" }}>{userName}</span>
-          </h1>
-          <p className="text-[12px] mt-0.5" style={{ color: "var(--foreground-muted)" }}>
-            {t("subtitle", { surveys: totalSurveys, customers: totalCustomers, users: totalUsers })}
-          </p>
-        </div>
-        <div className="flex items-center gap-2 shrink-0 pt-1">
-          <Link href="/customers" className="btn btn-secondary btn-sm">
-            <Building2 className="size-3.5" /> {t("cta.customers")}
-          </Link>
-          <Link href="/site-survey" className="btn btn-primary btn-sm">
-            <Plus className="size-3.5" /> {t("cta.newSurvey")}
-          </Link>
-        </div>
-      </div>
-
-      {/* ── Survey-first KPI Cards (3, Surveys highlighted) ───────────────── */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-
-        {/* Surveys — primary card, spans wider on md+ */}
-        <Link href="/site-survey"
-          className="group rounded-2xl p-5 flex flex-col justify-between overflow-hidden relative hover:shadow-lg transition-all duration-200 hover:-translate-y-[1px] md:col-span-1"
-          style={{
-            background: "linear-gradient(135deg, var(--card) 0%, rgba(234,88,12,0.04) 100%)",
-            border: "1px solid var(--border)",
-            minHeight: 160,
-          }}>
-          <div className="absolute inset-x-0 top-0 h-[3px]" style={{ background: "#ea580c" }} />
-          <div className="flex items-start justify-between">
-            <div className="size-10 rounded-xl flex items-center justify-center" style={{ background: "#fff7ed" }}>
-              <ClipboardList className="size-5" style={{ color: "#ea580c" }} />
-            </div>
-            {activeSurveys > 0 && (
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full"
-                style={{ background: "#fff7ed", color: "#c2410c" }}>
-                {t("kpi.activeBadge", { count: activeSurveys })}
-              </span>
-            )}
-          </div>
-          <div>
-            <p className="text-[38px] font-bold tabular-nums leading-none mt-2"
-              style={{ color: "var(--foreground)" }}>
-              {totalSurveys.toLocaleString()}
-            </p>
-            <div className="flex items-center justify-between mt-2">
-              <div>
-                <p className="text-[13px] font-semibold" style={{ color: "var(--foreground-muted)" }}>
-                  {t("kpi.surveys")}
-                </p>
-                <p className="text-[11px]" style={{ color: "var(--foreground-subtle)" }}>
-                  {t("kpi.surveysSubtitle", { count: completedSurveys })}
-                </p>
-              </div>
-              <div className="opacity-70 group-hover:opacity-100 transition-opacity">
-                <Sparkline values={surveysLast7} color="#ea580c" />
-              </div>
-            </div>
-          </div>
-        </Link>
-
-        {/* Customers */}
-        <Link href="/customers"
-          className="group rounded-2xl p-5 flex flex-col justify-between overflow-hidden relative hover:shadow-lg transition-all duration-200 hover:-translate-y-[1px]"
-          style={{ background: "var(--card)", border: "1px solid var(--border)", minHeight: 160 }}>
-          <div className="absolute inset-x-0 top-0 h-[2px]" style={{ background: "#2b3a86" }} />
-          <div className="flex items-start justify-between">
-            <div className="size-9 rounded-xl flex items-center justify-center" style={{ background: "#eef1fa" }}>
-              <Building2 className="size-[18px]" style={{ color: "#2b3a86" }} />
-            </div>
-            {customerDelta !== null && (
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full"
-                style={{
-                  background: Number(customerDelta) >= 0 ? "#f0fdf4" : "#fef2f2",
-                  color: Number(customerDelta) >= 0 ? "#15803d" : "#b91c1c",
-                }}>
-                {Number(customerDelta) >= 0 ? "▲" : "▼"} {t("kpi.deltaBadge", { delta: Math.abs(Number(customerDelta)) })}
-              </span>
-            )}
-          </div>
-          <div>
-            <p className="text-[34px] font-bold tabular-nums leading-none mt-2"
-              style={{ color: "var(--foreground)" }}>
-              {totalCustomers.toLocaleString()}
-            </p>
-            <div className="flex items-center justify-between mt-1.5">
-              <div>
-                <p className="text-[12px] font-medium" style={{ color: "var(--foreground-muted)" }}>
-                  {t("kpi.customers")}
-                </p>
-                {customersThisMonth > 0 && (
-                  <p className="text-[11px]" style={{ color: "var(--foreground-subtle)" }}>
-                    {t("kpi.customersSubtitle", { count: customersThisMonth })}
-                  </p>
-                )}
-              </div>
-              <div className="opacity-60 group-hover:opacity-100 transition-opacity">
-                <Sparkline values={customersLast7} color="#2b3a86" />
-              </div>
-            </div>
-          </div>
-        </Link>
-
-        {/* Proposals */}
-        <Link href="/site-survey"
-          className="group rounded-2xl p-5 flex flex-col justify-between overflow-hidden relative hover:shadow-lg transition-all duration-200 hover:-translate-y-[1px]"
-          style={{ background: "var(--card)", border: "1px solid var(--border)", minHeight: 160 }}>
-          <div className="absolute inset-x-0 top-0 h-[2px]" style={{ background: "#16a34a" }} />
-          <div className="flex items-start justify-between">
-            <div className="size-9 rounded-xl flex items-center justify-center" style={{ background: "#f0fdf4" }}>
-              <FileText className="size-[18px]" style={{ color: "#16a34a" }} />
-            </div>
-            {totalProposals > 0 && (
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full"
-                style={{ background: "#f0fdf4", color: "#15803d" }}>
-                {t("kpi.winRate", { rate: acceptanceRate })}
-              </span>
-            )}
-          </div>
-          <div>
-            <p className="text-[34px] font-bold tabular-nums leading-none mt-2"
-              style={{ color: "var(--foreground)" }}>
-              {totalProposals.toLocaleString()}
-            </p>
-            <div className="mt-1.5">
-              <p className="text-[12px] font-medium" style={{ color: "var(--foreground-muted)" }}>
-                {t("kpi.proposals")}
-              </p>
-              <p className="text-[11px]" style={{ color: "var(--foreground-subtle)" }}>
-                {t("kpi.proposalsSubtitle", { accepted: acceptedProposals, sent: proposalMap["SENT"] ?? 0 })}
-              </p>
-            </div>
-          </div>
-        </Link>
-
-      </div>
-
-      {/* ── Survey Pipeline (full-width hero panel) ───────────────────────── */}
-      <div className="rounded-2xl p-5"
-        style={{ background: "var(--card)", border: "1px solid var(--border)" }}>
-        <div className="flex items-center justify-between mb-5">
-          <div>
-            <h2 className="text-[13px] font-semibold" style={{ color: "var(--foreground)" }}>
-              {t("pipeline.title")}
-            </h2>
-            <p className="text-[11px] mt-0.5" style={{ color: "var(--foreground-muted)" }}>
-              {t("pipeline.subtitle", { total: totalSurveys })}
-            </p>
-          </div>
-          <Link href="/site-survey"
-            className="text-[11px] font-semibold flex items-center gap-1 hover:underline"
-            style={{ color: "var(--primary)" }}>
-            {t("pipeline.viewAll")} <ArrowRight className="size-3" />
-          </Link>
-        </div>
-
-        {totalSurveys > 0 ? (
+      {/* ── Header ─────────────────────────────────────────────────────────── */}
+      <PageHeader
+        title={`${t(greetingKey as never)}, ${userName}`}
+        description={`${format(now, "EEEE · d MMMM yyyy", { locale: dateLocale })} — ${t("subtitle", { surveys: totalSurveys, customers: totalCustomers, users: totalUsers })}`}
+        actions={
           <>
-            {/* Segmented bar */}
-            <div className="flex h-3 rounded-full overflow-hidden gap-[2px] mb-6">
-              {(["COMPLETED", "IN_PROGRESS", "SCHEDULED", "DRAFT", "CANCELLED"] as const).map((status) => {
-                const count = surveyMap[status] ?? 0
-                if (!count) return null
-                const pct = (count / totalSurveys) * 100
-                return (
-                  <div key={status} title={`${surveyStatusLabel(status)}: ${count}`}
-                    style={{ width: `${pct}%`, background: SURVEY_STATUS[status].color, borderRadius: 4, minWidth: 5 }} />
-                )
-              })}
-            </div>
-
-            {/* Per-status stats */}
-            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
-              {(Object.entries(SURVEY_STATUS) as [keyof typeof SURVEY_STATUS, { key: string; color: string }][]).map(([status, cfg]) => {
-                const count = surveyMap[status] ?? 0
-                const pct = totalSurveys > 0 ? Math.round((count / totalSurveys) * 100) : 0
-                return (
-                  <div key={status}
-                    className="rounded-xl p-3 flex flex-col gap-1 transition-colors"
-                    style={{ background: cfg.color + "10", border: `1px solid ${cfg.color}25` }}>
-                    <div className="size-1.5 rounded-full" style={{ background: cfg.color }} />
-                    <p className="text-[22px] font-bold tabular-nums leading-none mt-1"
-                      style={{ color: "var(--foreground)" }}>
-                      {count}
-                    </p>
-                    <p className="text-[10px] font-semibold leading-tight" style={{ color: cfg.color }}>
-                      {surveyStatusLabel(status)}
-                    </p>
-                    <p className="text-[10px]" style={{ color: "var(--foreground-subtle)" }}>
-                      {pct}%
-                    </p>
-                  </div>
-                )
-              })}
-            </div>
-          </>
-        ) : (
-          <div className="flex flex-col items-center justify-center py-12 gap-3">
-            <div className="size-12 rounded-2xl flex items-center justify-center" style={{ background: "#fff7ed" }}>
-              <ClipboardList className="size-5" style={{ color: "#ea580c" }} />
-            </div>
-            <p className="text-[13px] font-medium" style={{ color: "var(--foreground-muted)" }}>
-              {t("pipeline.empty")}
-            </p>
+            <Link href="/customers" className="btn btn-secondary btn-sm">
+              <Building2 className="size-3.5" /> {t("cta.customers")}
+            </Link>
             <Link href="/site-survey" className="btn btn-primary btn-sm">
-              <Plus className="size-3.5" /> {t("pipeline.createFirst")}
+              <Plus className="size-3.5" /> {t("cta.newSurvey")}
             </Link>
-          </div>
-        )}
-      </div>
-
-      {/* ── Three-column: Recent Surveys | Top Customers | Recent Proposals ─ */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-
-        {/* Recent Surveys */}
-        <div className="rounded-2xl overflow-hidden"
-          style={{ background: "var(--card)", border: "1px solid var(--border)" }}>
-          <div className="px-5 py-4 flex items-center justify-between"
-            style={{ borderBottom: "1px solid var(--border)" }}>
-            <div>
-              <h2 className="text-[13px] font-semibold" style={{ color: "var(--foreground)" }}>
-                {t("recentSurveys.title")}
-              </h2>
-              <p className="text-[11px] mt-0.5" style={{ color: "var(--foreground-muted)" }}>
-                {t("recentSurveys.subtitle")}
-              </p>
-            </div>
-            <Link href="/site-survey"
-              className="text-[11px] font-semibold flex items-center gap-1 hover:underline"
-              style={{ color: "var(--primary)" }}>
-              {t("recentSurveys.viewAll")} <ArrowRight className="size-3" />
-            </Link>
-          </div>
-
-          {recentSurveys.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-10 gap-2">
-              <ClipboardList className="size-6" style={{ color: "var(--foreground-subtle)" }} />
-              <p className="text-[12px]" style={{ color: "var(--foreground-muted)" }}>
-                {t("recentSurveys.empty")}
-              </p>
-            </div>
-          ) : recentSurveys.map((s: any, i: number) => {
-            const sc = SURVEY_STATUS[s.status as keyof typeof SURVEY_STATUS]
-            const isLast = i === recentSurveys.length - 1
-            return (
-              <Link key={s.id} href="/site-survey"
-                className="flex items-center gap-3 px-4 py-3 hover:bg-[var(--muted)]/40 transition-colors group"
-                style={{ borderBottom: isLast ? "none" : "1px solid var(--border)" }}>
-                <div className="size-8 rounded-xl flex items-center justify-center shrink-0"
-                  style={{ background: (sc?.color ?? "#94a3b8") + "18" }}>
-                  <ClipboardList className="size-3.5" style={{ color: sc?.color ?? "#94a3b8" }} />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-[12px] font-semibold truncate" style={{ color: "var(--foreground)" }}>
-                    {s.name}
-                  </p>
-                  <p className="text-[11px] truncate" style={{ color: "var(--foreground-muted)" }}>
-                    {s.customer.name}
-                    {s.customer.city ? ` · ${s.customer.city}` : ""}
-                  </p>
-                </div>
-                <div className="flex items-center gap-1.5 shrink-0">
-                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full"
-                    style={{ background: (sc?.color ?? "#94a3b8") + "18", color: sc?.color ?? "#94a3b8" }}>
-                    {sc ? surveyStatusLabel(s.status) : s.status}
-                  </span>
-                  <ChevronRight className="size-3 opacity-0 group-hover:opacity-50 transition-opacity"
-                    style={{ color: "var(--foreground-muted)" }} />
-                </div>
-              </Link>
-            )
-          })}
-        </div>
-
-        {/* Top Customers */}
-        <div className="rounded-2xl overflow-hidden"
-          style={{ background: "var(--card)", border: "1px solid var(--border)" }}>
-          <div className="px-5 py-4 flex items-center justify-between"
-            style={{ borderBottom: "1px solid var(--border)" }}>
-            <div>
-              <h2 className="text-[13px] font-semibold" style={{ color: "var(--foreground)" }}>
-                {t("topCustomers.title")}
-              </h2>
-              <p className="text-[11px] mt-0.5" style={{ color: "var(--foreground-muted)" }}>
-                {t("topCustomers.subtitle")}
-              </p>
-            </div>
-            <Trophy className="size-4" style={{ color: "#f59e0b" }} />
-          </div>
-
-          {topCustomers.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-10 gap-2">
-              <Building2 className="size-6" style={{ color: "var(--foreground-subtle)" }} />
-              <p className="text-[12px]" style={{ color: "var(--foreground-muted)" }}>
-                {t("topCustomers.empty")}
-              </p>
-            </div>
-          ) : topCustomers.map((c: any, i: number) => {
-            const pct = Math.round((c._count.siteSurveys / maxTopSurveys) * 100)
-            const medalColors = ["#f59e0b", "#94a3b8", "#b45309", "#64748b", "#64748b"]
-            return (
-              <Link key={c.id} href="/customers"
-                className="flex items-center gap-3 px-4 py-3 hover:bg-[var(--muted)]/40 transition-colors group"
-                style={{ borderBottom: i < topCustomers.length - 1 ? "1px solid var(--border)" : "none" }}>
-                <div className="size-6 rounded-lg flex items-center justify-center shrink-0 text-[11px] font-bold"
-                  style={{ background: medalColors[i] + "20", color: medalColors[i] }}>
-                  {i + 1}
-                </div>
-                <div className="size-7 rounded-full flex items-center justify-center shrink-0 text-[10px] font-bold"
-                  style={{ background: "#eef1fa", color: "#2b3a86" }}>
-                  {initials(c.name)}
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-[12px] font-semibold truncate" style={{ color: "var(--foreground)" }}>
-                    {c.name ?? "—"}
-                  </p>
-                  <div className="flex items-center gap-2 mt-0.5">
-                    <div className="flex-1 h-1 rounded-full overflow-hidden" style={{ background: "var(--muted)" }}>
-                      <div className="h-full rounded-full" style={{ width: `${pct}%`, background: "#2b3a86" }} />
-                    </div>
-                  </div>
-                </div>
-                <span className="text-[12px] font-bold tabular-nums shrink-0"
-                  style={{ color: "var(--foreground)" }}>
-                  {c._count.siteSurveys}
-                </span>
-              </Link>
-            )
-          })}
-        </div>
-
-        {/* Recent Proposals */}
-        <div className="rounded-2xl overflow-hidden"
-          style={{ background: "var(--card)", border: "1px solid var(--border)" }}>
-          <div className="px-5 py-4 flex items-center justify-between"
-            style={{ borderBottom: "1px solid var(--border)" }}>
-            <div>
-              <h2 className="text-[13px] font-semibold" style={{ color: "var(--foreground)" }}>
-                {t("recentProposals.title")}
-              </h2>
-              <p className="text-[11px] mt-0.5" style={{ color: "var(--foreground-muted)" }}>
-                {t("recentProposals.subtitle")}
-              </p>
-            </div>
-            <Link href="/site-survey"
-              className="text-[11px] font-semibold flex items-center gap-1 hover:underline"
-              style={{ color: "var(--primary)" }}>
-              {t("recentProposals.viewAll")} <ArrowRight className="size-3" />
-            </Link>
-          </div>
-
-          {recentProposals.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-10 gap-2">
-              <FileText className="size-6" style={{ color: "var(--foreground-subtle)" }} />
-              <p className="text-[12px]" style={{ color: "var(--foreground-muted)" }}>
-                {t("recentProposals.empty")}
-              </p>
-            </div>
-          ) : recentProposals.map((p: any, i: number) => {
-            const pc = PROPOSAL_STATUS[p.status as keyof typeof PROPOSAL_STATUS]
-            const isLast = i === recentProposals.length - 1
-            return (
-              <Link key={p.id} href="/site-survey"
-                className="flex items-center gap-3 px-4 py-3 hover:bg-[var(--muted)]/40 transition-colors group"
-                style={{ borderBottom: isLast ? "none" : "1px solid var(--border)" }}>
-                <div className="size-8 rounded-xl flex items-center justify-center shrink-0"
-                  style={{ background: (pc?.color ?? "#94a3b8") + "18" }}>
-                  <FileText className="size-3.5" style={{ color: pc?.color ?? "#94a3b8" }} />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-[12px] font-semibold truncate" style={{ color: "var(--foreground)" }}>
-                    {p.title}
-                  </p>
-                  <p className="text-[11px] truncate" style={{ color: "var(--foreground-muted)" }}>
-                    {p.survey.customer.name}
-                  </p>
-                </div>
-                <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full shrink-0"
-                  style={{ background: (pc?.color ?? "#94a3b8") + "18", color: pc?.color ?? "#94a3b8" }}>
-                  {pc ? proposalStatusLabel(p.status) : p.status}
-                </span>
-              </Link>
-            )
-          })}
-        </div>
-      </div>
-
-      {/* ── Survey-relevant Quick Access bar ──────────────────────────────── */}
-      <div className="rounded-2xl p-5" style={{ background: "var(--card)", border: "1px solid var(--border)" }}>
-        <h2 className="text-[13px] font-semibold mb-3" style={{ color: "var(--foreground)" }}>
-          {t("quickAccess.title")}
-        </h2>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
-          {([
-            { label: t("quickAccess.newSurvey"),        href: "/site-survey",                      Icon: ClipboardList,   color: "#ea580c" },
-            { label: t("quickAccess.customers"),        href: "/customers",                        Icon: Building2,       color: "#2b3a86" },
-            { label: t("quickAccess.vatLookup"),        href: "/vat-lookup",                       Icon: Search,          color: "#0ea5e9" },
-            { label: t("quickAccess.media"),            href: "/media",                            Icon: Image,           color: "#7c3aed" },
-            { label: t("quickAccess.surveyQuestions"),  href: "/master-options/survey-questions",  Icon: BarChart3,       color: "#16a34a" },
-          ] as const).map((item) => (
-            <Link key={item.label} href={item.href}
-              className="flex items-center gap-2.5 py-2.5 px-3 rounded-xl hover:bg-[var(--muted)]/50 transition-colors group"
-              style={{ border: "1px solid var(--border)" }}>
-              <div className="size-7 rounded-lg flex items-center justify-center shrink-0"
-                style={{ background: item.color + "18" }}>
-                <item.Icon className="size-3.5" style={{ color: item.color }} />
-              </div>
-              <span className="text-[12px] font-medium flex-1 truncate" style={{ color: "var(--foreground)" }}>
-                {item.label}
-              </span>
-            </Link>
-          ))}
-        </div>
-      </div>
-
-      {/* ── Activity Timeline ─────────────────────────────────────────────── */}
-      {(() => {
-        type ActivityItem = {
-          id: string
-          label: string
-          sub: string
-          time: Date
-          iconColor: string
-          iconBg: string
-          type: "survey" | "proposal"
+          </>
         }
+      />
 
-        const items: ActivityItem[] = [
-          ...recentSurveys.map((s: any) => ({
-            id: `s-${s.id}`,
-            label: s.name,
-            sub: t("timeline.surveyType", { customer: s.customer.name }),
-            time: new Date(s.createdAt),
-            iconColor: SURVEY_STATUS[s.status as keyof typeof SURVEY_STATUS]?.color ?? "#94a3b8",
-            iconBg: (SURVEY_STATUS[s.status as keyof typeof SURVEY_STATUS]?.color ?? "#94a3b8") + "18",
-            type: "survey" as const,
-          })),
-          ...recentProposals.map((p: any) => ({
-            id: `p-${p.id}`,
-            label: p.title,
-            sub: t("timeline.proposalType", { customer: p.survey.customer.name }),
-            time: new Date(p.createdAt),
-            iconColor: PROPOSAL_STATUS[p.status as keyof typeof PROPOSAL_STATUS]?.color ?? "#94a3b8",
-            iconBg: (PROPOSAL_STATUS[p.status as keyof typeof PROPOSAL_STATUS]?.color ?? "#94a3b8") + "18",
-            type: "proposal" as const,
-          })),
-        ]
-          .sort((a, b) => b.time.getTime() - a.time.getTime())
-          .slice(0, 8)
+      {/* ── KPI cards ──────────────────────────────────────────────────────── */}
+      <div className="grid grid-cols-2 gap-2 xl:grid-cols-4">
+        {kpis.map((k) => (
+          <KpiTile key={k.label} label={k.label} value={k.value.toLocaleString()} hint={k.hint}
+            icon={k.icon} tone={k.tone} change={k.change} href={k.href} />
+        ))}
+      </div>
 
-        if (items.length === 0) return null
+      {/* ── Chart + pipeline ───────────────────────────────────────────────── */}
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
 
-        return (
-          <div className="rounded-2xl overflow-hidden" style={{ background: "var(--card)", border: "1px solid var(--border)" }}>
-            <div className="px-5 py-4 flex items-center justify-between"
-              style={{ borderBottom: "1px solid var(--border)" }}>
+        {/* 7-day trend chart */}
+        <Card className="lg:col-span-2">
+          <CardHeader
+            title={t("pipeline.title")}
+            subtitle={t("pipeline.subtitle", { total: totalSurveys })}
+            action={<ViewAll href="/site-survey" label={t("pipeline.viewAll")} />}
+          />
+          <div className="p-5">
+            <div className="flex items-end gap-6">
               <div>
-                <h2 className="text-[13px] font-semibold" style={{ color: "var(--foreground)" }}>
-                  {t("timeline.title")}
-                </h2>
-                <p className="text-[11px] mt-0.5" style={{ color: "var(--foreground-muted)" }}>
-                  {t("timeline.subtitle")}
-                </p>
+                <p className="text-xs" style={{ color: "var(--foreground-subtle)" }}>{t("kpi.surveys")}</p>
+                <p className="text-2xl font-semibold tabular-nums" style={{ color: "var(--foreground)" }}>{surveys7Total}</p>
               </div>
-              <Zap className="size-4" style={{ color: "#f59e0b" }} />
+              <div>
+                <p className="text-xs" style={{ color: "var(--foreground-subtle)" }}>{t("kpi.customers")}</p>
+                <p className="text-2xl font-semibold tabular-nums" style={{ color: "var(--foreground-muted)" }}>{customers7Total}</p>
+              </div>
+            </div>
+            <div className="mt-3">
+              <AreaChart values={surveysLast7} />
             </div>
 
-            <div className="px-5 py-4">
-              <div className="relative">
-                <div className="absolute left-3.5 top-0 bottom-0 w-[1px]"
-                  style={{ background: "var(--border)" }} />
-
-                <div className="space-y-4">
-                  {items.map((item) => (
-                    <div key={item.id} className="flex items-start gap-4 relative">
-                      <div className="size-7 rounded-full flex items-center justify-center shrink-0 z-10 relative"
-                        style={{ background: item.iconBg, border: `1.5px solid ${item.iconColor}40` }}>
-                        {item.type === "survey" && <ClipboardList className="size-3" style={{ color: item.iconColor }} />}
-                        {item.type === "proposal" && <FileText className="size-3" style={{ color: item.iconColor }} />}
-                      </div>
-
-                      <div className="flex-1 min-w-0 pt-0.5">
-                        <div className="flex items-start justify-between gap-2">
-                          <div className="min-w-0">
-                            <p className="text-[12px] font-semibold truncate" style={{ color: "var(--foreground)" }}>
-                              {item.label}
-                            </p>
-                            <p className="text-[11px] truncate" style={{ color: "var(--foreground-muted)" }}>
-                              {item.sub}
-                            </p>
-                          </div>
-                          <div className="flex items-center gap-1 shrink-0 mt-0.5">
-                            <Clock className="size-3" style={{ color: "var(--foreground-subtle)" }} />
-                            <span className="text-[10px] tabular-nums" style={{ color: "var(--foreground-subtle)" }}>
-                              {timeAgo(item.time, timeAgoT)}
-                            </span>
-                          </div>
-                        </div>
-                      </div>
+            {totalSurveys > 0 && (
+              <>
+                <div className="mt-5 flex h-2 gap-[2px] overflow-hidden rounded-full">
+                  {(["COMPLETED", "IN_PROGRESS", "SCHEDULED", "DRAFT", "CANCELLED"] as const).map((status) => {
+                    const count = surveyMap[status] ?? 0
+                    if (!count) return null
+                    return (
+                      <div key={status} title={`${surveyStatusLabel(status)}: ${count}`}
+                        style={{ width: `${(count / totalSurveys) * 100}%`, background: SURVEY_STATUS[status].color, minWidth: 4 }} />
+                    )
+                  })}
+                </div>
+                <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+                  {(Object.keys(SURVEY_STATUS) as (keyof typeof SURVEY_STATUS)[]).map((status) => (
+                    <div key={status} className="flex items-center gap-1.5">
+                      <span className="size-2 rounded-full" style={{ background: SURVEY_STATUS[status].color }} />
+                      <span className="text-xs" style={{ color: "var(--foreground-muted)" }}>{surveyStatusLabel(status)}</span>
+                      <span className="text-xs font-semibold tabular-nums" style={{ color: "var(--foreground)" }}>{surveyMap[status] ?? 0}</span>
                     </div>
                   ))}
                 </div>
-              </div>
-            </div>
+              </>
+            )}
           </div>
-        )
-      })()}
+        </Card>
 
-      {/* ── Stats Footer Strip (slim, 3 items) ────────────────────────────── */}
-      <div className="grid grid-cols-3 gap-3">
+        {/* Top customers */}
+        <Card>
+          <CardHeader title={t("topCustomers.title")} subtitle={t("topCustomers.subtitle")}
+            action={<Trophy className="size-4" style={{ color: "var(--foreground-subtle)" }} />} />
+          {topCustomers.length === 0 ? (
+            <div className="flex flex-col items-center gap-2 py-10">
+              <Building2 className="size-6" style={{ color: "var(--foreground-subtle)" }} />
+              <p className="text-xs" style={{ color: "var(--foreground-muted)" }}>{t("topCustomers.empty")}</p>
+            </div>
+          ) : (
+            <div className="p-2">
+              {topCustomers.map((c: any, i: number) => {
+                const pct = Math.round((c._count.siteSurveys / maxTopSurveys) * 100)
+                return (
+                  <Link key={c.id} href="/customers" className="flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-[var(--muted)]">
+                    <span className="w-4 text-xs font-semibold tabular-nums" style={{ color: "var(--foreground-subtle)" }}>{i + 1}</span>
+                    <span className="flex size-7 shrink-0 items-center justify-center rounded-full text-[10px] font-semibold"
+                      style={{ background: "var(--primary-light)", color: "var(--primary)" }}>{initials(c.name)}</span>
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm font-medium" style={{ color: "var(--foreground)" }}>{c.name ?? "—"}</p>
+                      <div className="mt-1 h-1 overflow-hidden rounded-full" style={{ background: "var(--muted)" }}>
+                        <div className="h-full rounded-full" style={{ width: `${pct}%`, background: "var(--primary)" }} />
+                      </div>
+                    </div>
+                    <span className="shrink-0 text-sm font-semibold tabular-nums" style={{ color: "var(--foreground)" }}>{c._count.siteSurveys}</span>
+                  </Link>
+                )
+              })}
+            </div>
+          )}
+        </Card>
+      </div>
+
+      {/* ── Recent surveys + proposals ─────────────────────────────────────── */}
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+
+        {/* Recent surveys */}
+        <Card>
+          <CardHeader title={t("recentSurveys.title")} subtitle={t("recentSurveys.subtitle")}
+            action={<ViewAll href="/site-survey" label={t("recentSurveys.viewAll")} />} />
+          {recentSurveys.length === 0 ? (
+            <div className="flex flex-col items-center gap-2 py-10">
+              <ClipboardList className="size-6" style={{ color: "var(--foreground-subtle)" }} />
+              <p className="text-xs" style={{ color: "var(--foreground-muted)" }}>{t("recentSurveys.empty")}</p>
+            </div>
+          ) : (
+            <div className="p-2">
+              {recentSurveys.map((s: any) => {
+                const color = SURVEY_STATUS[s.status as keyof typeof SURVEY_STATUS]?.color ?? "var(--foreground-subtle)"
+                return (
+                  <Link key={s.id} href="/site-survey" className="group flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-[var(--muted)]">
+                    <span className="size-2 shrink-0 rounded-full" style={{ background: color }} />
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm font-medium" style={{ color: "var(--foreground)" }}>{s.name}</p>
+                      <p className="truncate text-xs" style={{ color: "var(--foreground-muted)" }}>
+                        {s.customer.name}{s.customer.city ? ` · ${s.customer.city}` : ""}
+                      </p>
+                    </div>
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-sm border px-1.5 py-0.5 text-[length:var(--fs-11)] font-semibold uppercase tracking-wide" style={{ borderColor: "var(--border)", color: "var(--foreground-muted)" }}>
+                      <span className="size-1.5 rounded-full" style={{ background: color }} />
+                      {surveyStatusLabel(s.status)}
+                    </span>
+                    <ChevronRight className="size-3.5 shrink-0 opacity-0 transition-opacity group-hover:opacity-40" style={{ color: "var(--foreground-muted)" }} />
+                  </Link>
+                )
+              })}
+            </div>
+          )}
+        </Card>
+
+        {/* Recent proposals */}
+        <Card>
+          <CardHeader title={t("recentProposals.title")} subtitle={t("recentProposals.subtitle")}
+            action={<ViewAll href="/site-survey" label={t("recentProposals.viewAll")} />} />
+          {recentProposals.length === 0 ? (
+            <div className="flex flex-col items-center gap-2 py-10">
+              <FileText className="size-6" style={{ color: "var(--foreground-subtle)" }} />
+              <p className="text-xs" style={{ color: "var(--foreground-muted)" }}>{t("recentProposals.empty")}</p>
+            </div>
+          ) : (
+            <div className="p-2">
+              {recentProposals.map((p: any) => {
+                const color = PROPOSAL_STATUS[p.status as keyof typeof PROPOSAL_STATUS]?.color ?? "var(--foreground-subtle)"
+                return (
+                  <Link key={p.id} href="/site-survey" className="group flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-[var(--muted)]">
+                    <span className="size-2 shrink-0 rounded-full" style={{ background: color }} />
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm font-medium" style={{ color: "var(--foreground)" }}>{p.title}</p>
+                      <p className="truncate text-xs" style={{ color: "var(--foreground-muted)" }}>{p.survey.customer.name}</p>
+                    </div>
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-sm border px-1.5 py-0.5 text-[length:var(--fs-11)] font-semibold uppercase tracking-wide" style={{ borderColor: "var(--border)", color: "var(--foreground-muted)" }}>
+                      <span className="size-1.5 rounded-full" style={{ background: color }} />
+                      {proposalStatusLabel(p.status)}
+                    </span>
+                    <div className="flex shrink-0 items-center gap-1 text-xs tabular-nums" style={{ color: "var(--foreground-subtle)" }}>
+                      <Clock className="size-3" /> {timeAgo(new Date(p.createdAt), timeAgoT)}
+                    </div>
+                  </Link>
+                )
+              })}
+            </div>
+          )}
+        </Card>
+      </div>
+
+      {/* ── Quick access ───────────────────────────────────────────────────── */}
+      <Card className="p-5">
+        <h2 className="mb-3 text-sm font-semibold" style={{ color: "var(--foreground)" }}>{t("quickAccess.title")}</h2>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+          {([
+            { label: t("quickAccess.newSurvey"),       href: "/site-survey",                     Icon: ClipboardList },
+            { label: t("quickAccess.customers"),       href: "/customers",                       Icon: Building2 },
+            { label: t("quickAccess.vatLookup"),       href: "/vat-lookup",                      Icon: Search },
+            { label: t("quickAccess.media"),           href: "/media",                           Icon: Image },
+            { label: t("quickAccess.surveyQuestions"), href: "/master-options/survey-questions", Icon: BarChart3 },
+          ] as const).map((item) => (
+            <Link key={item.label} href={item.href}
+              className="flex items-center gap-2.5 rounded-lg border px-3 py-2.5 transition-colors hover:bg-[var(--muted)]"
+              style={{ borderColor: "var(--border)" }}>
+              <item.Icon className="size-4 shrink-0" style={{ color: "var(--foreground-muted)" }} />
+              <span className="truncate text-sm font-medium" style={{ color: "var(--foreground)" }}>{item.label}</span>
+            </Link>
+          ))}
+        </div>
+      </Card>
+
+      {/* ── Stats footer ───────────────────────────────────────────────────── */}
+      <div className="grid grid-cols-3 gap-4">
         {([
-          { label: t("statsFooter.teamMembers"),  value: totalUsers,               Icon: Users,  color: "#7c3aed", href: "/users" },
-          { label: t("statsFooter.mediaFiles"),   value: totalMedia,               Icon: Image,  color: "#0ea5e9", href: "/media" },
-          { label: t("statsFooter.activePipes"),  value: connections,              Icon: MapPin, color: "#16a34a", href: "/connections" },
-        ] as const).map(({ label, value, Icon, color, href }) => (
-          <Link key={label} href={href}
-            className="flex items-center gap-3 rounded-xl px-4 py-3 hover:shadow-sm transition-all"
-            style={{ background: "var(--card)", border: "1px solid var(--border)" }}>
-            <div className="size-8 rounded-lg flex items-center justify-center shrink-0"
-              style={{ background: color + "15" }}>
-              <Icon className="size-3.5" style={{ color }} />
-            </div>
-            <div className="min-w-0">
-              <p className="text-[18px] font-bold tabular-nums leading-none" style={{ color: "var(--foreground)" }}>
-                {value.toLocaleString()}
-              </p>
-              <p className="text-[11px] mt-0.5 truncate" style={{ color: "var(--foreground-muted)" }}>
-                {label}
-              </p>
-            </div>
+          { label: t("statsFooter.teamMembers"), value: totalUsers,  Icon: Users,  href: "/users" },
+          { label: t("statsFooter.mediaFiles"),  value: totalMedia,  Icon: Image,  href: "/media" },
+          { label: t("statsFooter.activePipes"), value: connections, Icon: MapPin, href: "/connections" },
+        ] as const).map(({ label, value, Icon, href }) => (
+          <Link key={label} href={href}>
+            <Card className="flex items-center gap-3 px-4 py-3 transition-colors hover:border-[var(--border-strong)]">
+              <span className="flex size-8 shrink-0 items-center justify-center rounded-lg" style={{ background: "var(--muted)" }}>
+                <Icon className="size-4" style={{ color: "var(--foreground-muted)" }} />
+              </span>
+              <div className="min-w-0">
+                <p className="text-lg font-semibold leading-none tabular-nums" style={{ color: "var(--foreground)" }}>{value.toLocaleString()}</p>
+                <p className="mt-1 truncate text-xs" style={{ color: "var(--foreground-muted)" }}>{label}</p>
+              </div>
+            </Card>
           </Link>
         ))}
       </div>

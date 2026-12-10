@@ -12,6 +12,7 @@ import {
   PlayCircle, FileBarChart2, ListChecks, X, Sparkles, Send, Mail,
   Lock, Clock, UserCheck, History, CheckCircle2,
 } from "lucide-react"
+import { Badge } from "@/components/ui/badge"
 import { FileUploadDialog, type SectionOption } from "@/components/shared/file-upload-dialog"
 import { Btn } from "@/components/ui/btn"
 import { cn } from "@/lib/utils"
@@ -85,27 +86,31 @@ const SECTION_ICONS: Record<string, React.ReactNode> = {
 }
 
 const SECTION_BADGE_STYLES: Record<string, string> = {
-  hardware_network: "bg-sky-950/70 text-sky-300 border-sky-800/50",
-  software: "bg-violet-950/70 text-violet-300 border-violet-800/50",
-  web_ecommerce: "bg-blue-950/70 text-blue-300 border-blue-800/50",
-  compliance: "bg-rose-950/70 text-rose-300 border-rose-800/50",
-  iot_ai: "bg-teal-950/70 text-teal-300 border-teal-800/50",
+  hardware_network: "bg-sky-50 text-sky-700 border-sky-200",
+  software: "bg-violet-50 text-violet-700 border-violet-200",
+  web_ecommerce: "bg-blue-50 text-blue-700 border-blue-200",
+  compliance: "bg-rose-50 text-rose-700 border-rose-200",
+  iot_ai: "bg-teal-50 text-teal-700 border-teal-200",
 }
 
 const SECTION_COLORS: Record<string, { bg: string; border: string; icon: string; badge: string }> = {
-  hardware_network: { bg: "bg-sky-950/40", border: "border-sky-800/40", icon: "text-sky-300", badge: "bg-sky-950/70 text-sky-300 border-sky-800/50" },
-  software: { bg: "bg-violet-950/40", border: "border-violet-800/40", icon: "text-violet-300", badge: "bg-violet-950/70 text-violet-300 border-violet-800/50" },
-  web_ecommerce: { bg: "bg-blue-950/40", border: "border-blue-800/40", icon: "text-blue-300", badge: "bg-blue-950/70 text-blue-300 border-blue-800/50" },
-  compliance: { bg: "bg-rose-950/40", border: "border-rose-800/40", icon: "text-rose-300", badge: "bg-rose-950/70 text-rose-300 border-rose-800/50" },
-  iot_ai: { bg: "bg-teal-950/40", border: "border-teal-800/40", icon: "text-teal-300", badge: "bg-teal-950/70 text-teal-300 border-teal-800/50" },
+  hardware_network: { bg: "bg-sky-50", border: "border-sky-200", icon: "text-sky-700", badge: "bg-sky-50 text-sky-700 border-sky-200" },
+  software: { bg: "bg-violet-50", border: "border-violet-200", icon: "text-violet-700", badge: "bg-violet-50 text-violet-700 border-violet-200" },
+  web_ecommerce: { bg: "bg-blue-50", border: "border-blue-200", icon: "text-blue-700", badge: "bg-blue-50 text-blue-700 border-blue-200" },
+  compliance: { bg: "bg-rose-50", border: "border-rose-200", icon: "text-rose-700", badge: "bg-rose-50 text-rose-700 border-rose-200" },
+  iot_ai: { bg: "bg-teal-50", border: "border-teal-200", icon: "text-teal-700", badge: "bg-teal-50 text-teal-700 border-teal-200" },
 }
 
 const STATUS_STYLES: Record<string, string> = {
-  DRAFT: "bg-zinc-500/12 text-zinc-400 border-zinc-500/25",
+  DRAFT: "bg-zinc-500/12 text-zinc-600 border-zinc-500/25",
   SCHEDULED: "bg-sky-500/12 text-sky-400 border-sky-500/25",
   IN_PROGRESS: "bg-amber-500/12 text-amber-400 border-amber-500/25",
   COMPLETED: "bg-emerald-500/12 text-emerald-400 border-emerald-500/25",
   CANCELLED: "bg-rose-500/12 text-rose-400 border-rose-500/25",
+}
+
+const STATUS_VARIANT: Record<string, "neutral" | "info" | "warning" | "success" | "danger"> = {
+  DRAFT: "neutral", SCHEDULED: "info", IN_PROGRESS: "warning", COMPLETED: "success", CANCELLED: "danger",
 }
 
 const SURVEY_SECTION_KEYS = [
@@ -168,33 +173,33 @@ const REQ_SECTION_META: Record<string, {
 }> = {
   HARDWARE_NETWORK: {
     icon: <Cpu className="size-3" />,
-    badge: "bg-sky-950/70 text-sky-300 border-sky-800/50",
+    badge: "bg-sky-50 text-sky-700 border-sky-200",
     border: "border-l-sky-500/50",
-    iconBg: "bg-sky-950/70 border-sky-800/50 text-sky-300",
+    iconBg: "bg-sky-50 border-sky-200 text-sky-700",
   },
   SOFTWARE: {
     icon: <ClipboardList className="size-3" />,
-    badge: "bg-violet-950/70 text-violet-300 border-violet-800/50",
+    badge: "bg-violet-50 text-violet-700 border-violet-200",
     border: "border-l-violet-500/50",
-    iconBg: "bg-violet-950/70 border-violet-800/50 text-violet-300",
+    iconBg: "bg-violet-50 border-violet-200 text-violet-700",
   },
   WEB_ECOMMERCE: {
     icon: <Globe className="size-3" />,
-    badge: "bg-blue-950/70 text-blue-300 border-blue-800/50",
+    badge: "bg-blue-50 text-blue-700 border-blue-200",
     border: "border-l-blue-500/50",
-    iconBg: "bg-blue-950/70 border-blue-800/50 text-blue-300",
+    iconBg: "bg-blue-50 border-blue-200 text-blue-700",
   },
   IOT_AI: {
     icon: <Bot className="size-3" />,
-    badge: "bg-teal-950/70 text-teal-300 border-teal-800/50",
+    badge: "bg-teal-50 text-teal-700 border-teal-200",
     border: "border-l-teal-500/50",
-    iconBg: "bg-teal-950/70 border-teal-800/50 text-teal-300",
+    iconBg: "bg-teal-50 border-teal-200 text-teal-700",
   },
   COMPLIANCE: {
     icon: <ShieldCheck className="size-3" />,
-    badge: "bg-rose-950/70 text-rose-300 border-rose-800/50",
+    badge: "bg-rose-50 text-rose-700 border-rose-200",
     border: "border-l-rose-500/50",
-    iconBg: "bg-rose-950/70 border-rose-800/50 text-rose-300",
+    iconBg: "bg-rose-50 border-rose-200 text-rose-700",
   },
 }
 
@@ -511,7 +516,7 @@ function RequirementsTab({ surveyId }: { surveyId: number }) {
                   disabled={generating || !fTitle.trim()}
                   onClick={e => { e.stopPropagation(); generateDescription() }}
                   title={!fTitle.trim() ? t("requirementsTab.enterTitleFirst") : t("requirementsTab.generateWithAi")}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-semibold border border-violet-800/50 bg-violet-950/70 text-violet-300 hover:bg-violet-900/80 hover:border-violet-700/60 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-semibold border border-violet-200 bg-violet-50 text-violet-700 hover:bg-violet-100 hover:border-violet-300 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   {generating ? <Loader2 className="size-3 animate-spin" /> : <Sparkles className="size-3" />}
                   {generating ? t("requirementsTab.generating") : t("requirementsTab.generateWithAi")}
@@ -543,7 +548,7 @@ function RequirementsTab({ surveyId }: { surveyId: number }) {
                   <Paperclip className="size-3.5 shrink-0 text-indigo-400" />
                   <a href={editTarget.fileUrl} target="_blank" rel="noopener noreferrer"
                     onClick={e => e.stopPropagation()}
-                    className="flex-1 text-[11px] font-medium text-indigo-400 hover:text-indigo-300 truncate">
+                    className="flex-1 text-[11px] font-medium text-indigo-400 hover:text-indigo-700 truncate">
                     {editTarget.fileName}
                   </a>
                   <span className="text-[10px] shrink-0" style={{ color: "var(--muted-foreground)" }}>{t("requirementsTab.replaceBelow")}</span>
@@ -911,9 +916,7 @@ function ExpandedRow({
               </p>
             </DetailBlock>
             <DetailBlock label={t("detailsTab.status")}>
-              <span className={cn("inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-medium border", STATUS_STYLES[survey.status] ?? STATUS_STYLES.DRAFT)}>
-                {statusLabel(survey.status)}
-              </span>
+              <Badge variant={STATUS_VARIANT[survey.status] ?? "neutral"}>{statusLabel(survey.status)}</Badge>
             </DetailBlock>
             <DetailBlock label={t("detailsTab.lastUpdated")}>
               <p className="text-[13px] font-semibold" style={{ color: "var(--foreground)" }}>
@@ -957,8 +960,8 @@ function ExpandedRow({
                     <div className={cn(
                       "size-7 rounded-md border flex items-center justify-center shrink-0",
                       completed || allDone
-                        ? "bg-emerald-950/70 border-emerald-800/50 text-emerald-300"
-                        : SECTION_BADGE_STYLES[s] ?? "bg-indigo-950/70 border-indigo-800/50 text-indigo-300",
+                        ? "bg-emerald-50 border-emerald-200 text-emerald-700"
+                        : SECTION_BADGE_STYLES[s] ?? "bg-indigo-50 border-indigo-200 text-indigo-700",
                     )}>
                       {(completed || allDone) ? <Check className="size-3.5" strokeWidth={2.5} /> : SECTION_ICONS[s]}
                     </div>
@@ -969,28 +972,17 @@ function ExpandedRow({
 
                     {/* Q&A progress badge */}
                     {hasStats && (
-                      <span className={cn(
-                        "text-[11px] font-semibold px-2 py-0.5 rounded-full ring-1 ring-inset tabular-nums",
-                        allDone
-                          ? "bg-emerald-950/70 text-emerald-300 ring-emerald-800/60"
-                          : started
-                            ? "bg-amber-950/70 text-amber-300 ring-amber-800/60"
-                            : "bg-zinc-800/80 text-zinc-400 ring-zinc-700/60",
-                      )}>
+                      <Badge variant={allDone ? "success" : started ? "warning" : "neutral"} className="tabular-nums">
                         {stats.answered}/{stats.total}
-                      </span>
+                      </Badge>
                     )}
 
                     {/* Invitation status badge */}
                     {completed && (
-                      <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full ring-1 ring-inset bg-emerald-950/70 text-emerald-300 ring-emerald-800/60">
-                        <Lock className="size-3" /> {t("invitation.customerSubmitted")}
-                      </span>
+                      <Badge variant="success"><Lock className="size-3" /> {t("invitation.customerSubmitted")}</Badge>
                     )}
                     {pending && !completed && (
-                      <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full ring-1 ring-inset bg-amber-950/70 text-amber-300 ring-amber-800/60">
-                        <Clock className="size-3" /> {t("invitation.awaitingResponse")}
-                      </span>
+                      <Badge variant="warning"><Clock className="size-3" /> {t("invitation.awaitingResponse")}</Badge>
                     )}
 
                     {/* Action buttons */}
@@ -1143,12 +1135,12 @@ function ExpandedRow({
                   <p className="text-[14px] font-semibold truncate" style={{ color: "var(--foreground)" }}>{f.name}</p>
                   <div className="flex items-center gap-1.5 mt-1 flex-wrap">
                     {f.type && (
-                      <span className="px-2 py-0.5 rounded text-[11px] font-medium uppercase tracking-wide ring-1 ring-inset bg-indigo-950/70 text-indigo-300 ring-indigo-800/50">
+                      <span className="px-2 py-0.5 rounded text-[11px] font-medium uppercase tracking-wide ring-1 ring-inset bg-indigo-50 text-indigo-700 ring-indigo-200">
                         {f.type}
                       </span>
                     )}
                     {f.section && (
-                      <span className="px-2 py-0.5 rounded text-[11px] font-medium uppercase tracking-wide ring-1 ring-inset bg-amber-950/70 text-amber-300 ring-amber-800/50">
+                      <span className="px-2 py-0.5 rounded text-[11px] font-medium uppercase tracking-wide ring-1 ring-inset bg-amber-50 text-amber-700 ring-amber-200">
                         {sectionLabel(f.section)}
                       </span>
                     )}
@@ -1163,7 +1155,7 @@ function ExpandedRow({
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={e => e.stopPropagation()}
-                    className="rounded-lg p-2 hover:bg-indigo-500/10 hover:text-indigo-300 transition-colors"
+                    className="rounded-lg p-2 hover:bg-indigo-500/10 hover:text-indigo-700 transition-colors"
                     style={{ color: "var(--muted-foreground)" }}
                     title={t("filesTab.download")}
                   >
@@ -1185,7 +1177,7 @@ function ExpandedRow({
             {!filesLoading && (
               <button
                 onClick={onUploadFiles}
-                className="flex items-center gap-2 rounded-lg px-4 py-2.5 text-[13px] font-semibold border border-dashed border-[var(--border)] hover:border-indigo-500/40 hover:bg-indigo-500/5 hover:text-indigo-300 transition-colors mt-1"
+                className="flex items-center gap-2 rounded-lg px-4 py-2.5 text-[13px] font-semibold border border-dashed border-[var(--border)] hover:border-indigo-500/40 hover:bg-indigo-500/5 hover:text-indigo-700 transition-colors mt-1"
                 style={{ color: "var(--muted-foreground)" }}
               >
                 <Plus className="size-4" />
@@ -1205,7 +1197,7 @@ function ExpandedRow({
         {/* ── Proposal tab ── */}
         {tab === "proposal" && (
           <div className="flex flex-col items-center justify-center gap-4 py-12" onClick={e => e.stopPropagation()}>
-            <div className="size-12 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-300">
+            <div className="size-12 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-700">
               <FileText className="size-6" />
             </div>
             <div className="text-center">
@@ -1301,7 +1293,7 @@ function ExpandedRow({
                   {/* Filled by metadata */}
                   {resultsMetadata && (
                     <div className="rounded-xl border border-[var(--border)] bg-[var(--muted)]/20 px-4 py-3 flex items-center gap-3">
-                      <div className="size-8 rounded-full flex items-center justify-center bg-indigo-950/70 border border-indigo-800/50 text-indigo-300 shrink-0">
+                      <div className="size-8 rounded-full flex items-center justify-center bg-indigo-50 border border-indigo-200 text-indigo-700 shrink-0">
                         {resultsMetadata.filledByType === "CUSTOMER" ? <UserCheck className="size-4" /> : <User className="size-4" />}
                       </div>
                       <div className="flex-1 min-w-0">
@@ -1338,7 +1330,7 @@ function ExpandedRow({
                           }}
                           className={cn("w-full flex items-center gap-3 px-5 py-3.5 transition-colors hover:brightness-110", SECTION_COLORS[sec]?.bg ?? "bg-[var(--muted)]/20")}
                         >
-                          <div className={cn("size-7 rounded-lg flex items-center justify-center border shrink-0", SECTION_COLORS[sec]?.badge ?? "bg-indigo-950/70 border-indigo-800/50 text-indigo-300")}>
+                          <div className={cn("size-7 rounded-lg flex items-center justify-center border shrink-0", SECTION_COLORS[sec]?.badge ?? "bg-indigo-50 border-indigo-200 text-indigo-700")}>
                             {SECTION_ICONS[sec]}
                           </div>
                           <p className="text-[14px] font-bold flex-1 text-left" style={{ color: "var(--foreground)" }}>
@@ -1346,8 +1338,8 @@ function ExpandedRow({
                           </p>
                           <span className={cn("text-[11px] font-semibold px-2.5 py-1 rounded-full border tabular-nums shrink-0",
                             answered === questions.length && questions.length > 0
-                              ? "bg-emerald-950/70 text-emerald-300 border-emerald-800/50"
-                              : "bg-zinc-800/80 text-zinc-400 border-zinc-700/60"
+                              ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                              : "bg-zinc-100 text-zinc-600 border-zinc-200"
                           )}>
                             {t("resultsTab.answered", { answered, total: questions.length })}
                           </span>
@@ -1371,8 +1363,8 @@ function ExpandedRow({
                                       <span className={cn(
                                         "size-6 rounded-full flex items-center justify-center text-[10px] font-black tabular-nums border shrink-0",
                                         devices.length > 0
-                                          ? "bg-emerald-950/70 text-emerald-300 border-emerald-800/50"
-                                          : "bg-zinc-800/80 text-zinc-400 border-zinc-700/60",
+                                          ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                                          : "bg-zinc-100 text-zinc-600 border-zinc-200",
                                       )}>
                                         {devices.length > 0 ? <CheckCircle2 className="size-3.5 text-emerald-400" /> : idx + 1}
                                       </span>
@@ -1431,8 +1423,8 @@ function ExpandedRow({
                                     <span className={cn(
                                       "size-6 rounded-full flex items-center justify-center text-[10px] font-black tabular-nums border",
                                       isAnswered
-                                        ? "bg-emerald-950/70 text-emerald-300 border-emerald-800/50"
-                                        : "bg-zinc-800/80 text-zinc-400 border-zinc-700/60",
+                                        ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                                        : "bg-zinc-100 text-zinc-600 border-zinc-200",
                                     )}>
                                       {isAnswered ? <CheckCircle2 className="size-3.5 text-emerald-400" /> : idx + 1}
                                     </span>
@@ -1509,8 +1501,8 @@ function ExpandedRow({
                             <span className={cn(
                               "shrink-0 mt-0.5 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium ring-1 ring-inset",
                               h.changedByType === "CUSTOMER"
-                                ? "bg-emerald-950/70 text-emerald-300 ring-emerald-800/60"
-                                : "bg-indigo-950/70 text-indigo-300 ring-indigo-800/60",
+                                ? "bg-emerald-50 text-emerald-700 ring-emerald-200"
+                                : "bg-indigo-50 text-indigo-700 ring-indigo-200",
                             )}>
                               {h.changedByType === "CUSTOMER" ? <UserCheck className="size-3" /> : <User className="size-3" />}
                               {h.changedByType === "CUSTOMER" ? t("historyTab.customer") : t("historyTab.admin")}
@@ -1780,9 +1772,9 @@ export function SiteSurveysTable({ surveys: initialSurveys, total: initialTotal,
                     key={sec}
                     title={customerDone ? t("invitation.customerSubmittedTitle") : undefined}
                     className={cn(
-                      "inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[10px] font-medium border",
+                      "inline-flex items-center gap-1 rounded-sm px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide border",
                       customerDone
-                        ? "bg-emerald-500/12 text-emerald-400 border-emerald-500/25"
+                        ? "bg-emerald-50 text-emerald-700 border-emerald-200"
                         : SECTION_BADGE_STYLES[sec] ?? "bg-[var(--muted)] border-[var(--border)] text-[var(--muted-foreground)]",
                     )}
                   >
@@ -1797,9 +1789,7 @@ export function SiteSurveysTable({ surveys: initialSurveys, total: initialTotal,
       case "status":
         return (
           <td key="status" className="px-3 py-3">
-            <span className={cn("inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold border", STATUS_STYLES[s.status] ?? STATUS_STYLES.DRAFT)}>
-              {statusLabel(s.status)}
-            </span>
+            <Badge variant={STATUS_VARIANT[s.status] ?? "neutral"}>{statusLabel(s.status)}</Badge>
           </td>
         )
       case "createdAt":
@@ -2000,7 +1990,7 @@ export function SiteSurveysTable({ surveys: initialSurveys, total: initialTotal,
                               </DropdownMenu.Item>
                               <DropdownMenu.Item
                                 onSelect={() => setAiSurvey(s)}
-                                className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm cursor-pointer select-none outline-none hover:bg-violet-950/40 text-violet-300 transition-colors"
+                                className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm cursor-pointer select-none outline-none hover:bg-violet-50 text-violet-700 transition-colors"
                               >
                                 <Sparkles className="size-3.5 text-violet-400" /> AI Ανάλυση
                               </DropdownMenu.Item>

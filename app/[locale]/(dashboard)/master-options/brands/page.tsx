@@ -1,4 +1,5 @@
 import { db } from "@/lib/db"
+import { PageHeader } from "@/components/admin/page"
 import { BrandsTable } from "@/components/master-options/brands-table"
 import type { MasterCategory } from "@prisma/client"
 
@@ -12,15 +13,11 @@ export default async function BrandsPage() {
   }))
 
   return (
-    <div className="space-y-6 w-full">
-      <div>
-        <h1 className="text-[22px] font-bold tracking-tight" style={{ color: "var(--foreground)" }}>
-          Brands
-        </h1>
-        <p className="text-[12px] mt-0.5" style={{ color: "var(--foreground-muted)" }}>
-          {brands.length} brand{brands.length !== 1 ? "s" : ""} · hardware & networking manufacturers
-        </p>
-      </div>
+    <div className="space-y-4 w-full">
+      <PageHeader
+        title={<>Brands</>}
+        description={<>{brands.length} brand{brands.length !== 1 ? "s" : ""} · hardware & networking manufacturers</>}
+      />
       <BrandsTable initialBrands={brands} />
     </div>
   )

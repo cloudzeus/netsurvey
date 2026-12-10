@@ -73,8 +73,9 @@ type VendorOption = { id: number; name: string }
 function TypeBadge({ type }: { type: SoftwareType }) {
   const c = TYPE_COLORS[type]
   return (
-    <span className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
+    <span className="inline-flex items-center gap-1 rounded-sm px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide"
       style={{ background: c.bg, color: c.fg }}>
+      <span className="size-1.5 rounded-full" style={{ background: c.fg }} />
       {TYPE_LABELS[type]}
     </span>
   )

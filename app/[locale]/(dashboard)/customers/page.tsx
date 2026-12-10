@@ -1,6 +1,8 @@
 import { db } from "@/lib/db"
 import { CustomersTable } from "@/components/customers/customers-table"
 import type { CustomerRow } from "@/components/customers/customer-dialog"
+import { PageHeader } from "@/components/admin/page"
+import { Users2 } from "lucide-react"
 
 export const metadata = { title: "Customers" }
 
@@ -23,15 +25,8 @@ export default async function CustomersPage() {
   }))
 
   return (
-    <div className="p-6 space-y-6">
-      <div>
-        <h1 className="text-[20px] font-semibold tracking-tight" style={{ color: "var(--foreground)" }}>
-          Customers
-        </h1>
-        <p className="text-[13px] mt-1" style={{ color: "var(--muted-foreground)" }}>
-          Διαχείριση πελατών, υποκαταστημάτων &amp; επαφών
-        </p>
-      </div>
+    <div className="space-y-4">
+      <PageHeader title="Customers" description="Διαχείριση πελατών, υποκαταστημάτων & επαφών" icon={Users2} />
       <CustomersTable initialCustomers={rows} total={total} users={users} />
     </div>
   )

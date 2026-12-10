@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "timestamp": "2026-12-09T15:27:46.337Z",
+  "timestamp": "2026-12-10T07:45:49.953Z",
   "source": "auto-postool",
   "partial": false,
   "phase": null,
@@ -26,7 +26,7 @@
     },
     {
       "status": "M",
-      "path": "app/[locale]/(dashboard)/customers/[id]/page.tsx"
+      "path": "app/[locale]/(dashboard)/backups/page.tsx"
     },
     {
       "status": "M",
@@ -38,35 +38,111 @@
     },
     {
       "status": "M",
+      "path": "app/[locale]/(dashboard)/layout.tsx"
+    },
+    {
+      "status": "M",
+      "path": "app/[locale]/(dashboard)/master-options/asset-types/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "app/[locale]/(dashboard)/master-options/brands/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "app/[locale]/(dashboard)/master-options/digital-tools/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "app/[locale]/(dashboard)/master-options/iot-categories/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "app/[locale]/(dashboard)/master-options/iot-products/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "app/[locale]/(dashboard)/master-options/software-products/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "app/[locale]/(dashboard)/master-options/software-vendors/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "app/[locale]/(dashboard)/master-options/survey-questions/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "app/[locale]/(dashboard)/master-options/web-platforms/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "app/[locale]/(dashboard)/media/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "app/[locale]/(dashboard)/projects/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "app/[locale]/(dashboard)/roles/page.tsx"
+    },
+    {
+      "status": "M",
       "path": "app/[locale]/(dashboard)/settings/page.tsx"
     },
     {
       "status": "M",
-      "path": "app/api/site-surveys/[id]/ai-analysis/export/route.ts"
+      "path": "app/[locale]/(dashboard)/site-survey/page.tsx"
     },
     {
       "status": "M",
-      "path": "app/api/site-surveys/[id]/export/route.ts"
+      "path": "app/[locale]/(dashboard)/vat-lookup/page.tsx"
     },
     {
       "status": "M",
-      "path": "app/api/site-surveys/[id]/proposals/export/route.ts"
+      "path": "app/globals.css"
     },
     {
       "status": "M",
-      "path": "app/layout.tsx"
-    },
-    {
-      "status": "D",
-      "path": "components/audit/audit-table.tsx"
+      "path": "components/customers/customers-table.tsx"
     },
     {
       "status": "M",
-      "path": "components/customers/customer-dialog.tsx"
+      "path": "components/master-options/asset-types-table.tsx"
     },
     {
-      "status": "D",
-      "path": "components/dashboard/stats-cards.tsx"
+      "status": "M",
+      "path": "components/master-options/brands-table.tsx"
+    },
+    {
+      "status": "M",
+      "path": "components/master-options/digital-tools-table.tsx"
+    },
+    {
+      "status": "M",
+      "path": "components/master-options/iot-categories-table.tsx"
+    },
+    {
+      "status": "M",
+      "path": "components/master-options/iot-products-table.tsx"
+    },
+    {
+      "status": "M",
+      "path": "components/master-options/software-products-table.tsx"
+    },
+    {
+      "status": "M",
+      "path": "components/master-options/software-vendors-table.tsx"
+    },
+    {
+      "status": "M",
+      "path": "components/master-options/survey-questions-table.tsx"
+    },
+    {
+      "status": "M",
+      "path": "components/master-options/web-platforms-table.tsx"
     },
     {
       "status": "M",
@@ -74,37 +150,41 @@
     },
     {
       "status": "M",
-      "path": "messages/el.json"
+      "path": "components/site-survey/site-surveys-table.tsx"
     },
     {
       "status": "M",
-      "path": "messages/en.json"
+      "path": "components/ui/data-table.tsx"
     },
     {
       "status": "M",
-      "path": "package-lock.json"
-    },
-    {
-      "status": "M",
-      "path": "package.json"
-    },
-    {
-      "status": "M",
-      "path": "prisma/schema.prisma"
-    },
-    {
-      "status": "M",
-      "path": "prisma/seed.ts"
-    },
-    {
-      "status": "M",
-      "path": "tsconfig.json"
+      "path": "components/ui/status-badge.tsx"
     },
     {
       "status": "??",
-      "path": "lib/compliance-scoring.ts"
+      "path": ".claude/"
+    },
+    {
+      "status": "??",
+      "path": "AGENTS.md"
+    },
+    {
+      "status": "??",
+      "path": "components/admin/"
+    },
+    {
+      "status": "??",
+      "path": "components/dashboard/site-header.tsx"
+    },
+    {
+      "status": "??",
+      "path": "components/ui/badge.tsx"
+    },
+    {
+      "status": "??",
+      "path": "scripts/"
     }
   ],
   "next_action": null,
-  "context_notes": "Recent commits:\n3be11ff chore: fork softone-admin-dashboard into standalone NetSurvey app"
+  "context_notes": "Recent commits:\nd1b29f4 feat(netsurvey): unify customer dialog on form kit, export-all, demo data\nf71dd29 feat(netsurvey): shared form kit + relight modal forms for the light theme\n7e9efda feat(netsurvey): warm palette + migrate Users & Projects to shared DataTable\nfc7ee7f feat(netsurvey): switch app font from Roboto to Open Sans\n817ad0e feat(netsurvey): migrate Customers page to shared DataTable (server mode)"
 }

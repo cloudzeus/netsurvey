@@ -1,4 +1,5 @@
 import { db } from "@/lib/db"
+import { PageHeader } from "@/components/admin/page"
 import { SurveyQuestionsTable } from "@/components/master-options/survey-questions-table"
 
 export const metadata = { title: "Survey Questions" }
@@ -21,15 +22,11 @@ export default async function SurveyQuestionsPage() {
   }))
 
   return (
-    <div className="space-y-6 w-full">
-      <div>
-        <h1 className="text-[22px] font-bold tracking-tight" style={{ color: "var(--foreground)" }}>
-          Survey Questions
-        </h1>
-        <p className="text-[12px] mt-0.5" style={{ color: "var(--foreground-muted)" }}>
-          {questions.length} question{questions.length !== 1 ? "s" : ""} · questionnaire fields shown in the site survey wizard
-        </p>
-      </div>
+    <div className="space-y-4 w-full">
+      <PageHeader
+        title={<>Survey Questions</>}
+        description={<>{questions.length} question{questions.length !== 1 ? "s" : ""} · questionnaire fields shown in the site survey wizard</>}
+      />
       <SurveyQuestionsTable initialQuestions={rows} />
     </div>
   )

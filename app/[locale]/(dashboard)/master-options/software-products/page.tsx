@@ -1,4 +1,5 @@
 import { db } from "@/lib/db"
+import { PageHeader } from "@/components/admin/page"
 import { SoftwareProductsTable } from "@/components/master-options/software-products-table"
 
 export const metadata = { title: "Software Products" }
@@ -13,15 +14,11 @@ export default async function SoftwareProductsPage() {
   ])
 
   return (
-    <div className="space-y-6 w-full">
-      <div>
-        <h1 className="text-[22px] font-bold tracking-tight" style={{ color: "var(--foreground)" }}>
-          Software Products
-        </h1>
-        <p className="text-[12px] mt-0.5" style={{ color: "var(--foreground-muted)" }}>
-          {products.length} product{products.length !== 1 ? "s" : ""} · ERP, CRM, WMS and other business software
-        </p>
-      </div>
+    <div className="space-y-4 w-full">
+      <PageHeader
+        title={<>Software Products</>}
+        description={<>{products.length} product{products.length !== 1 ? "s" : ""} · ERP, CRM, WMS and other business software</>}
+      />
       <SoftwareProductsTable initialProducts={products} vendors={vendors} />
     </div>
   )

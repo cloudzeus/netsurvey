@@ -1,6 +1,8 @@
 import { db } from "@/lib/db"
 import { ProjectsTable } from "@/components/site-survey/projects-table"
 import { getTranslations } from "next-intl/server"
+import { PageHeader } from "@/components/admin/page"
+import { FolderKanban } from "lucide-react"
 
 export const metadata = { title: "Projects" }
 export const dynamic = "force-dynamic"
@@ -37,15 +39,8 @@ export default async function ProjectsPage() {
   }))
 
   return (
-    <div className="p-6 space-y-6">
-      <div>
-        <h1 className="text-[20px] font-semibold tracking-tight" style={{ color: "var(--foreground)" }}>
-          {t("title")}
-        </h1>
-        <p className="text-[13px] mt-1" style={{ color: "var(--muted-foreground)" }}>
-          {t("description")}
-        </p>
-      </div>
+    <div className="space-y-4">
+      <PageHeader title={t("title")} description={t("description")} icon={FolderKanban} />
       <ProjectsTable projects={rows} users={users} customerOptions={customerOptions} />
     </div>
   )

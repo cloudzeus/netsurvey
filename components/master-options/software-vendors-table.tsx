@@ -323,8 +323,9 @@ export function SoftwareVendorsTable({ initialVendors }: { initialVendors: Softw
                     )}
                     {visibleCols.has("products") && (
                       <td className="px-4 py-3.5">
-                        <span className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
+                        <span className="inline-flex items-center gap-1 rounded-sm px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide"
                           style={{ background: "var(--muted)", color: "var(--foreground-muted)" }}>
+                          <span className="size-1.5 rounded-full" style={{ background: "var(--foreground-muted)" }} />
                           {vendor._count.products} product{vendor._count.products !== 1 ? "s" : ""}
                         </span>
                       </td>

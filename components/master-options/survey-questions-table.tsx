@@ -92,8 +92,9 @@ type SortDir = "asc" | "desc"
 function SectionBadge({ section }: { section: SurveySection }) {
   const c = SECTION_COLORS[section]
   return (
-    <span className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold whitespace-nowrap"
+    <span className="inline-flex items-center gap-1 rounded-sm px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide whitespace-nowrap"
       style={{ background: c.bg, color: c.fg }}>
+      <span className="size-1.5 rounded-full" style={{ background: c.fg }} />
       {SECTION_LABELS[section]}
     </span>
   )
@@ -102,8 +103,9 @@ function SectionBadge({ section }: { section: SurveySection }) {
 function TypeBadge({ type }: { type: QuestionType }) {
   const c = TYPE_COLORS[type]
   return (
-    <span className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold whitespace-nowrap"
+    <span className="inline-flex items-center gap-1 rounded-sm px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide whitespace-nowrap"
       style={{ background: c.bg, color: c.fg }}>
+      <span className="size-1.5 rounded-full" style={{ background: c.fg }} />
       {TYPE_LABELS[type]}
     </span>
   )
@@ -806,10 +808,11 @@ export function SurveyQuestionsTable({ initialQuestions }: { initialQuestions: S
                     )}
                     {visibleCols.has("isActive") && (
                       <td className="px-4 py-3.5">
-                        <span className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
+                        <span className="inline-flex items-center gap-1 rounded-sm px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide"
                           style={q.isActive
-                            ? { background: "#0a2015", color: "#6ee7b7" }
-                            : { background: "#1a1f25", color: "#64748b" }}>
+                            ? { background: "#d1fae5", color: "#065f46" }
+                            : { background: "var(--muted)", color: "var(--foreground-subtle)" }}>
+                          <span className="size-1.5 rounded-full" style={{ background: q.isActive ? "#059669" : "var(--foreground-subtle)" }} />
                           {q.isActive ? "Active" : "Hidden"}
                         </span>
                       </td>

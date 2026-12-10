@@ -50,8 +50,9 @@ type SortDir = "asc" | "desc"
 function CategoryBadge({ category }: { category: WebCategory }) {
   const c = CAT_COLORS[category]
   return (
-    <span className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
+    <span className="inline-flex items-center gap-1 rounded-sm px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide"
       style={{ background: c.bg, color: c.fg }}>
+      <span className="size-1.5 rounded-full" style={{ background: c.fg }} />
       {CAT_LABELS[category]}
     </span>
   )
@@ -59,10 +60,11 @@ function CategoryBadge({ category }: { category: WebCategory }) {
 
 function SaasBadge({ isSaaS }: { isSaaS: boolean }) {
   return (
-    <span className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
+    <span className="inline-flex items-center gap-1 rounded-sm px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide"
       style={isSaaS
         ? { background: "#dcfce7", color: "#16a34a" }
         : { background: "#f1f5f9", color: "#475569" }}>
+      <span className="size-1.5 rounded-full" style={{ background: isSaaS ? "#16a34a" : "#475569" }} />
       {isSaaS ? "SaaS" : "Self-hosted"}
     </span>
   )

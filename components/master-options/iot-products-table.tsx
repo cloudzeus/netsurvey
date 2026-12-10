@@ -52,8 +52,9 @@ type CategoryOption = { id: number; name: string }
 function TechBadge({ tech }: { tech: IotTech }) {
   const c = TECH_COLORS[tech]
   return (
-    <span className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
+    <span className="inline-flex items-center gap-1 rounded-sm px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide"
       style={{ background: c.bg, color: c.fg }}>
+      <span className="size-1.5 rounded-full" style={{ background: c.fg }} />
       {TECH_LABELS[tech]}
     </span>
   )

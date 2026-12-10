@@ -1,4 +1,5 @@
 import { db } from "@/lib/db"
+import { PageHeader } from "@/components/admin/page"
 import { IotProductsTable } from "@/components/master-options/iot-products-table"
 
 export const metadata = { title: "IoT Products" }
@@ -13,15 +14,11 @@ export default async function IotProductsPage() {
   ])
 
   return (
-    <div className="space-y-6 w-full">
-      <div>
-        <h1 className="text-[22px] font-bold tracking-tight" style={{ color: "var(--foreground)" }}>
-          IoT Products
-        </h1>
-        <p className="text-[12px] mt-0.5" style={{ color: "var(--foreground-muted)" }}>
-          {products.length} product{products.length !== 1 ? "s" : ""} · Milesight LoRaWAN sensors, gateways and AI vision devices
-        </p>
-      </div>
+    <div className="space-y-4 w-full">
+      <PageHeader
+        title={<>IoT Products</>}
+        description={<>{products.length} product{products.length !== 1 ? "s" : ""} · Milesight LoRaWAN sensors, gateways and AI vision devices</>}
+      />
       <IotProductsTable initialProducts={products} categories={categories} />
     </div>
   )

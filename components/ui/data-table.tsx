@@ -139,24 +139,24 @@ function RowCheckbox({
   )
 }
 
-function SortHeader<T>({ col, sortBy, sortDir, onSort }: {
-  col: DataColumn<T>; sortBy: string | null; sortDir: SortDir; onSort: (k: string) => void
+function SortHeader<T>({ col, canSort, sortBy, sortDir, onSort }: {
+  col: DataColumn<T>; canSort: boolean; sortBy: string | null; sortDir: SortDir; onSort: (k: string) => void
 }) {
   const active = sortBy === col.key
   return (
     <button
-      onClick={() => col.sortable && onSort(col.key)}
+      onClick={() => canSort && onSort(col.key)}
       className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider select-none"
       style={{
-        color: active ? "var(--foreground)" : "var(--foreground-muted)",
-        cursor: col.sortable ? "pointer" : "default",
+        color: active ? "var(--primary)" : "var(--foreground-muted)",
+        cursor: canSort ? "pointer" : "default",
         marginLeft: col.align === "right" ? "auto" : undefined,
       }}
     >
       {col.label}
-      {col.sortable && (active
+      {canSort && (active
         ? sortDir === "asc" ? <ChevronUp className="size-3" /> : <ChevronDown className="size-3" />
-        : <ChevronsUpDown className="size-3 opacity-30" />)}
+        : <ChevronsUpDown className="size-3 opacity-40" />)}
     </button>
   )
 }
@@ -463,7 +463,8 @@ export function DataTable<T>({
 
   function handleSort(key: string) {
     if (serverMode) { onSortChange?.(key); return }
-    setSortBy((prev) => { if (prev === key) setSortDir((d) => (d === "asc" ? "desc" : "asc")); return key })
+    if (sortByState === key) setSortDir((d) => (d === "asc" ? "desc" : "asc"))
+    else { setSortBy(key); setSortDir("asc") }
     setPage(1)
   }
 
@@ -542,12 +543,15 @@ export function DataTable<T>({
                     <RowCheckbox checked={allPageSel ? true : someSel ? "indeterminate" : false} onCheckedChange={toggleAll} />
                   </th>
                 )}
-                {visibleColDefs.map((col) => (
-                  <th key={col.key} className="px-4 py-3" style={{ position: "relative", overflow: "hidden", textAlign: col.align ?? "left" }}>
-                    <SortHeader col={col} sortBy={sortBy} sortDir={sortDir} onSort={handleSort} />
+                {visibleColDefs.map((col) => {
+                  const canSort = col.sortable !== false && (!serverMode || !!onSortChange)
+                  return (
+                  <th key={col.key} className="px-4 py-3" style={{ position: "relative", overflow: "hidden", textAlign: col.align ?? "left", borderRight: "1px solid var(--border)" }}>
+                    <SortHeader col={col} canSort={canSort} sortBy={sortBy} sortDir={sortDir} onSort={handleSort} />
                     <ResizeHandle colKey={col.key} width={colWidths[col.key] ?? col.width ?? 140} onResize={setColWidth} />
                   </th>
-                ))}
+                  )
+                })}
                 {rowActions && <th />}
               </tr>
             </thead>

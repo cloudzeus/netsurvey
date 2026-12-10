@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-roboto), "Roboto", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-open-sans), "Open Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
 
   /* Re-map Tailwind indigo → WWA navy (recolors all *-indigo-* utility classes) */

@@ -1,15 +1,15 @@
-import { Roboto } from "next/font/google"
+import { Open_Sans } from "next/font/google"
 import { NextIntlClientProvider, hasLocale } from "next-intl"
 import { getMessages, setRequestLocale } from "next-intl/server"
 import { notFound } from "next/navigation"
 import { locales } from "@/i18n"
 import "../globals.css"
 
-const roboto = Roboto({
+const openSans = Open_Sans({
   subsets: ["latin", "greek"],
   weight: ["400", "500", "600", "700"],
   style: ["normal"],
-  variable: "--font-roboto",
+  variable: "--font-open-sans",
   display: "swap",
   preload: true,
 })
@@ -34,7 +34,7 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale} suppressHydrationWarning>
-      <body className={`${roboto.variable} ${roboto.className}`}>
+      <body className={`${openSans.variable} ${openSans.className}`}>
         <NextIntlClientProvider locale={locale} messages={messages}>
           {children}
         </NextIntlClientProvider>

@@ -1,18 +1,16 @@
 "use client"
 
-import React, { useState, useCallback, useEffect, useRef } from "react"
+import React, { useState, useCallback, useEffect } from "react"
 import { useRouter } from "next/navigation"
-import * as DropdownMenu from "@radix-ui/react-dropdown-menu"
 import {
-  Plus, Search, Loader2, CheckCircle2, XCircle,
-  ChevronRight, ChevronUp, ChevronDown, ChevronsUpDown,
-  Columns3, Check, ChevronLeft, ChevronsLeft, ChevronsRight,
-  MoreHorizontal, Pencil, Trash2, Tag, MapPin, Users, X, Save, Building2, ExternalLink,
+  Plus, Loader2, CheckCircle2, XCircle,
+  Pencil, Trash2, Tag, MapPin, Users, X, Save, Building2, ExternalLink,
   Paperclip, FileText, FileImage, File as FileIcon, Download, ClipboardList,
 } from "lucide-react"
 import { Btn } from "@/components/ui/btn"
 import { cn } from "@/lib/utils"
-import { useTablePrefs, PAGE_SIZES, type ColDef } from "@/hooks/use-table-prefs"
+import { type ColDef } from "@/hooks/use-table-prefs"
+import { DataTable, type DataColumn, type RowAction } from "@/components/ui/data-table"
 import { CustomerDialog, type CustomerRow, type Country, type JobType, type TrdBusiness, type TrdGroup } from "./customer-dialog"
 import { BranchDialog, type TrdBranchRow } from "./branch-dialog"
 import { CustomerFileUploadDialog } from "./customer-file-upload-dialog"
@@ -242,8 +240,8 @@ function ContactForm({ initial, onSave, onCancel, saving }: {
   )
 }
 
-function ExpandedRow({ c, colSpan, countries, jobtypes, businesses, trdgroups, branchRefreshKey, fileRefreshKey, onAddBranch, onEditBranch, onAddFile }: {
-  c: CustomerRow; colSpan: number; countries: Country[]; jobtypes: JobType[]; businesses: TrdBusiness[]; trdgroups: TrdGroup[]
+function ExpandedRow({ c, countries, jobtypes, businesses, trdgroups, branchRefreshKey, fileRefreshKey, onAddBranch, onEditBranch, onAddFile }: {
+  c: CustomerRow; countries: Country[]; jobtypes: JobType[]; businesses: TrdBusiness[]; trdgroups: TrdGroup[]
   branchRefreshKey: number
   fileRefreshKey: number
   onAddBranch: () => void
@@ -376,12 +374,7 @@ function ExpandedRow({ c, colSpan, countries, jobtypes, businesses, trdgroups, b
   }
 
   return (
-    <tr className="border-b border-[var(--border)]" style={{ background: "rgba(99,102,241,0.025)" }}>
-      {/* Empty cells to align under checkbox + chevron */}
-      <td className="w-[40px]" />
-      <td className="w-9" />
-
-      <td colSpan={colSpan - 2} className="py-4 pr-6">
+    <div className="py-4 px-6" style={{ background: "rgba(43,58,134,0.03)" }}>
 
         {/* Tabs */}
         <div className="flex items-center gap-0.5 mb-4 border-b border-[var(--border)]">
@@ -806,8 +799,7 @@ function ExpandedRow({ c, colSpan, countries, jobtypes, businesses, trdgroups, b
           </div>
         )}
 
-      </td>
-    </tr>
+    </div>
   )
 }
 
@@ -822,7 +814,6 @@ export function CustomersTable({ initialCustomers, total: initialTotal, users }:
   const [total,      setTotal]      = useState(initialTotal)
   const [search,     setSearch]     = useState("")
   const [expandedId, setExpandedId] = useState<number | null>(null)
-  const [selected,   setSelected]   = useState<Set<number>>(new Set())
   const [dialogOpen, setDialogOpen] = useState(false)
   const [editTarget, setEditTarget] = useState<CustomerRow | null>(null)
   const [deletingId, setDeletingId]   = useState<number | null>(null)
@@ -866,54 +857,7 @@ export function CustomersTable({ initialCustomers, total: initialTotal, users }:
   const [sortField, setSortField] = useState<SortField>("name")
   const [sortDir,   setSortDir]   = useState<"asc" | "desc">("asc")
   const [page,      setPage]      = useState(1)
-
-  const { visibleCols, toggleCol, pageSize, setPageSize, colWidths, setColWidth, hydrated } =
-    useTablePrefs("customers", COLUMNS, 25, DEFAULT_WIDTHS)
-
-  const resizingRef = useRef<{ key: string; startX: number; startW: number } | null>(null)
-
-  function onResizeMouseDown(e: React.MouseEvent, key: string) {
-    e.preventDefault()
-    e.stopPropagation()
-    const startW = colWidths[key] ?? DEFAULT_WIDTHS[key] ?? 120
-    resizingRef.current = { key, startX: e.clientX, startW }
-
-    function onMove(ev: MouseEvent) {
-      if (!resizingRef.current) return
-      const delta = ev.clientX - resizingRef.current.startX
-      const next  = Math.max(60, resizingRef.current.startW + delta)
-      setColWidth(resizingRef.current.key, next)
-    }
-    function onUp() {
-      resizingRef.current = null
-      window.removeEventListener("mousemove", onMove)
-      window.removeEventListener("mouseup", onUp)
-    }
-    window.addEventListener("mousemove", onMove)
-    window.addEventListener("mouseup", onUp)
-  }
-
-  const totalPages  = Math.max(1, Math.ceil(total / pageSize))
-  const visibleDefs = COLUMNS.filter((c) => visibleCols.has(c.key))
-  // checkbox + chevron + visible cols + actions
-  const COL_COUNT   = 1 + 1 + visibleDefs.length + 1
-
-  // ─── Selection ──────────────────────────────────────────────────────────────
-
-  const pageIds = customers.map((c) => c.id)
-  const allSel  = pageIds.length > 0 && pageIds.every((id) => selected.has(id))
-  const someSel = pageIds.some((id) => selected.has(id)) && !allSel
-
-  function toggleAll() {
-    setSelected((s) => {
-      const n = new Set(s)
-      allSel ? pageIds.forEach((id) => n.delete(id)) : pageIds.forEach((id) => n.add(id))
-      return n
-    })
-  }
-  function toggleRow(id: number) {
-    setSelected((s) => { const n = new Set(s); n.has(id) ? n.delete(id) : n.add(id); return n })
-  }
+  const [pageSize,  setPageSizeLocal] = useState<number>(25)
 
   // ─── Fetch ───────────────────────────────────────────────────────────────────
 
@@ -944,16 +888,15 @@ export function CustomersTable({ initialCustomers, total: initialTotal, users }:
     setSearch(q); setPage(1); fetchCustomers({ q, pg: 1 })
   }
 
-  function handleSort(col: ColDef) {
-    if (!col.sortable) return
-    const field = col.key as SortField
+  function handleSort(key: string) {
+    const field = key as SortField
     const dir: "asc" | "desc" = sortField === field && sortDir === "asc" ? "desc" : "asc"
     setSortField(field); setSortDir(dir); setPage(1)
     fetchCustomers({ sort: field, dir, pg: 1 })
   }
 
   function handlePageSize(n: number) {
-    setPageSize(n as typeof PAGE_SIZES[number]); setPage(1)
+    setPageSizeLocal(n); setPage(1)
     fetchCustomers({ limit: n, pg: 1 })
   }
 
@@ -968,7 +911,6 @@ export function CustomersTable({ initialCustomers, total: initialTotal, users }:
     setDeletingId(id)
     try {
       await fetch(`/api/customers/${id}`, { method: "DELETE" })
-      setSelected((s) => { const n = new Set(s); n.delete(id); return n })
       await fetchCustomers()
     } finally {
       setDeletingId(null)
@@ -1049,121 +991,81 @@ export function CustomersTable({ initialCustomers, total: initialTotal, users }:
 
   // ─── Cell renderer ───────────────────────────────────────────────────────────
 
-  function renderCell(col: ColDef, c: CustomerRow) {
-    switch (col.key) {
+  function cellContent(key: string, c: CustomerRow) {
+    const muted = "text-[12px] text-[var(--muted-foreground)] truncate"
+    const fg    = "text-[12px] text-[var(--foreground)] truncate"
+    switch (key) {
       case "name":
         return (
-          <td key="name" className="px-3 py-3">
+          <div>
             <p className="text-[12px] font-semibold text-[var(--foreground)] truncate">{c.name ?? "—"}</p>
             {(c.code || c.trdr) && (
               <p className="text-[11px] font-mono text-[var(--muted-foreground)] truncate mt-0.5">
                 {[c.code, c.trdr != null ? `#${c.trdr}` : null].filter(Boolean).join(" · ")}
               </p>
             )}
-          </td>
+          </div>
         )
-      case "afm":
-        return <td key="afm" className="px-3 py-3 text-[12px] font-mono text-[var(--muted-foreground)] truncate">{c.afm ?? "—"}</td>
-      case "city":
-        return <td key="city" className="px-3 py-3 text-[12px] text-[var(--foreground)] truncate">{c.city ?? "—"}</td>
-      case "phone01":
-        return <td key="phone01" className="px-3 py-3 text-[12px] text-[var(--foreground)] truncate">{c.phone01 ?? "—"}</td>
-      case "email":
-        return <td key="email" className="px-3 py-3 text-[12px] text-[var(--foreground)] truncate">{c.email ?? "—"}</td>
+      case "afm":     return <span className={cn(muted, "font-mono")}>{c.afm ?? "—"}</span>
+      case "city":    return <span className={fg}>{c.city ?? "—"}</span>
+      case "phone01": return <span className={fg}>{c.phone01 ?? "—"}</span>
+      case "email":   return <span className={fg}>{c.email ?? "—"}</span>
       case "isprosp":
         return (
-          <td key="isprosp" className="px-3 py-3">
-            <span className={cn("inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-bold border", c.isprosp
-              ? "bg-orange-500/15 text-orange-400 border-orange-500/30"
-              : "bg-indigo-500/15 text-indigo-400 border-indigo-500/30"
-            )}>
-              {c.isprosp ? "Prospect" : "Customer"}
-            </span>
-          </td>
+          <span className={cn("inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-bold border", c.isprosp
+            ? "bg-orange-500/15 text-orange-400 border-orange-500/30"
+            : "bg-indigo-500/15 text-indigo-400 border-indigo-500/30"
+          )}>
+            {c.isprosp ? "Prospect" : "Customer"}
+          </span>
         )
-      case "trdr":
-        return <td key="trdr" className="px-3 py-3 text-[12px] font-mono text-[var(--muted-foreground)]">{c.trdr ?? <span className="opacity-30">—</span>}</td>
-      case "address":
-        return <td key="address" className="px-3 py-3 text-[12px] text-[var(--foreground)] truncate">{c.address ?? "—"}</td>
-      case "zip":
-        return <td key="zip" className="px-3 py-3 text-[12px] font-mono text-[var(--muted-foreground)]">{c.zip ?? "—"}</td>
-      case "country":
-        return <td key="country" className="px-3 py-3 text-[12px] text-[var(--muted-foreground)]">{countryName(c.country, countries) ?? "—"}</td>
-      case "insdate":
-        return <td key="insdate" className="px-3 py-3 text-[12px] text-[var(--muted-foreground)]">{c.insdate ? new Date(c.insdate).toLocaleDateString() : "—"}</td>
-      case "upddate":
-        return <td key="upddate" className="px-3 py-3 text-[12px] text-[var(--muted-foreground)]">{c.upddate ? new Date(c.upddate).toLocaleDateString() : "—"}</td>
-      default:
-        return <td key={col.key} />
+      case "trdr":    return <span className={cn(muted, "font-mono")}>{c.trdr ?? <span className="opacity-30">—</span>}</span>
+      case "address": return <span className={fg}>{c.address ?? "—"}</span>
+      case "zip":     return <span className={cn(muted, "font-mono")}>{c.zip ?? "—"}</span>
+      case "country": return <span className={muted}>{countryName(c.country, countries) ?? "—"}</span>
+      case "insdate": return <span className={muted}>{c.insdate ? new Date(c.insdate).toLocaleDateString() : "—"}</span>
+      case "upddate": return <span className={muted}>{c.upddate ? new Date(c.upddate).toLocaleDateString() : "—"}</span>
+      default:        return null
     }
   }
 
-  // ─── Render ──────────────────────────────────────────────────────────────────
+  const columns: DataColumn<CustomerRow>[] = COLUMNS.map((col) => ({
+    key: col.key,
+    label: col.label,
+    sortable: col.sortable,
+    defaultVisible: col.defaultVisible,
+    alwaysVisible: col.alwaysVisible,
+    width: DEFAULT_WIDTHS[col.key],
+    render: (c) => cellContent(col.key, c),
+    exportValue: (c) => {
+      switch (col.key) {
+        case "isprosp": return c.isprosp ? "Prospect" : "Customer"
+        case "country": return countryName(c.country, countries) ?? ""
+        case "insdate": return c.insdate ? new Date(c.insdate).toLocaleDateString() : ""
+        case "upddate": return c.upddate ? new Date(c.upddate).toLocaleDateString() : ""
+        default: {
+          const v = (c as Record<string, unknown>)[col.key]
+          return v == null ? "" : String(v)
+        }
+      }
+    },
+  }))
 
-  if (!hydrated) return null
+  const rowActions = (c: CustomerRow): RowAction<CustomerRow>[] => [
+    { label: "Προβολή", icon: ExternalLink, onSelect: () => router.push(`/customers/${c.id}`) },
+    { label: "Επεξεργασία", icon: Pencil, onSelect: () => openEdit(c) },
+    { label: "Get KAD", icon: Tag, onSelect: () => handleGetKad(c) },
+    { label: "Get Geodata", icon: MapPin, onSelect: () => handleGetGeodata(c) },
+    { label: "Προσθήκη υποκαταστήματος", icon: Building2, onSelect: () => handleOpenAddBranch(c) },
+    { label: "Νέο αρχείο", icon: Paperclip, onSelect: () => { setFileUploadCustomer(c); setExpandedId(c.id) } },
+    { label: "Νέα έρευνα", icon: ClipboardList, onSelect: () => handleNewSurvey(c) },
+    { label: "Διαγραφή", icon: Trash2, danger: true, separatorBefore: true, onSelect: () => handleDelete(c.id) },
+  ]
+
+  // ─── Render ──────────────────────────────────────────────────────────────────
 
   return (
     <div className="flex flex-col gap-3">
-
-      {/* Toolbar */}
-      <div className="flex items-center gap-2 flex-wrap">
-        <div className="relative flex-1 min-w-48 max-w-sm">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-[var(--muted-foreground)]" />
-          <input
-            type="search"
-            placeholder="Search name, code, AFM…"
-            value={search}
-            onChange={(e) => handleSearch(e.target.value)}
-            className="w-full rounded-xl border border-[var(--input)] bg-[var(--background)] pl-9 pr-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--ring)]"
-          />
-        </div>
-
-        {/* Bulk bar */}
-        {selected.size > 0 && (
-          <div className="flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--muted)]/40 px-3 py-1.5">
-            <span className="text-xs font-semibold text-[var(--foreground)]">{selected.size} selected</span>
-            <button onClick={() => setSelected(new Set())} className="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Clear</button>
-          </div>
-        )}
-
-        <div className="ml-auto flex items-center gap-2 flex-wrap">
-          {/* Column picker */}
-          <DropdownMenu.Root>
-            <DropdownMenu.Trigger asChild>
-              <button className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border)] px-3 py-2 text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--muted)] transition-colors">
-                <Columns3 className="size-4" />
-                Columns
-              </button>
-            </DropdownMenu.Trigger>
-            <DropdownMenu.Portal>
-              <DropdownMenu.Content align="end" className="z-50 min-w-44 rounded-xl border border-[var(--border)] bg-[var(--card)] shadow-xl p-1 animate-in fade-in zoom-in-95 duration-150">
-                {COLUMNS.map((col) => {
-                  const isVisible = visibleCols.has(col.key)
-                  const locked    = col.alwaysVisible
-                  return (
-                    <DropdownMenu.Item
-                      key={col.key}
-                      onSelect={(e) => { e.preventDefault(); if (!locked) toggleCol(col.key) }}
-                      className={cn("flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm cursor-pointer select-none outline-none transition-colors", locked ? "opacity-50 cursor-default" : "hover:bg-[var(--muted)]")}
-                    >
-                      <div className={cn("size-4 rounded flex items-center justify-center border flex-shrink-0 transition-colors", isVisible ? "bg-[var(--primary)] border-[var(--primary)]" : "border-[var(--border)]")}>
-                        {isVisible && <Check className="size-2.5 text-[var(--primary-foreground)]" strokeWidth={3} />}
-                      </div>
-                      <span className="flex-1">{col.label}</span>
-                      {locked && <span className="text-[10px] text-[var(--muted-foreground)]">locked</span>}
-                    </DropdownMenu.Item>
-                  )
-                })}
-              </DropdownMenu.Content>
-            </DropdownMenu.Portal>
-          </DropdownMenu.Root>
-
-          <Btn variant="primary" size="md" onClick={() => { setEditTarget(null); setDialogOpen(true) }}>
-            <Plus className="size-3.5" />
-            New customer
-          </Btn>
-        </div>
-      </div>
 
       {kadResult && (
         <div className={cn("flex items-center gap-2 rounded-xl px-3 py-2.5 text-[12px]", kadResult.ok ? "bg-emerald-500/10" : "bg-red-500/10")}>
@@ -1181,263 +1083,46 @@ export function CustomersTable({ initialCustomers, total: initialTotal, users }:
         </div>
       )}
 
-      {/* Table */}
-      <div className="rounded-xl border border-[var(--border)] overflow-hidden bg-[var(--card)]">
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm border-collapse" style={{ tableLayout: "fixed" }}>
-            <colgroup>
-              <col style={{ width: 40 }} />
-              <col style={{ width: 36 }} />
-              {visibleDefs.map((col) => (
-                <col key={col.key} style={{ width: colWidths[col.key] ?? DEFAULT_WIDTHS[col.key] ?? 120 }} />
-              ))}
-              <col style={{ width: 48 }} />
-            </colgroup>
-
-            <thead>
-              <tr className="border-b border-[var(--border)] bg-[var(--muted)]/30">
-                {/* Select-all */}
-                <th className="px-3 py-3 text-left">
-                  <input
-                    type="checkbox"
-                    checked={allSel}
-                    ref={(el) => { if (el) el.indeterminate = someSel }}
-                    onChange={toggleAll}
-                    className="rounded accent-indigo-500 cursor-pointer"
-                  />
-                </th>
-                {/* Expand chevron col */}
-                <th className="w-9" />
-
-                {visibleDefs.map((col) => (
-                  <th
-                    key={col.key}
-                    onClick={() => handleSort(col)}
-                    className={cn(
-                      "px-3 py-3 text-left text-[11px] font-bold uppercase tracking-wider whitespace-nowrap select-none relative",
-                      col.sortable ? "cursor-pointer" : "cursor-default",
-                      sortField === col.key ? "text-[var(--foreground)]" : "text-[var(--muted-foreground)]",
-                    )}
-                  >
-                    <div className="flex items-center gap-1.5">
-                      <span className="truncate">{col.label}</span>
-                      {col.sortable && (
-                        sortField === col.key
-                          ? sortDir === "asc"
-                            ? <ChevronUp className="size-3.5 flex-shrink-0 text-[var(--foreground)]" />
-                            : <ChevronDown className="size-3.5 flex-shrink-0 text-[var(--foreground)]" />
-                          : <ChevronsUpDown className="size-3.5 flex-shrink-0 text-[var(--muted-foreground)]/40" />
-                      )}
-                    </div>
-                    {/* Resize handle */}
-                    <div
-                      onMouseDown={(e) => onResizeMouseDown(e, col.key)}
-                      onClick={(e) => e.stopPropagation()}
-                      className="absolute right-0 top-0 h-full w-3 cursor-col-resize flex items-center justify-center group"
-                    >
-                      <div className="w-px h-4 bg-[var(--border)] group-hover:bg-[var(--primary)] transition-colors" />
-                    </div>
-                  </th>
-                ))}
-                <th className="px-2 py-3" />
-              </tr>
-            </thead>
-
-            <tbody>
-              {loading && (
-                <tr>
-                  <td colSpan={COL_COUNT} className="text-center py-10">
-                    <Loader2 className="size-5 animate-spin mx-auto text-[var(--muted-foreground)]" />
-                  </td>
-                </tr>
-              )}
-              {!loading && customers.length === 0 && (
-                <tr>
-                  <td colSpan={COL_COUNT} className="text-center py-10 text-sm text-[var(--muted-foreground)]">
-                    No customers found
-                  </td>
-                </tr>
-              )}
-              {!loading && customers.map((c, i) => {
-                const isSel    = selected.has(c.id)
-                const expanded = expandedId === c.id
-                return (
-                  <React.Fragment key={c.id}>
-                    <tr
-                      onClick={() => setExpandedId(expanded ? null : c.id)}
-                      className={cn(
-                        "border-b border-[var(--border)]/50 last:border-0 transition-colors cursor-pointer",
-                        isSel ? "bg-[var(--primary)]/5" : i % 2 === 0 ? "bg-transparent" : "bg-[var(--muted)]/10",
-                        "hover:bg-[var(--muted)]/25",
-                        expanded && "!bg-indigo-500/5 border-b-0",
-                      )}
-                    >
-                      {/* Checkbox */}
-                      <td className="px-3 py-3" onClick={(e) => e.stopPropagation()}>
-                        <input
-                          type="checkbox"
-                          checked={isSel}
-                          onChange={() => toggleRow(c.id)}
-                          className="rounded accent-indigo-500 cursor-pointer"
-                        />
-                      </td>
-
-                      {/* Expand chevron */}
-                      <td className="py-3 w-9">
-                        <ChevronRight
-                          className="size-3.5 transition-transform duration-200 text-[var(--muted-foreground)]"
-                          style={{ transform: expanded ? "rotate(90deg)" : "rotate(0deg)" }}
-                        />
-                      </td>
-
-                      {visibleDefs.map((col) => renderCell(col, c))}
-
-                      {/* Row actions */}
-                      <td className="px-2 py-3" onClick={(e) => e.stopPropagation()}>
-                        <DropdownMenu.Root>
-                          <DropdownMenu.Trigger asChild>
-                            <button className="size-7 rounded-lg flex items-center justify-center text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--muted)] transition-colors">
-                              {deletingId === c.id
-                                ? <Loader2 className="size-4 animate-spin" />
-                                : <MoreHorizontal className="size-4" />}
-                            </button>
-                          </DropdownMenu.Trigger>
-                          <DropdownMenu.Portal>
-                            <DropdownMenu.Content
-                              align="end"
-                              className="z-50 min-w-44 rounded-xl border border-[var(--border)] bg-[var(--card)] shadow-xl p-1 animate-in fade-in zoom-in-95 duration-150"
-                            >
-                              <DropdownMenu.Item
-                                onSelect={() => router.push(`/customers/${c.id}`)}
-                                className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm cursor-pointer select-none outline-none hover:bg-[var(--muted)] transition-colors"
-                              >
-                                <ExternalLink className="size-3.5 text-[var(--muted-foreground)]" />
-                                View Details
-                              </DropdownMenu.Item>
-
-                              <DropdownMenu.Item
-                                onSelect={() => openEdit(c)}
-                                className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm cursor-pointer select-none outline-none hover:bg-[var(--muted)] transition-colors"
-                              >
-                                <Pencil className="size-3.5 text-[var(--muted-foreground)]" />
-                                Edit
-                              </DropdownMenu.Item>
-
-                              <DropdownMenu.Item
-                                onSelect={() => handleGetKad(c)}
-                                disabled={kadLoadingId === c.id}
-                                className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm cursor-pointer select-none outline-none hover:bg-[var(--muted)] transition-colors disabled:opacity-50 disabled:pointer-events-none"
-                              >
-                                {kadLoadingId === c.id
-                                  ? <Loader2 className="size-3.5 animate-spin text-[var(--muted-foreground)]" />
-                                  : <Tag className="size-3.5 text-[var(--muted-foreground)]" />}
-                                Get KAD
-                              </DropdownMenu.Item>
-
-                              <DropdownMenu.Item
-                                onSelect={() => handleGetGeodata(c)}
-                                disabled={geoLoadingId === c.id}
-                                className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm cursor-pointer select-none outline-none hover:bg-[var(--muted)] transition-colors disabled:opacity-50 disabled:pointer-events-none"
-                              >
-                                {geoLoadingId === c.id
-                                  ? <Loader2 className="size-3.5 animate-spin text-[var(--muted-foreground)]" />
-                                  : <MapPin className="size-3.5 text-[var(--muted-foreground)]" />}
-                                Get Geodata
-                              </DropdownMenu.Item>
-
-                              <DropdownMenu.Item
-                                onSelect={() => handleOpenAddBranch(c)}
-                                className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm cursor-pointer select-none outline-none hover:bg-[var(--muted)] transition-colors"
-                              >
-                                <Building2 className="size-3.5 text-[var(--muted-foreground)]" />
-                                Add Branch
-                              </DropdownMenu.Item>
-
-                              <DropdownMenu.Item
-                                onSelect={() => { setFileUploadCustomer(c); setExpandedId(c.id) }}
-                                className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm cursor-pointer select-none outline-none hover:bg-[var(--muted)] transition-colors"
-                              >
-                                <Paperclip className="size-3.5 text-[var(--muted-foreground)]" />
-                                New File
-                              </DropdownMenu.Item>
-
-                              <DropdownMenu.Item
-                                onSelect={() => handleNewSurvey(c)}
-                                className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm cursor-pointer select-none outline-none hover:bg-[var(--muted)] transition-colors"
-                              >
-                                <ClipboardList className="size-3.5 text-[var(--muted-foreground)]" />
-                                New Site Survey
-                              </DropdownMenu.Item>
-
-                              <DropdownMenu.Separator className="my-1 h-px bg-[var(--border)]" />
-
-                              <DropdownMenu.Item
-                                onSelect={() => handleDelete(c.id)}
-                                className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm cursor-pointer select-none outline-none text-[var(--destructive)] hover:bg-[var(--destructive)]/8 transition-colors"
-                              >
-                                <Trash2 className="size-3.5" />
-                                Delete
-                              </DropdownMenu.Item>
-                            </DropdownMenu.Content>
-                          </DropdownMenu.Portal>
-                        </DropdownMenu.Root>
-                      </td>
-                    </tr>
-
-                    {expanded && (
-                      <ExpandedRow
-                        c={c} colSpan={COL_COUNT} countries={countries} jobtypes={jobtypes} businesses={businesses} trdgroups={trdgroups}
-                        branchRefreshKey={branchRefreshKeys[c.id] ?? 0}
-                        fileRefreshKey={fileRefreshKeys[c.id] ?? 0}
-                        onAddBranch={() => { setBranchDialogCustomerId(c.id); setBranchDialogBranch(null); setBranchDialogOpen(true) }}
-                        onEditBranch={(b) => handleEditBranch(c.id, b)}
-                        onAddFile={() => setFileUploadCustomer(c)}
-                      />
-                    )}
-                  </React.Fragment>
-                )
-              })}
-            </tbody>
-          </table>
-        </div>
-
-        {/* Pagination footer */}
-        <div className="flex items-center justify-between px-4 py-3 border-t border-[var(--border)] bg-[var(--muted)]/10">
-          <div className="flex items-center gap-2">
-            <span className="text-xs text-[var(--muted-foreground)]">Rows per page</span>
-            <select
-              value={pageSize}
-              onChange={(e) => handlePageSize(Number(e.target.value))}
-              className="rounded-lg border border-[var(--input)] bg-[var(--background)] px-2 py-1 text-xs focus:outline-none focus:ring-1 focus:ring-[var(--ring)]"
-            >
-              {PAGE_SIZES.map((n) => <option key={n} value={n}>{n}</option>)}
-            </select>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <span className="text-xs text-[var(--muted-foreground)]">
-              {total === 0 ? "0 customers" : `${(page - 1) * pageSize + 1}–${Math.min(page * pageSize, total)} of ${total}`}
-            </span>
-            <div className="flex items-center gap-1">
-              <button
-                onClick={() => handlePage(Math.max(1, page - 1))}
-                disabled={page <= 1}
-                className="size-7 rounded-lg flex items-center justify-center border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--muted)] transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
-              >
-                <ChevronLeft className="size-4" />
-              </button>
-              <span className="text-xs font-medium text-[var(--foreground)] px-2">{page} / {totalPages}</span>
-              <button
-                onClick={() => handlePage(Math.min(totalPages, page + 1))}
-                disabled={page >= totalPages}
-                className="size-7 rounded-lg flex items-center justify-center border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--muted)] transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
-              >
-                <ChevronRight className="size-4" />
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
+      <DataTable<CustomerRow>
+        tableId="customers"
+        columns={columns}
+        rows={customers}
+        getRowId={(c) => String(c.id)}
+        selectable
+        serverMode
+        total={total}
+        page={page}
+        onPageChange={handlePage}
+        sortBy={sortField}
+        sortDir={sortDir}
+        onSortChange={handleSort}
+        onPageSizeChange={handlePageSize}
+        loading={loading}
+        searchValue={search}
+        onSearchChange={handleSearch}
+        searchPlaceholder="Αναζήτηση ονόματος, κωδικού, ΑΦΜ…"
+        exportName="Πελάτες"
+        emptyMessage="Δεν βρέθηκαν πελάτες"
+        rowActions={rowActions}
+        expanded={expandedId != null ? new Set([String(expandedId)]) : new Set()}
+        onExpandedChange={(next) => { const arr = Array.from(next); setExpandedId(arr.length ? Number(arr[arr.length - 1]) : null) }}
+        renderExpanded={(c) => (
+          <ExpandedRow
+            c={c} countries={countries} jobtypes={jobtypes} businesses={businesses} trdgroups={trdgroups}
+            branchRefreshKey={branchRefreshKeys[c.id] ?? 0}
+            fileRefreshKey={fileRefreshKeys[c.id] ?? 0}
+            onAddBranch={() => { setBranchDialogCustomerId(c.id); setBranchDialogBranch(null); setBranchDialogOpen(true) }}
+            onEditBranch={(b) => handleEditBranch(c.id, b)}
+            onAddFile={() => setFileUploadCustomer(c)}
+          />
+        )}
+        toolbar={
+          <Btn variant="primary" size="md" onClick={() => { setEditTarget(null); setDialogOpen(true) }}>
+            <Plus className="size-3.5" />
+            Νέος πελάτης
+          </Btn>
+        }
+      />
 
       <CustomerDialog
         open={dialogOpen}

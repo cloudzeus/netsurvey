@@ -33,6 +33,7 @@ import * as Checkbox from "@radix-ui/react-checkbox"
 import {
   MoreHorizontal, ChevronUp, ChevronDown, ChevronsUpDown, Columns3, Check,
   ChevronLeft, ChevronRight, ChevronRight as ChevronExpand, Download, FileSpreadsheet, FileText,
+  Search, Loader2,
 } from "lucide-react"
 import { useTablePrefs, PAGE_SIZES, type PageSize } from "@/hooks/use-table-prefs"
 
@@ -86,6 +87,25 @@ export interface DataTableProps<T> {
   /** Enables Excel + PDF export; used as file name / document title. */
   exportName?: string
   defaultPageSize?: PageSize
+  /** Built-in search box in the toolbar (controlled). */
+  searchValue?: string
+  onSearchChange?: (q: string) => void
+  searchPlaceholder?: string
+
+  /** Server-side / controlled mode: the parent fetches, sorts and pages;
+   *  the table renders `rows` as given and reports intent via callbacks. */
+  serverMode?: boolean
+  total?: number
+  page?: number
+  onPageChange?: (page: number) => void
+  sortBy?: string | null
+  sortDir?: SortDir
+  onSortChange?: (key: string) => void
+  onPageSizeChange?: (n: PageSize) => void
+  loading?: boolean
+  /** Controlled expansion (set of row ids). Omit for internal expansion. */
+  expanded?: Set<string>
+  onExpandedChange?: (next: Set<string>) => void
 }
 
 // ─── Small pieces ─────────────────────────────────────────────────────────────
@@ -359,6 +379,9 @@ export function DataTable<T>({
   tableId, columns, rows, getRowId, rowActions, renderExpanded,
   selectable = false, onSelectionChange, toolbar, title, emptyMessage = "Δεν υπάρχουν εγγραφές.",
   exportName, defaultPageSize = 25,
+  searchValue, onSearchChange, searchPlaceholder = "Αναζήτηση…",
+  serverMode = false, total, page: pageProp, onPageChange, sortBy: sortByProp, sortDir: sortDirProp,
+  onSortChange, onPageSizeChange, loading = false, expanded: expandedProp, onExpandedChange,
 }: DataTableProps<T>) {
   const prefsCols = useMemo(
     () => columns.map((c) => ({ key: c.key, label: c.label, sortable: c.sortable, defaultVisible: c.defaultVisible ?? true, alwaysVisible: c.alwaysVisible })),
@@ -371,19 +394,37 @@ export function DataTable<T>({
   const { visibleCols, toggleCol, pageSize, setPageSize, colWidths, setColWidth, hydrated } =
     useTablePrefs(tableId, prefsCols, defaultPageSize, defaultWidths)
 
-  const [sortBy, setSortBy] = useState<string | null>(null)
-  const [sortDir, setSortDir] = useState<SortDir>("asc")
-  const [page, setPage] = useState(1)
+  const [sortByState, setSortBy] = useState<string | null>(null)
+  const [sortDirState, setSortDir] = useState<SortDir>("asc")
+  const [pageState, setPage] = useState(1)
   const [selected, setSelected] = useState<Set<string>>(new Set())
-  const [expanded, setExpanded] = useState<Set<string>>(new Set())
+  const [expandedState, setExpanded] = useState<Set<string>>(new Set())
 
-  useEffect(() => { onSelectionChange?.(Array.from(selected)) }, [selected, onSelectionChange])
+  // Effective (controlled in serverMode, internal otherwise)
+  const sortBy = serverMode ? (sortByProp ?? null) : sortByState
+  const sortDir = serverMode ? (sortDirProp ?? "asc") : sortDirState
+  const page = serverMode ? (pageProp ?? 1) : pageState
+  const expanded = expandedProp ?? expandedState
+
+  const onSelRef = useRef(onSelectionChange)
+  onSelRef.current = onSelectionChange
+  useEffect(() => { onSelRef.current?.(Array.from(selected)) }, [selected])
+
+  // Server mode: once prefs hydrate, tell the parent if the persisted page size
+  // differs from its initial default, so it can refetch with the right limit.
+  const firedInit = useRef(false)
+  useEffect(() => {
+    if (serverMode && hydrated && !firedInit.current && pageSize !== defaultPageSize) {
+      firedInit.current = true
+      onPageSizeChange?.(pageSize)
+    }
+  }, [serverMode, hydrated, pageSize, defaultPageSize, onPageSizeChange])
 
   const visibleColDefs = columns.filter((c) => visibleCols.has(c.key))
   const colByKey = useMemo(() => Object.fromEntries(columns.map((c) => [c.key, c])), [columns])
 
   const sorted = useMemo(() => {
-    if (!sortBy) return rows
+    if (serverMode || !sortBy) return rows
     const col = colByKey[sortBy]
     const val = (r: T) => {
       if (col?.sortValue) return col.sortValue(r)
@@ -398,13 +439,16 @@ export function DataTable<T>({
       const cmp = av < bv ? -1 : av > bv ? 1 : 0
       return sortDir === "asc" ? cmp : -cmp
     })
-  }, [rows, sortBy, sortDir, colByKey])
+  }, [rows, sortBy, sortDir, colByKey, serverMode])
 
-  const totalPages = Math.max(1, Math.ceil(sorted.length / pageSize))
-  const safePage = Math.min(page, totalPages)
-  const pageRows = sorted.slice((safePage - 1) * pageSize, safePage * pageSize)
+  const rowCount = serverMode ? (total ?? rows.length) : sorted.length
+  const totalPages = Math.max(1, Math.ceil(rowCount / pageSize))
+  const safePage = serverMode ? page : Math.min(page, totalPages)
+  const pageRows = serverMode ? rows : sorted.slice((safePage - 1) * pageSize, safePage * pageSize)
+  const goToPage = (p: number) => serverMode ? onPageChange?.(p) : setPage(p)
 
   function handleSort(key: string) {
+    if (serverMode) { onSortChange?.(key); return }
     setSortBy((prev) => { if (prev === key) setSortDir((d) => (d === "asc" ? "desc" : "asc")); return key })
     setPage(1)
   }
@@ -418,7 +462,11 @@ export function DataTable<T>({
     return n
   })
   const toggleRow = (id: string) => setSelected((prev) => { const n = new Set(prev); n.has(id) ? n.delete(id) : n.add(id); return n })
-  const toggleExpand = (id: string) => setExpanded((prev) => { const n = new Set(prev); n.has(id) ? n.delete(id) : n.add(id); return n })
+  const toggleExpand = (id: string) => {
+    const n = new Set(expanded)
+    n.has(id) ? n.delete(id) : n.add(id)
+    onExpandedChange ? onExpandedChange(n) : setExpanded(n)
+  }
 
   const leadCols = (selectable ? 1 : 0) + (renderExpanded ? 1 : 0)
   const totalColSpan = leadCols + visibleColDefs.length + (rowActions ? 1 : 0)
@@ -427,7 +475,15 @@ export function DataTable<T>({
     <div className="rounded-xl overflow-hidden" style={{ background: "var(--surface)", border: "1px solid var(--border)", boxShadow: "var(--shadow-xs)" }}>
       {/* Toolbar */}
       <div className="flex items-center justify-between gap-3 px-4 py-3" style={{ borderBottom: "1px solid var(--border)" }}>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 flex-1 min-w-0">
+          {onSearchChange && (
+            <div className="relative w-full max-w-xs">
+              <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 size-3.5" style={{ color: "var(--foreground-subtle)" }} />
+              <input type="search" value={searchValue ?? ""} placeholder={searchPlaceholder}
+                onChange={(e) => onSearchChange(e.target.value)}
+                style={{ width: "100%", padding: "6px 10px 6px 30px", fontSize: 13, borderRadius: "var(--radius-md)", border: "1px solid var(--border-strong)", background: "var(--background)", color: "var(--foreground)", outline: "none" }} />
+            </div>
+          )}
           {selectable && selected.size > 0 ? (
             <>
               <span className="text-[13px] font-medium" style={{ color: "var(--foreground)" }}>{selected.size} επιλεγμένα</span>
@@ -435,7 +491,7 @@ export function DataTable<T>({
             </>
           ) : (
             <p className="text-[12px] font-medium" style={{ color: "var(--foreground-muted)" }}>
-              {title ? title(rows.length) : `${rows.length} εγγραφές`}
+              {title ? title(rowCount) : `${rowCount} εγγραφές`}
             </p>
           )}
         </div>
@@ -447,10 +503,15 @@ export function DataTable<T>({
       </div>
 
       {/* Table */}
-      {rows.length === 0 ? (
+      {!loading && rows.length === 0 ? (
         <div className="py-16 text-center text-[13px]" style={{ color: "var(--foreground-muted)" }}>{emptyMessage}</div>
       ) : (
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto" style={{ position: "relative" }}>
+          {loading && (
+            <div style={{ position: "absolute", inset: 0, zIndex: 20, display: "flex", alignItems: "center", justifyContent: "center", background: "color-mix(in srgb, var(--surface) 55%, transparent)" }}>
+              <Loader2 className="size-5 animate-spin" style={{ color: "var(--foreground-muted)" }} />
+            </div>
+          )}
           <table className="text-[13px]" style={{ borderCollapse: "collapse", tableLayout: "fixed", width: "100%" }}>
             <colgroup>
               {renderExpanded && <col style={{ width: 40 }} />}
@@ -520,23 +581,23 @@ export function DataTable<T>({
       )}
 
       {/* Pagination */}
-      {rows.length > 0 && (
+      {rowCount > 0 && (
         <div className="flex items-center justify-between px-4 py-3 gap-4" style={{ borderTop: "1px solid var(--border)" }}>
           <div className="flex items-center gap-2 text-[12px]" style={{ color: "var(--foreground-muted)" }}>
             <span>Ανά σελίδα</span>
-            <select value={pageSize} onChange={(e) => { setPageSize(Number(e.target.value) as PageSize); setPage(1) }}
+            <select value={pageSize} onChange={(e) => { const n = Number(e.target.value) as PageSize; setPageSize(n); serverMode ? onPageSizeChange?.(n) : setPage(1) }}
               style={{ width: "auto", padding: "3px 8px", fontSize: 12, borderRadius: "var(--radius-md)", border: "1px solid var(--border-strong)", background: "var(--background)", color: "var(--foreground)", outline: "none" }}>
               {PAGE_SIZES.map((n) => <option key={n} value={n}>{n}</option>)}
             </select>
           </div>
           <div className="flex items-center gap-2 text-[12px]" style={{ color: "var(--foreground-muted)" }}>
-            <span>{(safePage - 1) * pageSize + 1}–{Math.min(safePage * pageSize, sorted.length)} από {sorted.length}</span>
-            <button onClick={() => setPage((p) => p - 1)} disabled={safePage <= 1} className="p-1 rounded"
+            <span>{(safePage - 1) * pageSize + 1}–{Math.min(safePage * pageSize, rowCount)} από {rowCount}</span>
+            <button onClick={() => goToPage(safePage - 1)} disabled={safePage <= 1} className="p-1 rounded"
               style={{ color: safePage <= 1 ? "var(--foreground-subtle)" : "var(--foreground-muted)", cursor: safePage <= 1 ? "not-allowed" : "pointer" }}>
               <ChevronLeft className="size-4" />
             </button>
             <span style={{ color: "var(--foreground)", fontWeight: 500 }}>{safePage} / {totalPages}</span>
-            <button onClick={() => setPage((p) => p + 1)} disabled={safePage >= totalPages} className="p-1 rounded"
+            <button onClick={() => goToPage(safePage + 1)} disabled={safePage >= totalPages} className="p-1 rounded"
               style={{ color: safePage >= totalPages ? "var(--foreground-subtle)" : "var(--foreground-muted)", cursor: safePage >= totalPages ? "not-allowed" : "pointer" }}>
               <ChevronRight className="size-4" />
             </button>

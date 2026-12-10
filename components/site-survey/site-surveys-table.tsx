@@ -25,6 +25,7 @@ import { SurveyProposalModal } from "./survey-proposal-modal"
 import { SurveySendMailDialog } from "./survey-send-mail-dialog"
 import { SurveyInviteDialog } from "./survey-invite-dialog"
 import { AiAnalysisDialog } from "./ai-analysis-dialog"
+import { CompliancePanel } from "./compliance-panel"
 import type { SurveySection, SurveyStatus } from "@/app/actions/site-survey"
 
 // ─── Types ───────────────────────────────────────────────────────────────────
@@ -891,6 +892,7 @@ function ExpandedRow({
 
         {/* ── Details tab ── */}
         {tab === "details" && (
+          <>
           <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
             <DetailBlock label={t("detailsTab.description")} icon={<ClipboardList className="size-3" />}>
               <p className="text-[13px] leading-relaxed" style={{ color: "var(--foreground)" }}>
@@ -924,6 +926,8 @@ function ExpandedRow({
               </p>
             </DetailBlock>
           </div>
+          <CompliancePanel surveyId={survey.id} />
+          </>
         )}
 
         {/* ── Sections tab ── */}

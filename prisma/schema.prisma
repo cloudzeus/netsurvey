@@ -434,6 +434,7 @@ model SiteSurvey {
   clientRequirements ClientRequirement[]
   proposal          SurveyProposal?
   invitations       SurveyInvitation[]
+  complianceVersions ComplianceVersion[]
 
   customer  Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
   surveyor  User     @relation(fields: [surveyorId], references: [id])
@@ -533,14 +534,40 @@ model ClientRequirement {
   fileName     String?       @db.VarChar(200)
   fileMimeType String?       @db.VarChar(100)
   fileSize     Int?
+  completedAt  DateTime?
+  completedBy  String?       @db.VarChar(300)
   createdAt    DateTime      @default(now())
   updatedAt    DateTime      @updatedAt
 
   survey            SiteSurvey @relation(fields: [surveyId], references: [id], onDelete: Cascade)
   proposalResponses ProposalRequirementResponse[]
+  complianceVersions ComplianceVersion[]
 
   @@index([surveyId])
   @@index([section])
+}
+
+// ─── Compliance Versions (ISO 27001 / NIS2 scored snapshots) ──────────────────
+
+model ComplianceVersion {
+  id            Int      @id @default(autoincrement())
+  surveyId      Int
+  version       Int      // incremental per survey
+  nis2Score     Float
+  isoScore      Float
+  nis2Band      String   @db.VarChar(20)
+  isoBand       String   @db.VarChar(20)
+  gaps          Json     @default("[]") // string[] of unmet item labels at snapshot time
+  requirementId Int?     // the COMPLIANCE requirement whose completion triggered this
+  note          String?  @db.VarChar(300)
+  createdAt     DateTime @default(now())
+  createdBy     String?  @db.VarChar(300)
+
+  survey      SiteSurvey         @relation(fields: [surveyId], references: [id], onDelete: Cascade)
+  requirement ClientRequirement? @relation(fields: [requirementId], references: [id], onDelete: SetNull)
+
+  @@index([surveyId])
+  @@index([requirementId])
 }
 
 // ─── Survey Proposals ─────────────────────────────────────────────────────────

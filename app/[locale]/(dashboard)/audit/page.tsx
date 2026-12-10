@@ -7,6 +7,7 @@ import {
 } from "@/lib/compliance-scoring"
 import { PageHeader, KpiTile, EmptyState } from "@/components/admin/page"
 import { Badge } from "@/components/ui/badge"
+import { ComplianceHistory } from "@/components/audit/compliance-history"
 
 export const metadata = { title: "Compliance Audits" }
 export const dynamic = "force-dynamic"
@@ -47,6 +48,10 @@ export default async function AuditPage({ params }: { params: Promise<{ locale: 
       include: {
         customer: { select: { name: true } },
         results: { include: { question: { select: { key: true } } } },
+        complianceVersions: {
+          orderBy: { version: "asc" },
+          include: { requirement: { select: { id: true, title: true, section: true } } },
+        },
       },
       take: 200,
     }),
@@ -69,6 +74,13 @@ export default async function AuditPage({ params }: { params: Promise<{ locale: 
         status: s.status,
         nis2: hasNIS2Answers(answers) ? scoreNIS2(answers) : null,
         iso: hasISO27001Answers(answers) ? scoreISO27001(answers) : null,
+        versions: s.complianceVersions.map((v) => ({
+          id: v.id, version: v.version,
+          nis2Score: v.nis2Score, isoScore: v.isoScore,
+          nis2Band: v.nis2Band, isoBand: v.isoBand,
+          gaps: v.gaps, createdAt: v.createdAt,
+          requirement: v.requirement,
+        })),
       }
     })
 
@@ -155,6 +167,7 @@ export default async function AuditPage({ params }: { params: Promise<{ locale: 
                     Δεν έχουν καταχωρηθεί ακόμη απαντήσεις συμμόρφωσης για βαθμολόγηση.
                   </p>
                 )}
+                <ComplianceHistory versions={a.versions} />
               </div>
             )
           })}

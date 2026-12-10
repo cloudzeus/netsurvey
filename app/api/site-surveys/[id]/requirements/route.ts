@@ -14,6 +14,7 @@ type RequirementRow = {
   description: string | null
   fileUrl: string | null; filePath: string | null; fileName: string | null
   fileMimeType: string | null; fileSize: number | null
+  completedAt: Date | null; completedBy: string | null
   createdAt: Date; updatedAt: Date
 }
 
@@ -30,7 +31,7 @@ export async function GET(req: Request, { params }: Params) {
       ? await db.$queryRaw<RequirementRow[]>`
           SELECT id, surveyId, section, source, title, description,
                  fileUrl, filePath, fileName, fileMimeType, fileSize,
-                 createdAt, updatedAt
+                 completedAt, completedBy, createdAt, updatedAt
           FROM ClientRequirement
           WHERE surveyId = ${surveyId} AND source = ${source}
           ORDER BY section ASC, createdAt ASC
@@ -38,7 +39,7 @@ export async function GET(req: Request, { params }: Params) {
       : await db.$queryRaw<RequirementRow[]>`
           SELECT id, surveyId, section, source, title, description,
                  fileUrl, filePath, fileName, fileMimeType, fileSize,
-                 createdAt, updatedAt
+                 completedAt, completedBy, createdAt, updatedAt
           FROM ClientRequirement
           WHERE surveyId = ${surveyId}
           ORDER BY section ASC, createdAt ASC

@@ -71,7 +71,7 @@ export function RecentJobs({ jobs }: { jobs: Job[] }) {
             <div
               className="size-12 rounded-2xl flex items-center justify-center mb-3"
               style={{
-                background: "linear-gradient(135deg, #1e1b4b 0%, #312e81 100%)",
+                background: "linear-gradient(135deg, #1b2559 0%, #22306f 100%)",
                 boxShadow: "0 4px 12px rgba(49,46,129,0.35)",
               }}
             >
@@ -111,7 +111,7 @@ export function RecentJobs({ jobs }: { jobs: Job[] }) {
             <div>
               {(() => {
                 const OP: Record<string, { bg: string; color: string; border: string }> = {
-                  FETCH:  { bg: "#eef2ff", color: "#4338ca", border: "#e0e7ff" },
+                  FETCH:  { bg: "#eef1fa", color: "#22306f", border: "#e0e7ff" },
                   INSERT: { bg: "#f0fdf4", color: "#15803d", border: "#dcfce7" },
                   UPDATE: { bg: "#ecfeff", color: "#0e7490", border: "#cffafe" },
                   DELETE: { bg: "#fef2f2", color: "#b91c1c", border: "#fee2e2" },

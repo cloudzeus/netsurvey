@@ -44,7 +44,7 @@ export function LicenseModal({ open, onClose, license }: LicenseModalProps) {
                 className="size-9 rounded-lg flex items-center justify-center flex-shrink-0"
                 style={{ background: "rgba(99,102,241,0.12)" }}
               >
-                <ShieldCheck className="size-5" style={{ color: "#6366f1" }} />
+                <ShieldCheck className="size-5" style={{ color: "#2b3a86" }} />
               </div>
               <div>
                 <Dialog.Title className="text-[15px] font-semibold" style={{ color: "var(--foreground)" }}>
@@ -187,7 +187,7 @@ function Detail({
 }) {
   return (
     <div className="flex items-start gap-2.5">
-      <Icon className="size-3.5 mt-0.5 flex-shrink-0" style={{ color: "#6366f1" }} />
+      <Icon className="size-3.5 mt-0.5 flex-shrink-0" style={{ color: "#2b3a86" }} />
       <div className="min-w-0">
         <p className="text-[10px] font-semibold uppercase tracking-wider mb-0.5" style={{ color: "var(--muted-foreground)" }}>
           {label}
@@ -206,7 +206,7 @@ function Detail({
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <h3 className="text-[12px] font-semibold uppercase tracking-wider mb-1" style={{ color: "#6366f1" }}>
+      <h3 className="text-[12px] font-semibold uppercase tracking-wider mb-1" style={{ color: "#2b3a86" }}>
         {title}
       </h3>
       <p style={{ color: "var(--muted-foreground)" }}>{children}</p>

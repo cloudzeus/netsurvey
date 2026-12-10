@@ -14,7 +14,7 @@ export function LoginForm({
   const [loading, setLoading] = useState(false)
 
   const focusStyle = {
-    borderColor: "#6366f1",
+    borderColor: "#2b3a86",
     boxShadow: "0 0 0 3px rgba(99,102,241,0.12)",
     outline: "none",
   }
@@ -133,7 +133,7 @@ export function LoginForm({
         disabled={loading}
         className="w-full rounded-xl py-3 text-[14px] font-bold text-white transition-all hover:opacity-90 active:scale-[0.99] disabled:opacity-60 flex items-center justify-center gap-2 mt-2"
         style={{
-          background: "linear-gradient(135deg, #4338ca 0%, #6366f1 60%, #818cf8 100%)",
+          background: "linear-gradient(135deg, #22306f 0%, #2b3a86 60%, #6b78c4 100%)",
           boxShadow: loading
             ? "none"
             : "0 4px 16px rgba(99,102,241,0.4), 0 1px 3px rgba(99,102,241,0.3)",

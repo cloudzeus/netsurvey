@@ -289,7 +289,7 @@ function RequirementsPanel({ projectId }: { projectId: number }) {
               <button
                 onClick={() => addReq(addMode)}
                 disabled={saving || !newTitle.trim()}
-                style={{ fontSize: 12, padding: "4px 10px", borderRadius: 5, border: "none", background: "#0078D4", color: "#fff", cursor: "pointer", display: "flex", alignItems: "center", gap: 4, opacity: saving ? 0.7 : 1 }}
+                style={{ fontSize: 12, padding: "4px 10px", borderRadius: 5, border: "none", background: "#2b3a86", color: "#fff", cursor: "pointer", display: "flex", alignItems: "center", gap: 4, opacity: saving ? 0.7 : 1 }}
               >
                 {saving && <Loader2 className="size-3 animate-spin" />}
                 Αποθήκευση
@@ -467,7 +467,7 @@ function ProjectTableRow({
                     style={{
                       background: "none",
                       border: "none",
-                      borderBottom: activeTab === tab ? "2px solid #0078D4" : "2px solid transparent",
+                      borderBottom: activeTab === tab ? "2px solid #2b3a86" : "2px solid transparent",
                       cursor: "pointer",
                       padding: "6px 14px",
                       fontSize: 12,
@@ -500,9 +500,9 @@ function ProjectTableRow({
                       fontSize: 12,
                       fontWeight: 500,
                       borderRadius: 6,
-                      border: "1px solid #0078D4",
+                      border: "1px solid #2b3a86",
                       background: "rgba(0,120,212,0.10)",
-                      color: "#60b0f8",
+                      color: "#2b3a86",
                       cursor: "pointer",
                       alignSelf: "flex-start",
                     }}
@@ -631,7 +631,7 @@ export function ProjectsTable({ projects: initialProjects, users, customerOption
             fontWeight: 500,
             borderRadius: 6,
             border: "none",
-            background: "#0078D4",
+            background: "#2b3a86",
             color: "#fff",
             cursor: "pointer",
           }}

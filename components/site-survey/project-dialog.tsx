@@ -417,7 +417,7 @@ export function ProjectDialog({ open, onClose, project, customerOptions, onSaved
                   fontWeight: 500,
                   borderRadius: 6,
                   border: "none",
-                  background: "#0078D4",
+                  background: "#2b3a86",
                   color: "#fff",
                   cursor: isPending ? "not-allowed" : "pointer",
                   opacity: isPending ? 0.7 : 1,

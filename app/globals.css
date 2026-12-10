@@ -3,6 +3,31 @@
 @theme {
   --font-sans: var(--font-roboto), "Roboto", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+
+  /* Re-map Tailwind indigo → WWA navy (recolors all *-indigo-* utility classes) */
+  --color-indigo-50:  #eef1fa;
+  --color-indigo-100: #e2e7f5;
+  --color-indigo-200: #c7d0ec;
+  --color-indigo-300: #a7b3df;
+  --color-indigo-400: #7482c4;
+  --color-indigo-500: #4a59a8;
+  --color-indigo-600: #2b3a86;
+  --color-indigo-700: #22306f;
+  --color-indigo-800: #1b2559;
+  --color-indigo-900: #161e47;
+  --color-indigo-950: #0f1430;
+
+  /* Re-map Tailwind violet → softer WWA violet */
+  --color-violet-50:  #f1effb;
+  --color-violet-100: #e5e1f6;
+  --color-violet-200: #cdc6ee;
+  --color-violet-300: #ab9fe0;
+  --color-violet-400: #8a7bd4;
+  --color-violet-500: #6a5ac9;
+  --color-violet-600: #5546b0;
+  --color-violet-700: #473a92;
+  --color-violet-800: #3a3076;
+  --color-violet-900: #312a60;
 }
 
 /* ─── Light mode tokens ──────────────────────────────────────────────────── */

@@ -205,7 +205,7 @@ function AvatarUpload({ userId, image, initials, onUploaded }: {
     <div className="flex flex-col items-center gap-2">
       <div className="relative group">
         <div className="size-20 rounded-full overflow-hidden flex items-center justify-center text-[20px] font-bold text-white"
-          style={{ background: "linear-gradient(135deg, #6366f1, #8b5cf6)" }}>
+          style={{ background: "linear-gradient(135deg, #2b3a86, #8b5cf6)" }}>
           {image
             ? <Image src={image} alt="avatar" width={80} height={80}
                 className="object-cover w-full h-full" unoptimized />
@@ -652,7 +652,7 @@ function UserAvatar({ user }: { user: User }) {
   const initials = (user.name ?? user.email).slice(0, 2).toUpperCase()
   return (
     <div className="size-8 rounded-full overflow-hidden flex-shrink-0 flex items-center justify-center text-[11px] font-bold text-white"
-      style={{ background: "linear-gradient(135deg, #6366f1, #8b5cf6)" }}>
+      style={{ background: "linear-gradient(135deg, #2b3a86, #8b5cf6)" }}>
       {user.image
         ? <Image src={user.image} alt="" width={32} height={32} className="object-cover w-full h-full" unoptimized />
         : initials}

@@ -107,7 +107,7 @@ export default async function CustomerDetailPage({ params }: { params: Promise<{
             </span>
             {customer.consent && (
               <span className="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wide"
-                style={{ background: "#6366f120", color: "#6366f1" }}>
+                style={{ background: "#2b3a8620", color: "#2b3a86" }}>
                 Consent
               </span>
             )}
@@ -123,7 +123,7 @@ export default async function CustomerDetailPage({ params }: { params: Promise<{
       {/* Quick stats row */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {[
-          { label: "Branches",  value: customer.branches.length,          color: "#6366f1" },
+          { label: "Branches",  value: customer.branches.length,          color: "#2b3a86" },
           { label: "Contacts",  value: customer.contacts.length,          color: "#0ea5e9" },
           { label: "KAD Codes", value: customer.kads.length,              color: "#10b981" },
           { label: "Files",     value: customer.files.length,             color: "#a855f7" },
@@ -142,7 +142,7 @@ export default async function CustomerDetailPage({ params }: { params: Promise<{
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
 
         {/* Identity */}
-        <SectionCard title="Identity" accent="#6366f1">
+        <SectionCard title="Identity" accent="#2b3a86">
           <div className="grid grid-cols-2 gap-x-6 gap-y-4">
             <Field label="AFM" value={val(customer.afm)} mono />
             <Field label="IRS DOY" value={val(customer.irsdata)} />
@@ -187,10 +187,10 @@ export default async function CustomerDetailPage({ params }: { params: Promise<{
               <Mail className="size-3.5 shrink-0" style={{ color: "var(--muted-foreground)" }} />
               <div className="min-w-0">
                 {customer.email
-                  ? <a href={`mailto:${customer.email}`} className="text-[12px] text-[#6366f1] hover:underline truncate block">{customer.email}</a>
+                  ? <a href={`mailto:${customer.email}`} className="text-[12px] text-[#2b3a86] hover:underline truncate block">{customer.email}</a>
                   : <p className="text-[12px]" style={{ color: "var(--muted-foreground)" }}>—</p>}
                 {customer.emailacc && (
-                  <a href={`mailto:${customer.emailacc}`} className="text-[12px] text-[#6366f1] hover:underline truncate block">{customer.emailacc}</a>
+                  <a href={`mailto:${customer.emailacc}`} className="text-[12px] text-[#2b3a86] hover:underline truncate block">{customer.emailacc}</a>
                 )}
               </div>
             </div>
@@ -198,7 +198,7 @@ export default async function CustomerDetailPage({ params }: { params: Promise<{
               <Globe className="size-3.5 shrink-0" style={{ color: "var(--muted-foreground)" }} />
               {customer.webpage
                 ? <a href={customer.webpage} target="_blank" rel="noopener noreferrer"
-                    className="text-[12px] text-[#6366f1] hover:underline flex items-center gap-1 truncate">
+                    className="text-[12px] text-[#2b3a86] hover:underline flex items-center gap-1 truncate">
                     {customer.webpage} <ExternalLink className="size-3 shrink-0" />
                   </a>
                 : <p className="text-[12px]" style={{ color: "var(--muted-foreground)" }}>—</p>}
@@ -226,7 +226,7 @@ export default async function CustomerDetailPage({ params }: { params: Promise<{
                 href={`https://maps.google.com/?q=${customer.latitude},${customer.longitude}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#6366f1] hover:underline"
+                className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#2b3a86] hover:underline"
               >
                 <MapPin className="size-3" />
                 {customer.latitude?.toFixed(6)}, {customer.longitude?.toFixed(6)}
@@ -271,13 +271,13 @@ export default async function CustomerDetailPage({ params }: { params: Promise<{
             <tbody>
               {[...primaryKads, ...secondaryKads].map((k, i, arr) => (
                 <tr key={k.id} style={{ borderBottom: i < arr.length - 1 ? "1px solid var(--border)" : "none" }}>
-                  <td className="px-4 py-2.5 font-mono text-[12px]" style={{ color: "#6366f1" }}>{k.kadCode}</td>
+                  <td className="px-4 py-2.5 font-mono text-[12px]" style={{ color: "#2b3a86" }}>{k.kadCode}</td>
                   <td className="px-4 py-2.5 text-[12px]" style={{ color: "var(--foreground)" }}>{k.kadDescription}</td>
                   <td className="px-4 py-2.5">
                     <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold"
                       style={{
-                        background: k.kadType === "1" ? "#6366f120" : "#64748b20",
-                        color:      k.kadType === "1" ? "#6366f1"   : "#64748b",
+                        background: k.kadType === "1" ? "#2b3a8620" : "#64748b20",
+                        color:      k.kadType === "1" ? "#2b3a86"   : "#64748b",
                       }}>
                       {k.kadType === "1" ? "Primary" : "Secondary"}
                     </span>
@@ -293,7 +293,7 @@ export default async function CustomerDetailPage({ params }: { params: Promise<{
       {customer.branches.length > 0 && (
         <div className="rounded-xl overflow-hidden" style={{ background: "var(--card)", border: "1px solid var(--border)" }}>
           <div className="px-4 py-3 flex items-center gap-2.5" style={{ borderBottom: "1px solid var(--border)" }}>
-            <div className="w-1 h-4 rounded-full" style={{ background: "#6366f1" }} />
+            <div className="w-1 h-4 rounded-full" style={{ background: "#2b3a86" }} />
             <h2 className="text-[13px] font-semibold" style={{ color: "var(--foreground)" }}>Branches</h2>
             <span className="ml-auto text-[11px] px-2 py-0.5 rounded-full font-medium"
               style={{ background: "var(--muted)", color: "var(--muted-foreground)" }}>
@@ -332,7 +332,7 @@ export default async function CustomerDetailPage({ params }: { params: Promise<{
                     <a
                       href={`https://maps.google.com/?q=${b.latitude},${b.longitude}`}
                       target="_blank" rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-[11px] text-[#6366f1] hover:underline"
+                      className="inline-flex items-center gap-1 text-[11px] text-[#2b3a86] hover:underline"
                     >
                       <MapPin className="size-3" /> Map <ExternalLink className="size-3" />
                     </a>
@@ -371,7 +371,7 @@ export default async function CustomerDetailPage({ params }: { params: Promise<{
                 </div>
                 <div className="space-y-0.5">
                   {c.email && (
-                    <a href={`mailto:${c.email}`} className="flex items-center gap-1 text-[12px] text-[#6366f1] hover:underline">
+                    <a href={`mailto:${c.email}`} className="flex items-center gap-1 text-[12px] text-[#2b3a86] hover:underline">
                       <Mail className="size-3" /> {c.email}
                     </a>
                   )}

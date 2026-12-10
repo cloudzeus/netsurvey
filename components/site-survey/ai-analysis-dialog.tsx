@@ -610,7 +610,7 @@ function ProposalItemsEditor({
               type="checkbox"
               checked={item.included}
               onChange={() => onToggle(item.id)}
-              className="mt-0.5 shrink-0 rounded accent-[#0078D4] cursor-pointer"
+              className="mt-0.5 shrink-0 rounded accent-[#2b3a86] cursor-pointer"
               style={{ width: 15, height: 15 }}
             />
 
@@ -716,7 +716,7 @@ function SectionCard({
   onRemoveSection: (key: string) => void
 }) {
   const [open, setOpen] = useState(true)
-  const meta = SECTION_META[sectionKey] ?? { icon: <Sparkles className="size-4" strokeWidth={1.5} />, label: sectionKey, accent: "#0078D4", accentBg: "rgba(0,120,212,0.10)" }
+  const meta = SECTION_META[sectionKey] ?? { icon: <Sparkles className="size-4" strokeWidth={1.5} />, label: sectionKey, accent: "#2b3a86", accentBg: "rgba(0,120,212,0.10)" }
   const dimmed = state === "done" && !included
 
   return (
@@ -940,7 +940,7 @@ function ProposalPanel({
           onClick={create}
           disabled={saving || !title.trim()}
           className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-[13px] font-semibold text-white transition-all hover:opacity-90 active:scale-[0.98] disabled:opacity-60 shrink-0"
-          style={{ background: "linear-gradient(135deg, #0078D4 0%, #106EBE 100%)" }}
+          style={{ background: "linear-gradient(135deg, #2b3a86 0%, #106EBE 100%)" }}
         >
           {saving
             ? <><Loader2 className="size-3.5 animate-spin" /> Σύνταξη…</>
@@ -1174,7 +1174,7 @@ export function AiAnalysisDialog({ surveyId, surveyName, customerName, sections,
         {/* ── Header ─────────────────────────────────────────────────────────── */}
         <div
           className="flex items-center gap-3 px-6 py-4 shrink-0"
-          style={{ background: "linear-gradient(135deg, #001F40 0%, #0078D4 100%)", borderBottom: "1px solid rgba(255,255,255,0.12)" }}
+          style={{ background: "linear-gradient(135deg, #001F40 0%, #2b3a86 100%)", borderBottom: "1px solid rgba(255,255,255,0.12)" }}
         >
           <div className="size-8 rounded-xl flex items-center justify-center shrink-0"
             style={{ background: "rgba(255,255,255,0.15)", border: "1px solid rgba(255,255,255,0.2)" }}>
@@ -1251,14 +1251,14 @@ export function AiAnalysisDialog({ surveyId, surveyName, customerName, sections,
                 <button type="button" onClick={() => setShowProposal(v => !v)}
                   className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-[12px] font-semibold transition-colors"
                   style={showProposal
-                    ? { background: "rgba(0,120,212,0.10)", color: "#0078D4" }
+                    ? { background: "rgba(0,120,212,0.10)", color: "#2b3a86" }
                     : { background: "#F3F2F1", color: "#3B3A39", border: "1px solid #E1DFDD" }}>
                   <FileText className="size-3.5" strokeWidth={1.5} /> Πρόταση
                 </button>
                 <button type="button" onClick={saveDocx}
                   disabled={saving || includedDone.length === 0}
                   className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-[12px] font-semibold text-white transition-all hover:opacity-90 disabled:opacity-60"
-                  style={{ background: "linear-gradient(135deg, #0078D4 0%, #106EBE 100%)" }}>
+                  style={{ background: "linear-gradient(135deg, #2b3a86 0%, #106EBE 100%)" }}>
                   {saving ? <><Loader2 className="size-3.5 animate-spin" /> Αποθήκευση…</> : <><Download className="size-3.5" strokeWidth={1.5} /> Word</>}
                 </button>
               </div>
@@ -1266,7 +1266,7 @@ export function AiAnalysisDialog({ surveyId, surveyName, customerName, sections,
 
             {showProposal && (
               <div className="rounded-xl p-4" style={{ background: "rgba(0,120,212,0.05)", border: "1px solid rgba(0,120,212,0.18)" }}>
-                <p className="text-[11px] font-bold uppercase tracking-[0.06em] mb-3" style={{ color: "#0078D4" }}>
+                <p className="text-[11px] font-bold uppercase tracking-[0.06em] mb-3" style={{ color: "#2b3a86" }}>
                   Δημιουργία Πρότασης από AI Ανάλυση
                 </p>
                 {includedDone.length === 0 ? (

@@ -80,7 +80,7 @@ export default async function LoginPage({
           className="relative flex flex-col overflow-hidden md:w-[420px] shrink-0 p-10 md:p-12"
           style={{
             background:
-              "linear-gradient(145deg, #1e1b4b 0%, #312e81 28%, #4338ca 60%, #6366f1 100%)",
+              "linear-gradient(145deg, #1b2559 0%, #22306f 28%, #22306f 60%, #2b3a86 100%)",
           }}
         >
           {/* Decorative circles */}
@@ -163,7 +163,7 @@ export default async function LoginPage({
                 style={{
                   background: "rgba(255,255,255,0.1)",
                   border: "1px solid rgba(255,255,255,0.15)",
-                  color: "#c7d2fe",
+                  color: "#e2e7f5",
                   letterSpacing: "0.06em",
                 }}
               >
@@ -173,7 +173,7 @@ export default async function LoginPage({
               <h2 className="text-[36px] font-extrabold text-white leading-[1.15] mb-4">
                 Survey smarter,
                 <br />
-                <span style={{ color: "#a5b4fc" }}>deliver faster.</span>
+                <span style={{ color: "#c7d0ec" }}>deliver faster.</span>
               </h2>
               <p
                 className="text-[14px] leading-relaxed"
@@ -194,7 +194,7 @@ export default async function LoginPage({
                       border: "1px solid rgba(255,255,255,0.12)",
                     }}
                   >
-                    <Icon className="size-4" style={{ color: "#c7d2fe" }} />
+                    <Icon className="size-4" style={{ color: "#e2e7f5" }} />
                   </div>
                   <span
                     className="text-[13px]"
@@ -222,7 +222,7 @@ export default async function LoginPage({
             <div
               className="size-9 rounded-xl flex items-center justify-center shrink-0"
               style={{
-                background: "linear-gradient(135deg, #4338ca 0%, #6366f1 100%)",
+                background: "linear-gradient(135deg, #22306f 0%, #2b3a86 100%)",
               }}
             >
               <Map className="size-4 text-white" />
@@ -301,7 +301,7 @@ export default async function LoginPage({
 
             <p className="text-center text-[12px] mt-8" style={{ color: "#9ca3af" }}>
               Need access?{" "}
-              <span style={{ color: "#6366f1", fontWeight: 600 }}>
+              <span style={{ color: "#2b3a86", fontWeight: 600 }}>
                 Contact your administrator
               </span>
             </p>

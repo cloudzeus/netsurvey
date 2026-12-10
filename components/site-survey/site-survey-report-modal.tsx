@@ -408,7 +408,7 @@ export function SiteSurveyReportModal({ open, onClose, survey }: Props) {
                         width: `${progress}%`,
                         background: progress === 100
                           ? "linear-gradient(to right, #10b981, #34d399)"
-                          : "linear-gradient(to right, #6366f1, #818cf8)",
+                          : "linear-gradient(to right, #2b3a86, #6b78c4)",
                       }}
                     />
                   </div>

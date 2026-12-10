@@ -26,7 +26,7 @@ const SURVEY_STATUS = {
 
 const PROPOSAL_STATUS = {
   DRAFT:    { key: "draft",    color: "#94a3b8" },
-  SENT:     { key: "sent",     color: "#6366f1" },
+  SENT:     { key: "sent",     color: "#2b3a86" },
   ACCEPTED: { key: "accepted", color: "#16a34a" },
   REJECTED: { key: "rejected", color: "#ef4444" },
 } as const
@@ -235,7 +235,7 @@ export default async function DashboardPage() {
 
       {/* ── Accent line ───────────────────────────────────────────────────── */}
       <div className="h-[3px] rounded-full -mx-2" style={{
-        background: "linear-gradient(90deg, #6366f1 0%, #8b5cf6 25%, #0ea5e9 50%, #16a34a 75%, #f59e0b 100%)",
+        background: "linear-gradient(90deg, #2b3a86 0%, #8b5cf6 25%, #0ea5e9 50%, #16a34a 75%, #f59e0b 100%)",
         opacity: 0.6,
       }} />
 
@@ -312,10 +312,10 @@ export default async function DashboardPage() {
         <Link href="/customers"
           className="group rounded-2xl p-5 flex flex-col justify-between overflow-hidden relative hover:shadow-lg transition-all duration-200 hover:-translate-y-[1px]"
           style={{ background: "var(--card)", border: "1px solid var(--border)", minHeight: 160 }}>
-          <div className="absolute inset-x-0 top-0 h-[2px]" style={{ background: "#4f46e5" }} />
+          <div className="absolute inset-x-0 top-0 h-[2px]" style={{ background: "#2b3a86" }} />
           <div className="flex items-start justify-between">
-            <div className="size-9 rounded-xl flex items-center justify-center" style={{ background: "#eef2ff" }}>
-              <Building2 className="size-[18px]" style={{ color: "#4f46e5" }} />
+            <div className="size-9 rounded-xl flex items-center justify-center" style={{ background: "#eef1fa" }}>
+              <Building2 className="size-[18px]" style={{ color: "#2b3a86" }} />
             </div>
             {customerDelta !== null && (
               <span className="text-[10px] font-bold px-2 py-0.5 rounded-full"
@@ -344,7 +344,7 @@ export default async function DashboardPage() {
                 )}
               </div>
               <div className="opacity-60 group-hover:opacity-100 transition-opacity">
-                <Sparkline values={customersLast7} color="#4f46e5" />
+                <Sparkline values={customersLast7} color="#2b3a86" />
               </div>
             </div>
           </div>
@@ -556,7 +556,7 @@ export default async function DashboardPage() {
                   {i + 1}
                 </div>
                 <div className="size-7 rounded-full flex items-center justify-center shrink-0 text-[10px] font-bold"
-                  style={{ background: "#eef2ff", color: "#4f46e5" }}>
+                  style={{ background: "#eef1fa", color: "#2b3a86" }}>
                   {initials(c.name)}
                 </div>
                 <div className="flex-1 min-w-0">
@@ -565,7 +565,7 @@ export default async function DashboardPage() {
                   </p>
                   <div className="flex items-center gap-2 mt-0.5">
                     <div className="flex-1 h-1 rounded-full overflow-hidden" style={{ background: "var(--muted)" }}>
-                      <div className="h-full rounded-full" style={{ width: `${pct}%`, background: "#4f46e5" }} />
+                      <div className="h-full rounded-full" style={{ width: `${pct}%`, background: "#2b3a86" }} />
                     </div>
                   </div>
                 </div>
@@ -642,7 +642,7 @@ export default async function DashboardPage() {
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
           {([
             { label: t("quickAccess.newSurvey"),        href: "/site-survey",                      Icon: ClipboardList,   color: "#ea580c" },
-            { label: t("quickAccess.customers"),        href: "/customers",                        Icon: Building2,       color: "#4f46e5" },
+            { label: t("quickAccess.customers"),        href: "/customers",                        Icon: Building2,       color: "#2b3a86" },
             { label: t("quickAccess.vatLookup"),        href: "/vat-lookup",                       Icon: Search,          color: "#0ea5e9" },
             { label: t("quickAccess.media"),            href: "/media",                            Icon: Image,           color: "#7c3aed" },
             { label: t("quickAccess.surveyQuestions"),  href: "/master-options/survey-questions",  Icon: BarChart3,       color: "#16a34a" },

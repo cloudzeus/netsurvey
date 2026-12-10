@@ -78,7 +78,7 @@ export default async function AuditPage({ params }: { params: Promise<{ locale: 
 
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="rounded-lg border p-4 flex items-start gap-3" style={{ borderColor: "var(--border)", background: "var(--card)" }}>
-          <ShieldCheck className="size-5 mt-0.5" style={{ color: "#60B0F8" }} strokeWidth={1.5} />
+          <ShieldCheck className="size-5 mt-0.5" style={{ color: "#2b3a86" }} strokeWidth={1.5} />
           <div>
             <p className="text-[14px] font-semibold" style={{ color: "var(--foreground)" }}>NIS2</p>
             <p className="text-[12px]" style={{ color: "var(--foreground-muted)" }}>
@@ -87,7 +87,7 @@ export default async function AuditPage({ params }: { params: Promise<{ locale: 
           </div>
         </div>
         <div className="rounded-lg border p-4 flex items-start gap-3" style={{ borderColor: "var(--border)", background: "var(--card)" }}>
-          <FileCheck2 className="size-5 mt-0.5" style={{ color: "#60B0F8" }} strokeWidth={1.5} />
+          <FileCheck2 className="size-5 mt-0.5" style={{ color: "#2b3a86" }} strokeWidth={1.5} />
           <div>
             <p className="text-[14px] font-semibold" style={{ color: "var(--foreground)" }}>ISO/IEC 27001</p>
             <p className="text-[12px]" style={{ color: "var(--foreground-muted)" }}>

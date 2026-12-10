@@ -35,6 +35,37 @@ const ROLE: Record<DeviceRole, { label: string; icon: typeof Shield; color: stri
 const deviceName = (d: DiagramDevice) =>
   [d.brand, d.model].filter(Boolean).join(" ") || ROLE[d.role].label
 
+// Survey question key → device role
+const DEVICE_ROLE_BY_KEY: Record<string, DeviceRole> = {
+  firewall_devices: "firewall",
+  switching_devices: "switch",
+  wifi_devices: "ap",
+  server_devices: "server",
+  nas_devices: "nas",
+  ups_devices: "ups",
+}
+
+// Build diagram devices from a survey's questions + answers (HARDWARE_NETWORK device lists).
+export function devicesForDiagram(
+  questions: { key: string; type: string }[],
+  answers: Record<string, string | null>,
+): DiagramDevice[] {
+  return questions.flatMap(q => {
+    const role = DEVICE_ROLE_BY_KEY[q.key]
+    if (!role || q.type !== "DEVICE_LIST") return []
+    const raw = answers[q.key]
+    if (!raw || raw === "[]") return []
+    let arr: Array<Record<string, string>>
+    try { arr = JSON.parse(raw) } catch { return [] }
+    if (!Array.isArray(arr)) return []
+    return arr.map(d => ({
+      role,
+      brand: d.brand ?? "", model: d.model ?? "", serial: d.serial ?? "",
+      location: d.location ?? "", ip: d.ip ?? "",
+    }))
+  })
+}
+
 // /24 subnet of an IPv4, or null when there is no usable address.
 const subnetOf = (ip: string): string | null => {
   const m = (ip || "").trim().match(/^(\d{1,3}\.\d{1,3}\.\d{1,3})\.\d{1,3}$/)

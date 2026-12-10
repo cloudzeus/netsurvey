@@ -21,6 +21,7 @@ import { deleteSiteSurvey, getCustomerBranches, getSurveySectionImpact, removeSu
 import { SiteSurveyDialog, type SurveyUser, type SurveyCustomer, type SurveyCustomerOption, type SurveyBranch, type SiteSurveyRow } from "./site-survey-dialog"
 import { SurveyQuestionsWizard } from "./survey-questions-wizard"
 import { SiteSurveyReportModal } from "./site-survey-report-modal"
+import { NetworkDiagram, devicesForDiagram } from "./network-diagram"
 import { SurveyProposalModal } from "./survey-proposal-modal"
 import { SurveySendMailDialog } from "./survey-send-mail-dialog"
 import { SurveyInviteDialog } from "./survey-invite-dialog"
@@ -1355,6 +1356,12 @@ function ExpandedRow({
                         {/* Questions - only show when expanded */}
                         {isExpanded && (
                           <div className="divide-y divide-[var(--border)]">
+                            {sec === "hardware_network" && (() => {
+                              const diag = devicesForDiagram(questions, resultsAnswers)
+                              return diag.length > 0 ? (
+                                <div className="px-5 pt-4"><NetworkDiagram devices={diag} /></div>
+                              ) : null
+                            })()}
                             {questions.map((q, idx) => {
                               const rawVal = resultsAnswers[q.key]
                               const { text, answered: isAnswered } = formatAnswer(rawVal, q.type, q.options)

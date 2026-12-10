@@ -88,6 +88,8 @@ export interface DataTableProps<T> {
   emptyMessage?: string
   /** Enables Excel + PDF export; used as file name / document title. */
   exportName?: string
+  /** Server mode: fetch ALL rows for export (otherwise only the loaded page is exported). */
+  exportFetch?: () => Promise<T[]>
   defaultPageSize?: PageSize
   /** Built-in search box in the toolbar (controlled). */
   searchValue?: string
@@ -320,27 +322,37 @@ function exportPdf<T>(name: string, cols: DataColumn<T>[], rows: T[]) {
   w.document.write(html); w.document.close()
 }
 
-function ExportMenu<T>({ name, cols, rows }: { name: string; cols: DataColumn<T>[]; rows: T[] }) {
+function ExportMenu<T>({ name, cols, rows, fetchAll }: { name: string; cols: DataColumn<T>[]; rows: T[]; fetchAll?: () => Promise<T[]> }) {
+  const [busy, setBusy] = useState(false)
   const itemStyle = { display: "flex", alignItems: "center", gap: 8, padding: "6px 10px", borderRadius: 6, fontSize: 13, cursor: "pointer", outline: "none", color: "var(--foreground)" } as const
+  // With fetchAll (server mode), pull every row before exporting; else export the loaded page.
+  const run = async (kind: "excel" | "pdf") => {
+    setBusy(true)
+    try {
+      const data = fetchAll ? await fetchAll() : rows
+      if (kind === "excel") await exportExcel(name, cols, data)
+      else exportPdf(name, cols, data)
+    } finally { setBusy(false) }
+  }
   return (
     <DropdownMenu.Root>
       <DropdownMenu.Trigger asChild>
-        <button className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[12px] font-medium"
+        <button disabled={busy} className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[12px] font-medium"
           style={{ border: "1px solid var(--border)", background: "var(--surface)", color: "var(--foreground-muted)" }}
           onMouseEnter={(e) => (e.currentTarget.style.color = "var(--foreground)")}
           onMouseLeave={(e) => (e.currentTarget.style.color = "var(--foreground-muted)")}>
-          <Download className="size-3.5" />Εξαγωγή
+          {busy ? <Loader2 className="size-3.5 animate-spin" /> : <Download className="size-3.5" />}Εξαγωγή
         </button>
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
         <DropdownMenu.Content align="end" sideOffset={6}
           style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: "var(--radius-lg)", boxShadow: "var(--shadow-lg)", padding: 6, minWidth: 160, zIndex: 100 }}>
-          <DropdownMenu.Item onSelect={() => exportExcel(name, cols, rows)} style={itemStyle}
+          <DropdownMenu.Item onSelect={() => run("excel")} style={itemStyle}
             onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.background = "var(--muted)")}
             onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.background = "transparent")}>
             <FileSpreadsheet className="size-3.5" />Excel (.xlsx)
           </DropdownMenu.Item>
-          <DropdownMenu.Item onSelect={() => exportPdf(name, cols, rows)} style={itemStyle}
+          <DropdownMenu.Item onSelect={() => run("pdf")} style={itemStyle}
             onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.background = "var(--muted)")}
             onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.background = "transparent")}>
             <FileText className="size-3.5" />PDF (εκτύπωση)
@@ -380,7 +392,7 @@ function EditableCell<T>({ col, row }: { col: DataColumn<T>; row: T }) {
 export function DataTable<T>({
   tableId, columns, rows, getRowId, rowActions, renderExpanded,
   selectable = false, onSelectionChange, bulkActions, toolbar, title, emptyMessage = "Δεν υπάρχουν εγγραφές.",
-  exportName, defaultPageSize = 25,
+  exportName, exportFetch, defaultPageSize = 25,
   searchValue, onSearchChange, searchPlaceholder = "Αναζήτηση…",
   serverMode = false, total, page: pageProp, onPageChange, sortBy: sortByProp, sortDir: sortDirProp,
   onSortChange, onPageSizeChange, loading = false, expanded: expandedProp, onExpandedChange,
@@ -499,7 +511,7 @@ export function DataTable<T>({
           )}
         </div>
         <div className="flex items-center gap-2">
-          {exportName && <ExportMenu name={exportName} cols={visibleColDefs} rows={sorted} />}
+          {exportName && <ExportMenu name={exportName} cols={visibleColDefs} rows={sorted} fetchAll={exportFetch} />}
           {hydrated && <ColumnPicker columns={columns} visible={visibleCols} onToggle={toggleCol} />}
           {toolbar}
         </div>

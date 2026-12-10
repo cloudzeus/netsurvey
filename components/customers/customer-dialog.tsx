@@ -3,10 +3,14 @@
 import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import * as Dialog from "@radix-ui/react-dialog"
-import { X, Loader2, ContactRound, AlertTriangle, Search, Check, Building2, MapPin, RefreshCw, CheckCircle2 } from "lucide-react"
+import { X, Loader2, ContactRound, AlertTriangle, Check, Building2, MapPin } from "lucide-react"
 import { Btn } from "@/components/ui/btn"
 import { geocodeAddress } from "@/app/actions/aeede"
 import { cn } from "@/lib/utils"
+import {
+  Field, TextField as TextInput, NumberField as NumInput, DateField as DateInput,
+  TextArea, Combobox, fieldInput,
+} from "@/components/ui/form"
 
 // ─── Types ─────────────────────────────────────────────────────────────────────
 
@@ -87,43 +91,7 @@ function rowToForm(c: CustomerRow): FormState {
   }
 }
 
-// ─── Field helpers ─────────────────────────────────────────────────────────────
-
-const inputBase = "w-full rounded-lg border border-[var(--input)] bg-[var(--background)] text-[var(--foreground)] px-3 py-1.5 text-[12px] focus:outline-none focus:ring-1 focus:ring-indigo-500 placeholder:text-[var(--muted-foreground)]/40 transition-colors"
-
-function Field({ label, children, full }: { label: string; children: React.ReactNode; full?: boolean }) {
-  return (
-    <div className={full ? "col-span-full" : undefined}>
-      <label className="block text-[10px] font-bold uppercase tracking-wider mb-1.5 text-[var(--foreground)]/60">{label}</label>
-      {children}
-    </div>
-  )
-}
-
-function TextInput({ value, onChange, placeholder }: { value: string; onChange: (v: string) => void; placeholder?: string }) {
-  return <input type="text" value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} className={inputBase} />
-}
-
-function NumInput({ value, onChange, placeholder }: { value: number | null; onChange: (v: number | null) => void; placeholder?: string }) {
-  return (
-    <input
-      type="number" value={value ?? ""} placeholder={placeholder}
-      onChange={(e) => onChange(e.target.value === "" ? null : Number(e.target.value))}
-      className={inputBase}
-    />
-  )
-}
-
-function DateInput({ value, onChange }: { value: string | null; onChange: (v: string | null) => void }) {
-  return (
-    <input
-      type="date"
-      value={value ? value.slice(0, 10) : ""}
-      onChange={(e) => onChange(e.target.value || null)}
-      className={inputBase}
-    />
-  )
-}
+// ─── Section wrapper ─────────────────────────────────────────────────────────────
 
 function Section({ title, children, color = "indigo" }: { title: string; children: React.ReactNode; color?: "indigo" | "violet" | "sky" | "emerald" }) {
   const accent: Record<string, string> = {
@@ -136,84 +104,6 @@ function Section({ title, children, color = "indigo" }: { title: string; childre
     <div className="rounded-xl border border-[var(--border)] bg-[var(--muted)]/50 p-4 space-y-3">
       <p className={cn("text-[10px] font-bold uppercase tracking-widest border-l-2 pl-2", accent[color])}>{title}</p>
       {children}
-    </div>
-  )
-}
-
-// ─── Generic combobox ──────────────────────────────────────────────────────────
-
-type ComboItem = { id: number; name: string }
-
-function Combobox({
-  value, onChange, items, loading, placeholder,
-}: {
-  value: number | null
-  onChange: (v: number | null) => void
-  items: ComboItem[]
-  loading: boolean
-  placeholder: string
-}) {
-  const [open, setOpen]   = useState(false)
-  const [query, setQuery] = useState("")
-
-  const unique   = Array.from(new Map(items.map((i) => [i.id, i])).values())
-  const selected = unique.find((i) => i.id === value)
-  const filtered = query
-    ? unique.filter((i) => i.name.toLowerCase().includes(query.toLowerCase()))
-    : unique
-
-  return (
-    <div className="relative">
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        className={cn(inputBase, "flex items-center justify-between text-left")}
-        style={{ height: "32px" }}
-      >
-        <span className={cn("truncate", selected ? "text-[var(--foreground)]" : "text-[var(--muted-foreground)]/40")}>
-          {loading ? "Loading…" : selected ? selected.name : placeholder}
-        </span>
-        <Search className="size-3 text-[var(--muted-foreground)]/60 flex-shrink-0 ml-2" />
-      </button>
-
-      {open && (
-        <div className="absolute z-[60] top-full mt-1 left-0 right-0 rounded-xl border border-[var(--border)] bg-[var(--card)] shadow-xl overflow-hidden">
-          <div className="p-1.5 border-b border-[var(--border)]">
-            <input
-              autoFocus
-              type="text"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search…"
-              className="w-full rounded-lg border border-[var(--input)] bg-[var(--background)] px-2.5 py-1 text-[12px] focus:outline-none focus:ring-1 focus:ring-indigo-500 text-[var(--foreground)] placeholder:text-[var(--muted-foreground)]/40"
-            />
-          </div>
-          <div className="overflow-y-auto max-h-44">
-            <button
-              type="button"
-              onClick={() => { onChange(null); setOpen(false); setQuery("") }}
-              className="flex items-center gap-2 w-full px-3 py-1.5 text-[11px] text-left hover:bg-[var(--muted)] text-[var(--muted-foreground)] transition-colors"
-            >
-              — None
-            </button>
-            {filtered.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => { onChange(item.id); setOpen(false); setQuery("") }}
-                className="flex items-center gap-2 w-full px-3 py-1.5 text-[11px] text-left hover:bg-[var(--muted)] transition-colors"
-              >
-                {value === item.id && <Check className="size-3 text-indigo-400 flex-shrink-0" />}
-                <span className={cn("flex-1 text-[var(--foreground)] truncate", value === item.id && "font-semibold")}>{item.name}</span>
-                <span className="text-[10px] font-mono text-[var(--muted-foreground)]/50 flex-shrink-0">{item.id}</span>
-              </button>
-            ))}
-            {filtered.length === 0 && (
-              <p className="px-3 py-3 text-[11px] text-center text-[var(--muted-foreground)]">No results</p>
-            )}
-          </div>
-        </div>
-      )}
     </div>
   )
 }
@@ -481,7 +371,7 @@ export function CustomerDialog({
                           value={form.afm ?? ""}
                           onChange={(e) => { set("afm", e.target.value); setAfmError(null) }}
                           placeholder="e.g. 123456789"
-                          className={cn(inputBase, "flex-1")}
+                          className={cn(fieldInput, "flex-1")}
                         />
                         <button
                           type="button"
@@ -662,12 +552,7 @@ export function CustomerDialog({
                       Consent given
                     </button>
                     <Field label="Remark">
-                      <textarea
-                        value={form.remark ?? ""}
-                        onChange={(e) => set("remark", e.target.value)}
-                        rows={4}
-                        className={cn(inputBase, "resize-none")}
-                      />
+                      <TextArea value={form.remark ?? ""} onChange={(v) => set("remark", v)} rows={4} />
                     </Field>
                   </div>
                 </Section>

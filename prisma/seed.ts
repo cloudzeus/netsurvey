@@ -1064,6 +1064,194 @@ async function main() {
   await seedSurvey({ name: "Αποτύπωση IT & Ασφάλειας Ξενοδοχείου", customerCode: "C-1006", sections: ["hardware_network", "software", "compliance"], status: "SCHEDULED" })
   console.log(`✓ Site surveys seeded (incl. NIS2/ISO audit + network-infra)`)
 
+  // ─── Demo data for all modules on a few customers (so the UI shows full rows) ──
+  // Branches + KAD + PROJECT-type records (with answers, requirements & a proposal),
+  // so the Έργα page and the customer expand-row tabs are populated.
+
+  // Branches (TrdBranch) — guarded by customer + code.
+  const demoBranches: { customerCode: string; code: string; name: string; address: string; zip: string; areas: string; phone1: string; email: string }[] = [
+    { customerCode: "C-1001", code: "ΥΠΟΚ-1", name: "Αποθήκη Διανομής Αττικής", address: "Θέση Κύριλλος, Ασπρόπυργος", zip: "19300", areas: "Αττική", phone1: "+30 210 5590120", email: "warehouse-att@papadopoulos-abee.gr" },
+    { customerCode: "C-1002", code: "ΚΑΤ-ΗΡΑ", name: "Κατάστημα Ηρακλείου Κέντρο", address: "Λεωφ. Δικαιοσύνης 12", zip: "71201", areas: "Κρήτη", phone1: "+30 2810 221900", email: "irakleio-kentro@kritika-sm.gr" },
+    { customerCode: "C-1002", code: "ΚΑΤ-ΧΑΝ", name: "Κατάστημα Χανίων", address: "Λεωφ. Κ. Καραμανλή 40", zip: "73100", areas: "Κρήτη", phone1: "+30 28210 55300", email: "chania@kritika-sm.gr" },
+    { customerCode: "C-1005", code: "ΠΑΡ-ΓΛΥ", name: "Παράρτημα Γλυφάδας", address: "Λεωφ. Βουλιαγμένης 112", zip: "16674", areas: "Αττική", phone1: "+30 210 8940000", email: "glyfada@medihealth.gr" },
+    { customerCode: "C-1007", code: "HUB-ΘΕΣ", name: "Hub Θεσσαλονίκης", address: "6ο χλμ Θεσσαλονίκης-Ωραιοκάστρου", zip: "56429", areas: "Θεσσαλονίκη", phone1: "+30 2310 770400", email: "thes-hub@logexpress.gr" },
+  ]
+  for (const b of demoBranches) {
+    const customerId = customerIdByCode[b.customerCode]
+    if (!customerId) continue
+    const existing = await db.trdBranch.findFirst({ where: { customerId, code: b.code } })
+    if (existing) continue
+    await db.trdBranch.create({ data: { customerId, code: b.code, name: b.name, address: b.address, zip: b.zip, areas: b.areas, phone1: b.phone1, email: b.email, country: 1000 } })
+  }
+  console.log(`✓ ${demoBranches.length} customer branches seeded`)
+
+  // KAD (CompanyKad) — unique [customerId, kadCode].
+  const demoKads: { customerCode: string; kadCode: string; kadDescription: string; kadType: string }[] = [
+    { customerCode: "C-1001", kadCode: "25.11", kadDescription: "Κατασκευή μεταλλικών σκελετών και μερών μεταλλικών σκελετών", kadType: "1" },
+    { customerCode: "C-1001", kadCode: "46.74", kadDescription: "Χονδρικό εμπόριο σιδηρικών, υδραυλικών ειδών και εξοπλισμού", kadType: "2" },
+    { customerCode: "C-1002", kadCode: "47.11", kadDescription: "Λιανικό εμπόριο σε μη εξειδικευμένα καταστήματα τροφίμων", kadType: "1" },
+    { customerCode: "C-1002", kadCode: "47.91", kadDescription: "Λιανικό εμπόριο μέσω αλληλογραφίας ή διαδικτύου", kadType: "2" },
+    { customerCode: "C-1005", kadCode: "86.10", kadDescription: "Νοσοκομειακές δραστηριότητες", kadType: "1" },
+    { customerCode: "C-1005", kadCode: "86.22", kadDescription: "Δραστηριότητες άσκησης ειδικών ιατρικών επαγγελμάτων", kadType: "2" },
+    { customerCode: "C-1007", kadCode: "52.10", kadDescription: "Αποθήκευση", kadType: "1" },
+    { customerCode: "C-1007", kadCode: "53.20", kadDescription: "Άλλες ταχυδρομικές και ταχυμεταφορικές δραστηριότητες", kadType: "2" },
+  ]
+  for (const k of demoKads) {
+    const customerId = customerIdByCode[k.customerCode]
+    if (!customerId) continue
+    await db.companyKad.upsert({
+      where: { customerId_kadCode: { customerId, kadCode: k.kadCode } },
+      update: { kadDescription: k.kadDescription, kadType: k.kadType },
+      create: { customerId, kadCode: k.kadCode, kadDescription: k.kadDescription, kadType: k.kadType },
+    })
+  }
+  console.log(`✓ ${demoKads.length} customer KADs seeded`)
+
+  // PROJECT-type records: survey answers + requirements + a proposal with responses.
+  async function seedProject(opts: {
+    name: string; customerCode: string; description: string; sections: string[]; status: string
+    answers?: Record<string, string>
+    requirements: { section: SurveySection; source: "CUSTOMER" | "COMPANY"; title: string; description?: string }[]
+    proposal: { title: string; status: string; description?: string; responses?: Record<string, string> } // responses keyed by requirement title
+  }) {
+    const customerId = customerIdByCode[opts.customerCode]
+    if (!customerId) return
+    const existing = await db.siteSurvey.findFirst({ where: { name: opts.name, customerId, type: "PROJECT" } })
+    if (existing) return
+    const project = await db.siteSurvey.create({
+      data: {
+        name: opts.name, description: opts.description, customerId, surveyorId: user.id,
+        date: new Date(), status: opts.status, type: "PROJECT",
+        sections: opts.sections, branchIds: [],
+      },
+    })
+    if (opts.answers) {
+      for (const [key, value] of Object.entries(opts.answers)) {
+        const questionId = qIdByKey[key]
+        if (!questionId) continue
+        await db.surveyResult.create({ data: { surveyId: project.id, questionId, answerValue: value } })
+      }
+    }
+    const reqByTitle: Record<string, number> = {}
+    for (const r of opts.requirements) {
+      const req = await db.clientRequirement.create({
+        data: { surveyId: project.id, section: r.section, source: r.source, title: r.title, description: r.description ?? null },
+      })
+      reqByTitle[r.title] = req.id
+    }
+    const proposal = await db.surveyProposal.create({
+      data: { surveyId: project.id, title: opts.proposal.title, status: opts.proposal.status, description: opts.proposal.description ?? null },
+    })
+    for (const [reqTitle, response] of Object.entries(opts.proposal.responses ?? {})) {
+      const requirementId = reqByTitle[reqTitle]
+      if (!requirementId) continue
+      await db.proposalRequirementResponse.create({ data: { proposalId: proposal.id, requirementId, response } })
+    }
+  }
+
+  await seedProject({
+    name: "Ψηφιακός Μετασχηματισμός Εργοστασίου",
+    customerCode: "C-1001",
+    description: "Ολοκληρωμένο έργο αναβάθμισης ERP, δικτύου, IoT παραγωγής και τηλεφωνίας στη μονάδα Σίνδου.",
+    sections: ["software", "hardware_network", "iot_ai", "voip"], status: "IN_PROGRESS",
+    answers: {
+      erp_users_count: "45", einvoicing_active: "true", sw_mydata_sync: "Semi-Manual",
+      workstation_count: "60", hw_internet_failover: "false", net_cabling_category: "Cat6",
+      iot_milesight_range: "8000", voip_handset_count: "35", voip_current_system: "Legacy PBX (Analog/ISDN)",
+    },
+    requirements: [
+      { section: SurveySection.SOFTWARE, source: "CUSTOMER", title: "Αυτοματοποίηση myDATA", description: "Πλήρης αυτόματη διασύνδεση τιμολόγησης με ΑΑΔΕ χωρίς χειροκίνητα βήματα." },
+      { section: SurveySection.HARDWARE_NETWORK, source: "COMPANY", title: "Εφεδρική σύνδεση ISP", description: "Δεύτερη γραμμή internet με αυτόματο failover για τη γραμμή παραγωγής." },
+      { section: SurveySection.IOT_AI, source: "CUSTOMER", title: "Παρακολούθηση θερμοκρασίας αποθήκης", description: "Αισθητήρες LoRaWAN με ειδοποιήσεις υπέρβασης ορίων." },
+      { section: SurveySection.VOIP, source: "COMPANY", title: "Μετάβαση σε IP τηλεφωνία", description: "Αντικατάσταση αναλογικού PBX με cloud VoIP και 35 συσκευές." },
+    ],
+    proposal: {
+      title: "Πρόταση Ψηφιακού Μετασχηματισμού — Φάση Α", status: "SENT",
+      description: "Προτεινόμενη λύση σε 3 φάσεις με χρονοδιάγραμμα 6 μηνών.",
+      responses: {
+        "Αυτοματοποίηση myDATA": "Ενεργοποίηση e-Invoicing module με πάροχο, εκτιμώμενη εξοικονόμηση 12 ωρών/μήνα.",
+        "Μετάβαση σε IP τηλεφωνία": "Yealink T43U × 35 + cloud PBX, με διατήρηση των υφιστάμενων αριθμών (LNP).",
+      },
+    },
+  })
+
+  await seedProject({
+    name: "Αναβάθμιση Καταστημάτων & E-shop",
+    customerCode: "C-1002",
+    description: "Ενοποίηση ERP–e-shop, αναβάθμιση δικτύου καταστημάτων και νέα πλατφόρμα παραγγελιών.",
+    sections: ["software", "web_ecommerce", "hardware_network"], status: "SCHEDULED",
+    answers: {
+      ecommerce_active: "true", ecommerce_erp_sync: "false", web_page_speed: "> 5s (Poor)",
+      web_erp_integration: "Manual Update", erp_users_count: "28", workstation_count: "40",
+      hw_wifi_security: "Shared WPA2 Key",
+    },
+    requirements: [
+      { section: SurveySection.WEB_ECOMMERCE, source: "CUSTOMER", title: "Σύνδεση e-shop με ERP", description: "Αυτόματος συγχρονισμός αποθέματος και τιμών σε πραγματικό χρόνο." },
+      { section: SurveySection.WEB_ECOMMERCE, source: "CUSTOMER", title: "Βελτίωση ταχύτητας site", description: "Χρόνος φόρτωσης σε κινητά κάτω από 2 δευτερόλεπτα." },
+      { section: SurveySection.HARDWARE_NETWORK, source: "COMPANY", title: "Ενιαίο Wi-Fi καταστημάτων", description: "WPA3 Enterprise με κεντρική διαχείριση σε όλα τα σημεία." },
+      { section: SurveySection.SOFTWARE, source: "COMPANY", title: "POS αναβάθμιση", description: "Ενοποίηση ταμειακών με το ERP και ηλεκτρονική τιμολόγηση." },
+    ],
+    proposal: {
+      title: "Πρόταση Omnichannel Retail", status: "DRAFT",
+      description: "Ενοποίηση φυσικών καταστημάτων και ηλεκτρονικού καταστήματος.",
+      responses: {
+        "Σύνδεση e-shop με ERP": "Middleware συγχρονισμού με WooCommerce REST, κάθε 5 λεπτά.",
+      },
+    },
+  })
+
+  await seedProject({
+    name: "Υποδομή & Συμμόρφωση Κλινικής",
+    customerCode: "C-1005",
+    description: "Αναβάθμιση δικτύου, VoIP και πλήρης συμμόρφωση NIS2 / ISO 27001 για την κλινική.",
+    sections: ["hardware_network", "compliance", "software", "voip"], status: "IN_PROGRESS",
+    answers: {
+      nis2_applicable: "Σημαντική οντότητα (Important)", nis2_mfa: "true", nis2_backup: "true",
+      nis2_bcp: "false", iso27001_status: "Σε εξέλιξη (implementation)",
+      hw_backup_retention: "3-2-1 Rule (Local+Offsite+Cloud)", voip_handset_count: "80",
+    },
+    requirements: [
+      { section: SurveySection.COMPLIANCE, source: "COMPANY", title: "Σχέδιο επιχειρησιακής συνέχειας (BCP)", description: "Τεκμηριωμένο BCP/DRP με ετήσιες δοκιμές επαναφοράς." },
+      { section: SurveySection.COMPLIANCE, source: "CUSTOMER", title: "Κρυπτογράφηση ιατρικών δεδομένων", description: "At-rest και in-transit για όλα τα συστήματα ασθενών." },
+      { section: SurveySection.HARDWARE_NETWORK, source: "COMPANY", title: "Διαχωρισμός δικτύου (VLAN)", description: "Απομόνωση ιατρικών συσκευών από το δίκτυο επισκεπτών." },
+      { section: SurveySection.VOIP, source: "CUSTOMER", title: "Τηλεφωνικό κέντρο ραντεβού", description: "Ουρές αναμονής και IVR για το τμήμα ραντεβού." },
+    ],
+    proposal: {
+      title: "Πρόταση Συμμόρφωσης & Υποδομής", status: "ACCEPTED",
+      description: "Οδικός χάρτης συμμόρφωσης 9 μηνών με ορόσημα ελέγχου.",
+      responses: {
+        "Σχέδιο επιχειρησιακής συνέχειας (BCP)": "Σύνταξη BCP/DRP, ορισμός RTO/RPO και 2 ασκήσεις επαναφοράς/έτος.",
+        "Διαχωρισμός δικτύου (VLAN)": "Σχεδιασμός 5 VLAN με firewall rules και NAC για ιατρικές συσκευές.",
+      },
+    },
+  })
+
+  await seedProject({
+    name: "Smart Warehouse & Δίκτυο",
+    customerCode: "C-1007",
+    description: "Έξυπνη αποθήκη με AI people counting, LoRaWAN αισθητήρες και αναβάθμιση δικτυακής υποδομής.",
+    sections: ["hardware_network", "iot_ai", "software"], status: "DRAFT",
+    answers: {
+      net_cabling_category: "Cat6A", net_fiber_present: "true", net_rack_count: "4",
+      iot_milesight_range: "15000", workstation_count: "25", erp_users_count: "18",
+    },
+    requirements: [
+      { section: SurveySection.IOT_AI, source: "CUSTOMER", title: "AI μέτρηση ροής εργαζομένων", description: "ToF αισθητήρες VS133 σε σημεία διακίνησης με ανώνυμα δεδομένα." },
+      { section: SurveySection.HARDWARE_NETWORK, source: "COMPANY", title: "Backbone οπτικών ινών", description: "OS2 singlemode σύνδεση μεταξύ αποθηκών και data room." },
+      { section: SurveySection.IOT_AI, source: "CUSTOMER", title: "Παρακολούθηση ψυκτικών θαλάμων", description: "Αισθητήρες θερμοκρασίας με ειδοποιήσεις SMS/email." },
+      { section: SurveySection.SOFTWARE, source: "COMPANY", title: "WMS διασύνδεση", description: "Σύνδεση του WMS με τους IoT αισθητήρες για real-time εικόνα αποθέματος." },
+    ],
+    proposal: {
+      title: "Πρόταση Έξυπνης Αποθήκης", status: "SENT",
+      description: "Υλοποίηση σε 2 φάσεις: δικτυακή υποδομή και IoT/AI layer.",
+      responses: {
+        "AI μέτρηση ροής εργαζομένων": "Milesight VS133 × 6 με dashboard heatmap και ωριαίες αναφορές.",
+        "Backbone οπτικών ινών": "24 strands OS2 με πιστοποίηση Fluke και τεκμηρίωση.",
+      },
+    },
+  })
+  console.log(`✓ 4 demo PROJECT records seeded (answers + requirements + proposals)`)
+
   // ─── Default RolePermission rows (only if table empty) ───────────────────────
   const permCount = await db.rolePermission.count()
   if (permCount === 0) {

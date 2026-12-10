@@ -1102,6 +1102,12 @@ export function CustomersTable({ initialCustomers, total: initialTotal, users }:
         onSearchChange={handleSearch}
         searchPlaceholder="Αναζήτηση ονόματος, κωδικού, ΑΦΜ…"
         exportName="Πελάτες"
+        exportFetch={async () => {
+          const params = new URLSearchParams({ q: search, sort: sortField, dir: sortDir, limit: String(total || 10000), offset: "0" })
+          const res = await fetch(`/api/customers?${params}`)
+          const data = await res.json()
+          return (data.customers ?? []) as CustomerRow[]
+        }}
         emptyMessage="Δεν βρέθηκαν πελάτες"
         rowActions={rowActions}
         expanded={expandedId != null ? new Set([String(expandedId)]) : new Set()}

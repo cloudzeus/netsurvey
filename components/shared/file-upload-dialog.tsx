@@ -98,7 +98,7 @@ function TypePicker({
         disabled={disabled}
         onClick={() => { setOpen((p) => !p); setTimeout(() => inputRef.current?.focus(), 50) }}
         className={cn(
-          "w-full flex items-center justify-between rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-[12px] outline-none transition-colors",
+          "w-full flex items-center justify-between rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-[length:var(--fs-12)] outline-none transition-colors",
           "hover:border-indigo-500/40 focus:border-indigo-500/60",
           disabled && "opacity-50 cursor-not-allowed",
           !value && "text-[var(--muted-foreground)]/50",
@@ -117,7 +117,7 @@ function TypePicker({
           <div className="p-2 border-b border-[var(--border)]">
             <input
               ref={inputRef}
-              className="w-full rounded-md border border-[var(--border)] bg-[var(--background)] px-2 py-1 text-[12px] outline-none focus:border-indigo-500/60"
+              className="w-full rounded-md border border-[var(--border)] bg-[var(--background)] px-2 py-1 text-[length:var(--fs-12)] outline-none focus:border-indigo-500/60"
               placeholder="Type custom…"
               value={custom}
               onChange={(e) => setCustom(e.target.value)}
@@ -134,7 +134,7 @@ function TypePicker({
                 type="button"
                 onClick={() => select(o)}
                 className={cn(
-                  "w-full text-left px-3 py-1.5 text-[12px] hover:bg-indigo-500/8 transition-colors",
+                  "w-full text-left px-3 py-1.5 text-[length:var(--fs-12)] hover:bg-indigo-500/8 transition-colors",
                   value === o ? "text-indigo-400 font-semibold" : "",
                 )}
                 style={{ color: value === o ? undefined : "var(--foreground)" }}
@@ -168,7 +168,7 @@ function SectionPicker({
       onChange={(e) => onChange(e.target.value)}
       disabled={disabled}
       className={cn(
-        "w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-[12px] outline-none transition-colors appearance-none",
+        "w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-[length:var(--fs-12)] outline-none transition-colors appearance-none",
         "hover:border-indigo-500/40 focus:border-indigo-500/60",
         disabled && "opacity-50 cursor-not-allowed",
         !value && "text-[var(--muted-foreground)]/50",
@@ -270,7 +270,7 @@ export function FileUploadDialog({
   }
 
   const fieldCls =
-    "w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-[12px] outline-none focus:border-indigo-500/60 placeholder:text-[var(--muted-foreground)]/50 transition-colors"
+    "w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-[length:var(--fs-12)] outline-none focus:border-indigo-500/60 placeholder:text-[var(--muted-foreground)]/50 transition-colors"
 
   return (
     <Dialog.Root open={open} onOpenChange={(v) => !v && handleClose()}>
@@ -289,11 +289,11 @@ export function FileUploadDialog({
                   <Paperclip className="size-3.5 text-indigo-400" />
                 </div>
                 <div>
-                  <Dialog.Title className="text-[13px] font-bold" style={{ color: "var(--foreground)" }}>
+                  <Dialog.Title className="text-[length:var(--fs-13)] font-bold" style={{ color: "var(--foreground)" }}>
                     {title}
                   </Dialog.Title>
                   {subtitle && (
-                    <p className="text-[11px]" style={{ color: "var(--muted-foreground)" }}>{subtitle}</p>
+                    <p className="text-[length:var(--fs-11)]" style={{ color: "var(--muted-foreground)" }}>{subtitle}</p>
                   )}
                 </div>
               </div>
@@ -323,10 +323,10 @@ export function FileUploadDialog({
                 )}
               >
                 <Upload className="size-6" style={{ color: "var(--muted-foreground)" }} />
-                <p className="text-[12px] font-semibold" style={{ color: "var(--foreground)" }}>
+                <p className="text-[length:var(--fs-12)] font-semibold" style={{ color: "var(--foreground)" }}>
                   Drop files here or click to browse
                 </p>
-                <p className="text-[11px]" style={{ color: "var(--muted-foreground)" }}>
+                <p className="text-[length:var(--fs-11)]" style={{ color: "var(--muted-foreground)" }}>
                   Any file type · max 50 MB each
                 </p>
                 <input
@@ -341,10 +341,10 @@ export function FileUploadDialog({
               {/* Fixed section badge */}
               {fixedSection && selectedFiles.length > 0 && (
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-semibold uppercase tracking-widest" style={{ color: "var(--muted-foreground)" }}>
+                  <span className="text-[length:var(--fs-10)] font-semibold uppercase tracking-widest" style={{ color: "var(--muted-foreground)" }}>
                     Section:
                   </span>
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-500/15 text-indigo-400 border border-indigo-500/25">
+                  <span className="px-2 py-0.5 rounded-full text-[length:var(--fs-10)] font-semibold bg-indigo-500/15 text-indigo-400 border border-indigo-500/25">
                     {fixedSection}
                   </span>
                 </div>
@@ -353,7 +353,7 @@ export function FileUploadDialog({
               {/* File list */}
               {selectedFiles.length > 0 && (
                 <div className="space-y-3">
-                  <p className="text-[10px] font-black uppercase tracking-widest" style={{ color: "var(--muted-foreground)", opacity: 0.7 }}>
+                  <p className="text-[length:var(--fs-10)] font-black uppercase tracking-widest" style={{ color: "var(--muted-foreground)", opacity: 0.7 }}>
                     {selectedFiles.length} file{selectedFiles.length !== 1 ? "s" : ""} selected
                   </p>
 
@@ -378,7 +378,7 @@ export function FileUploadDialog({
                             {status === "error"     && <XCircle className="size-4 text-rose-500" />}
                             {status === "idle"      && <Paperclip className="size-4" style={{ color: "var(--muted-foreground)" }} />}
                           </div>
-                          <p className="flex-1 text-[10px] font-mono truncate" style={{ color: "var(--muted-foreground)" }}>
+                          <p className="flex-1 text-[length:var(--fs-10)] font-mono truncate" style={{ color: "var(--muted-foreground)" }}>
                             {sf.file.name} · {formatBytes(sf.file.size)}
                           </p>
                           {!locked && (
@@ -394,7 +394,7 @@ export function FileUploadDialog({
 
                         {/* Name */}
                         <div className="space-y-1">
-                          <label className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>
+                          <label className="text-[length:var(--fs-10)] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>
                             Name <span className="normal-case font-normal opacity-60">(required)</span>
                           </label>
                           <input
@@ -409,7 +409,7 @@ export function FileUploadDialog({
                         {/* Type + Section (side by side if both shown) */}
                         <div className={cn("gap-3", showSectionPicker ? "grid grid-cols-2" : "")}>
                           <div className="space-y-1">
-                            <label className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>
+                            <label className="text-[length:var(--fs-10)] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>
                               Type <span className="normal-case font-normal opacity-60">(optional)</span>
                             </label>
                             <TypePicker
@@ -422,7 +422,7 @@ export function FileUploadDialog({
 
                           {showSectionPicker && (
                             <div className="space-y-1">
-                              <label className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>
+                              <label className="text-[length:var(--fs-10)] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>
                                 Section <span className="normal-case font-normal opacity-60">(optional)</span>
                               </label>
                               <SectionPicker
@@ -444,12 +444,12 @@ export function FileUploadDialog({
             {/* Footer */}
             <div className="flex items-center justify-end gap-2 px-5 py-4 border-t border-[var(--border)] bg-[var(--muted)]/10">
               {allDone && !hasError && (
-                <span className="text-[11px] text-emerald-500 font-semibold mr-auto">
+                <span className="text-[length:var(--fs-11)] text-emerald-500 font-semibold mr-auto">
                   All files uploaded successfully!
                 </span>
               )}
               {hasError && (
-                <span className="text-[11px] text-rose-500 font-semibold mr-auto">
+                <span className="text-[length:var(--fs-11)] text-rose-500 font-semibold mr-auto">
                   Some files failed — retry or remove them.
                 </span>
               )}
@@ -457,7 +457,7 @@ export function FileUploadDialog({
               <button
                 onClick={handleClose}
                 disabled={uploading}
-                className="rounded-lg px-3.5 py-1.5 text-[12px] font-semibold border border-[var(--border)] hover:bg-[var(--muted)]/50 transition-colors disabled:opacity-50"
+                className="rounded-lg px-3.5 py-1.5 text-[length:var(--fs-12)] font-semibold border border-[var(--border)] hover:bg-[var(--muted)]/50 transition-colors disabled:opacity-50"
                 style={{ color: "var(--muted-foreground)" }}
               >
                 {allDone && !hasError ? "Close" : "Cancel"}
@@ -467,7 +467,7 @@ export function FileUploadDialog({
                 <button
                   onClick={handleUpload}
                   disabled={selectedFiles.length === 0 || uploading}
-                  className="flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-[12px] font-semibold bg-indigo-500/15 text-indigo-400 border border-indigo-500/30 hover:bg-indigo-500/25 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-[length:var(--fs-12)] font-semibold bg-indigo-500/15 text-indigo-400 border border-indigo-500/30 hover:bg-indigo-500/25 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {uploading ? <Loader2 className="size-3.5 animate-spin" /> : <Upload className="size-3.5" />}
                   {uploading

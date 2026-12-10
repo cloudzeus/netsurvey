@@ -102,7 +102,7 @@ function Section({ title, children, color = "indigo" }: { title: string; childre
   }
   return (
     <div className="rounded-xl border border-[var(--border)] bg-[var(--muted)]/50 p-4 space-y-3">
-      <p className={cn("text-[10px] font-bold uppercase tracking-widest border-l-2 pl-2", accent[color])}>{title}</p>
+      <p className={cn("text-[length:var(--fs-10)] font-bold uppercase tracking-widest border-l-2 pl-2", accent[color])}>{title}</p>
       {children}
     </div>
   )
@@ -282,7 +282,7 @@ export function CustomerDialog({
                 <Dialog.Title className="text-sm font-bold text-[var(--foreground)]">
                   {isEdit ? "Edit customer" : "New customer"}
                 </Dialog.Title>
-                <Dialog.Description className="text-[11px] text-[var(--muted-foreground)] mt-0.5 font-mono">
+                <Dialog.Description className="text-[length:var(--fs-11)] text-[var(--muted-foreground)] mt-0.5 font-mono">
                   {isEdit ? `TRDR: ${customer?.trdr ?? "local only"}` : "Fill in details and save"}
                 </Dialog.Description>
               </div>
@@ -318,25 +318,25 @@ export function CustomerDialog({
               <>
                 {/* Name – prominent hero field */}
                 <div className="rounded-xl border-2 border-[var(--primary)]/30 bg-[var(--primary)]/5 px-4 pt-3 pb-4">
-                  <label className="block text-[10px] font-bold uppercase tracking-wider mb-1.5 text-[var(--primary)]">Name *</label>
+                  <label className="block text-[length:var(--fs-10)] font-bold uppercase tracking-wider mb-1.5 text-[var(--primary)]">Name *</label>
                   <input
                     type="text"
                     value={form.name ?? ""}
                     onChange={(e) => set("name", e.target.value)}
                     placeholder="Company or customer name"
-                    className="w-full bg-transparent text-[12px] font-semibold text-[var(--foreground)] placeholder:text-[var(--foreground-subtle)] focus:outline-none"
+                    className="w-full bg-transparent text-[length:var(--fs-12)] font-semibold text-[var(--foreground)] placeholder:text-[var(--foreground-subtle)] focus:outline-none"
                   />
                 </div>
 
                 {/* Type toggle */}
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-wider mb-2 text-[var(--foreground)]/60">Type</p>
+                  <p className="text-[length:var(--fs-10)] font-bold uppercase tracking-wider mb-2 text-[var(--foreground)]/60">Type</p>
                   <div className="flex gap-2">
                     <button
                       type="button"
                       onClick={() => set("isprosp", 0)}
                       className={cn(
-                        "flex-1 rounded-lg px-3 py-2 text-[12px] font-semibold border transition-all",
+                        "flex-1 rounded-lg px-3 py-2 text-[length:var(--fs-12)] font-semibold border transition-all",
                         form.isprosp === 0
                           ? "bg-[var(--primary-light)] border-[var(--primary)] text-[var(--primary)]"
                           : "border-[var(--border-strong)] text-[var(--muted-foreground)] hover:border-[var(--primary)]/40 hover:text-[var(--foreground)]"
@@ -348,7 +348,7 @@ export function CustomerDialog({
                       type="button"
                       onClick={() => set("isprosp", 1)}
                       className={cn(
-                        "flex-1 rounded-lg px-3 py-2 text-[12px] font-semibold border transition-all",
+                        "flex-1 rounded-lg px-3 py-2 text-[length:var(--fs-12)] font-semibold border transition-all",
                         form.isprosp === 1
                           ? "bg-amber-50 border-amber-400 text-amber-700"
                           : "border-[var(--border-strong)] text-[var(--muted-foreground)] hover:border-amber-400/60 hover:text-amber-700"
@@ -378,7 +378,7 @@ export function CustomerDialog({
                           onClick={handleAfmLookup}
                           disabled={!form.afm?.trim() || afmLooking}
                           title="Lookup company info from AADE"
-                          className="flex-shrink-0 flex items-center gap-1.5 rounded-lg border border-[var(--primary)]/40 bg-[var(--primary-light)] px-2.5 text-[11px] font-semibold text-[var(--primary)] hover:bg-[var(--primary)]/15 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                          className="flex-shrink-0 flex items-center gap-1.5 rounded-lg border border-[var(--primary)]/40 bg-[var(--primary-light)] px-2.5 text-[length:var(--fs-11)] font-semibold text-[var(--primary)] hover:bg-[var(--primary)]/15 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                         >
                           {afmLooking
                             ? <Loader2 className="size-3 animate-spin" />
@@ -387,7 +387,7 @@ export function CustomerDialog({
                         </button>
                       </div>
                       {afmError && (
-                        <p className="mt-1 text-[10px] text-[var(--danger)]">{afmError}</p>
+                        <p className="mt-1 text-[length:var(--fs-10)] text-[var(--danger)]">{afmError}</p>
                       )}
                     </Field>
                     <Field label="SO Title" full>
@@ -524,12 +524,12 @@ export function CustomerDialog({
                       postalCode: form.zip     || undefined,
                       city:       form.city    || undefined,
                     })}
-                    className="flex items-center gap-1.5 rounded-lg border border-sky-500/50 bg-sky-50 px-2.5 py-1.5 text-[11px] font-semibold text-sky-700 hover:bg-sky-100 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="flex items-center gap-1.5 rounded-lg border border-sky-500/50 bg-sky-50 px-2.5 py-1.5 text-[length:var(--fs-11)] font-semibold text-sky-700 hover:bg-sky-100 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     {geocoding ? <Loader2 className="size-3 animate-spin" /> : <MapPin className="size-3" />}
                     {geocoding ? "Locating…" : "Get coordinates from address"}
                   </button>
-                  {geocodeError && <p className="text-[10px] text-[var(--danger)]">{geocodeError}</p>}
+                  {geocodeError && <p className="text-[length:var(--fs-10)] text-[var(--danger)]">{geocodeError}</p>}
                 </Section>
 
                 <Section title="Other" color="emerald">
@@ -538,7 +538,7 @@ export function CustomerDialog({
                       type="button"
                       onClick={() => set("consent", !form.consent)}
                       className={cn(
-                        "flex items-center gap-2.5 rounded-lg px-3 py-2 text-[12px] font-medium border transition-all w-full",
+                        "flex items-center gap-2.5 rounded-lg px-3 py-2 text-[length:var(--fs-12)] font-medium border transition-all w-full",
                         form.consent
                           ? "bg-emerald-50 border-emerald-500 text-emerald-700"
                           : "border-[var(--border-strong)] text-[var(--muted-foreground)] hover:border-emerald-500/40"

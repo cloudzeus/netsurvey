@@ -51,7 +51,7 @@ export function MediaPicker({
           className="flex items-center justify-between px-5 py-4 shrink-0"
           style={{ borderBottom: "1px solid var(--border)" }}
         >
-          <h2 className="text-[15px] font-semibold" style={{ color: "var(--foreground)" }}>
+          <h2 className="text-[length:var(--fs-15)] font-semibold" style={{ color: "var(--foreground)" }}>
             {title}
           </h2>
           <button

@@ -84,13 +84,13 @@ export function SurveyInviteDialog({ open, onClose, surveyId, surveyName, sectio
                 </div>
                 <div>
                   <Dialog.Title
-                    className="text-[14px] font-bold"
+                    className="text-[length:var(--fs-14)] font-bold"
                     style={{ color: "#ffffff" }}
                   >
                     Send questionnaire link
                   </Dialog.Title>
                   <Dialog.Description
-                    className="text-[12px] mt-0.5"
+                    className="text-[length:var(--fs-12)] mt-0.5"
                     style={{ color: "#6b7280" }}
                   >
                     {sectionLabel} · {surveyName}
@@ -118,8 +118,8 @@ export function SurveyInviteDialog({ open, onClose, surveyId, surveyName, sectio
                     <Check className="size-7 text-emerald-400" strokeWidth={2.5} />
                   </div>
                   <div>
-                    <p className="text-[15px] font-bold text-white mb-1">Invitation sent!</p>
-                    <p className="text-[13px] leading-relaxed" style={{ color: "#9ca3af" }}>
+                    <p className="text-[length:var(--fs-15)] font-bold text-white mb-1">Invitation sent!</p>
+                    <p className="text-[length:var(--fs-13)] leading-relaxed" style={{ color: "#9ca3af" }}>
                       A questionnaire link for <strong className="text-white">{sectionLabel}</strong> has been
                       sent to <strong className="text-white">{email}</strong>.
                       <br /><br />
@@ -129,7 +129,7 @@ export function SurveyInviteDialog({ open, onClose, surveyId, surveyName, sectio
                   </div>
                   <button
                     onClick={handleClose}
-                    className="mt-2 px-6 py-2.5 rounded-xl text-[13px] font-semibold text-white transition-colors"
+                    className="mt-2 px-6 py-2.5 rounded-xl text-[length:var(--fs-13)] font-semibold text-white transition-colors"
                     style={{ background: "#b8020b" }}
                   >
                     Done
@@ -139,7 +139,7 @@ export function SurveyInviteDialog({ open, onClose, surveyId, surveyName, sectio
                 // ── Form state ──
                 <div className="space-y-5">
                   {/* Info box */}
-                  <div className="rounded-xl px-4 py-3.5 text-[13px] leading-relaxed"
+                  <div className="rounded-xl px-4 py-3.5 text-[length:var(--fs-13)] leading-relaxed"
                     style={{ background: "#111318", border: "1px solid rgba(255,255,255,0.06)", color: "#9ca3af" }}>
                     The recipient will receive an email with a <strong style={{ color: "#e5e7eb" }}>secure, one-time link</strong> to
                     fill in the <strong style={{ color: "#e5e7eb" }}>{sectionLabel}</strong> questionnaire — no login required.
@@ -149,7 +149,7 @@ export function SurveyInviteDialog({ open, onClose, surveyId, surveyName, sectio
                   {/* Email input */}
                   <div>
                     <label
-                      className="block text-[11px] font-bold uppercase tracking-wider mb-2"
+                      className="block text-[length:var(--fs-11)] font-bold uppercase tracking-wider mb-2"
                       style={{ color: "#6b7280" }}
                     >
                       Recipient email
@@ -166,7 +166,7 @@ export function SurveyInviteDialog({ open, onClose, surveyId, surveyName, sectio
                         onKeyDown={e => e.key === "Enter" && canSend && handleSend()}
                         placeholder="customer@example.com"
                         autoFocus
-                        className="w-full rounded-xl border pl-10 pr-4 py-3 text-[14px] transition-all focus:outline-none focus:ring-2"
+                        className="w-full rounded-xl border pl-10 pr-4 py-3 text-[length:var(--fs-14)] transition-all focus:outline-none focus:ring-2"
                         style={{
                           background: "#111318",
                           border: error ? "1px solid #ef444460" : "1px solid rgba(255,255,255,0.08)",
@@ -178,7 +178,7 @@ export function SurveyInviteDialog({ open, onClose, surveyId, surveyName, sectio
                     {error && (
                       <div className="flex items-center gap-2 mt-2">
                         <AlertCircle className="size-3.5 text-red-400 shrink-0" />
-                        <p className="text-[12px] text-red-400">{error}</p>
+                        <p className="text-[length:var(--fs-12)] text-red-400">{error}</p>
                       </div>
                     )}
                   </div>
@@ -194,7 +194,7 @@ export function SurveyInviteDialog({ open, onClose, surveyId, surveyName, sectio
               >
                 <button
                   onClick={handleClose}
-                  className="px-4 py-2 rounded-lg text-[13px] font-semibold transition-colors hover:bg-white/8"
+                  className="px-4 py-2 rounded-lg text-[length:var(--fs-13)] font-semibold transition-colors hover:bg-white/8"
                   style={{ color: "#6b7280" }}
                 >
                   Cancel
@@ -203,7 +203,7 @@ export function SurveyInviteDialog({ open, onClose, surveyId, surveyName, sectio
                   onClick={handleSend}
                   disabled={!canSend}
                   className={cn(
-                    "inline-flex items-center gap-2 px-5 py-2 rounded-lg text-[13px] font-semibold transition-all",
+                    "inline-flex items-center gap-2 px-5 py-2 rounded-lg text-[length:var(--fs-13)] font-semibold transition-all",
                     canSend
                       ? "text-white shadow-lg shadow-red-900/30"
                       : "cursor-not-allowed opacity-40",

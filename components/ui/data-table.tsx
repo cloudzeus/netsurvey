@@ -146,7 +146,7 @@ function SortHeader<T>({ col, canSort, sortBy, sortDir, onSort }: {
   return (
     <button
       onClick={() => canSort && onSort(col.key)}
-      className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider select-none"
+      className="flex items-center gap-1 text-[length:var(--fs-11)] font-semibold uppercase tracking-wider select-none"
       style={{
         color: active ? "var(--primary)" : "var(--foreground-muted)",
         cursor: canSort ? "pointer" : "default",
@@ -199,7 +199,7 @@ function ColumnPicker<T>({ columns, visible, onToggle }: {
   return (
     <DropdownMenu.Root>
       <DropdownMenu.Trigger asChild>
-        <button className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[12px] font-medium"
+        <button className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[length:var(--fs-12)] font-medium"
           style={{ border: "1px solid var(--border)", background: "var(--surface)", color: "var(--foreground-muted)" }}
           onMouseEnter={(e) => (e.currentTarget.style.color = "var(--foreground)")}
           onMouseLeave={(e) => (e.currentTarget.style.color = "var(--foreground-muted)")}>
@@ -209,14 +209,14 @@ function ColumnPicker<T>({ columns, visible, onToggle }: {
       <DropdownMenu.Portal>
         <DropdownMenu.Content align="end" sideOffset={6}
           style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: "var(--radius-lg)", boxShadow: "var(--shadow-lg)", padding: 6, minWidth: 180, zIndex: 100 }}>
-          <p className="px-2 py-1.5 text-[10px] font-semibold uppercase tracking-widest" style={{ color: "var(--foreground-muted)" }}>Ορατές στήλες</p>
+          <p className="px-2 py-1.5 text-[length:var(--fs-10)] font-semibold uppercase tracking-widest" style={{ color: "var(--foreground-muted)" }}>Ορατές στήλες</p>
           {columns.map((col) => {
             const on = visible.has(col.key)
             return (
               <DropdownMenu.CheckboxItem key={col.key} checked={on}
                 onCheckedChange={() => onToggle(col.key)} disabled={col.alwaysVisible === true}
                 onSelect={(e) => e.preventDefault()}
-                className="flex items-center gap-2.5 px-2 py-1.5 rounded-md text-[13px] cursor-pointer outline-none select-none"
+                className="flex items-center gap-2.5 px-2 py-1.5 rounded-md text-[length:var(--fs-13)] cursor-pointer outline-none select-none"
                 style={{ color: col.alwaysVisible ? "var(--foreground-subtle)" : "var(--foreground)" }}
                 onMouseEnter={(e) => { if (!col.alwaysVisible) (e.currentTarget as HTMLElement).style.background = "var(--muted)" }}
                 onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "transparent" }}>
@@ -224,7 +224,7 @@ function ColumnPicker<T>({ columns, visible, onToggle }: {
                   {on && <Check className="size-2" color="white" strokeWidth={3} />}
                 </div>
                 {col.label}
-                {col.alwaysVisible && <span className="ml-auto text-[10px]" style={{ color: "var(--foreground-subtle)" }}>locked</span>}
+                {col.alwaysVisible && <span className="ml-auto text-[length:var(--fs-10)]" style={{ color: "var(--foreground-subtle)" }}>locked</span>}
               </DropdownMenu.CheckboxItem>
             )
           })}
@@ -337,7 +337,7 @@ function ExportMenu<T>({ name, cols, rows, fetchAll }: { name: string; cols: Dat
   return (
     <DropdownMenu.Root>
       <DropdownMenu.Trigger asChild>
-        <button disabled={busy} className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[12px] font-medium"
+        <button disabled={busy} className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[length:var(--fs-12)] font-medium"
           style={{ border: "1px solid var(--border)", background: "var(--surface)", color: "var(--foreground-muted)" }}
           onMouseEnter={(e) => (e.currentTarget.style.color = "var(--foreground)")}
           onMouseLeave={(e) => (e.currentTarget.style.color = "var(--foreground-muted)")}>
@@ -501,12 +501,12 @@ export function DataTable<T>({
           )}
           {selectable && selected.size > 0 ? (
             <>
-              <span className="text-[13px] font-medium" style={{ color: "var(--foreground)" }}>{selected.size} επιλεγμένα</span>
+              <span className="text-[length:var(--fs-13)] font-medium" style={{ color: "var(--foreground)" }}>{selected.size} επιλεγμένα</span>
               {bulkActions?.(Array.from(selected), () => setSelected(new Set()))}
-              <button onClick={() => setSelected(new Set())} className="text-[12px]" style={{ color: "var(--foreground-muted)" }}>Καθαρισμός</button>
+              <button onClick={() => setSelected(new Set())} className="text-[length:var(--fs-12)]" style={{ color: "var(--foreground-muted)" }}>Καθαρισμός</button>
             </>
           ) : (
-            <p className="text-[12px] font-medium" style={{ color: "var(--foreground-muted)" }}>
+            <p className="text-[length:var(--fs-12)] font-medium" style={{ color: "var(--foreground-muted)" }}>
               {title ? title(rowCount) : `${rowCount} εγγραφές`}
             </p>
           )}
@@ -520,7 +520,7 @@ export function DataTable<T>({
 
       {/* Table */}
       {!loading && rows.length === 0 ? (
-        <div className="py-16 text-center text-[13px]" style={{ color: "var(--foreground-muted)" }}>{emptyMessage}</div>
+        <div className="py-16 text-center text-[length:var(--fs-13)]" style={{ color: "var(--foreground-muted)" }}>{emptyMessage}</div>
       ) : (
         <div className="overflow-x-auto" style={{ position: "relative" }}>
           {loading && (
@@ -528,7 +528,7 @@ export function DataTable<T>({
               <Loader2 className="size-5 animate-spin" style={{ color: "var(--foreground-muted)" }} />
             </div>
           )}
-          <table className="text-[13px]" style={{ borderCollapse: "collapse", tableLayout: "fixed", width: "100%" }}>
+          <table className="text-[length:var(--fs-13)]" style={{ borderCollapse: "collapse", tableLayout: "fixed", width: "100%" }}>
             <colgroup>
               {renderExpanded && <col style={{ width: 40 }} />}
               {selectable && <col style={{ width: 40 }} />}
@@ -602,14 +602,14 @@ export function DataTable<T>({
       {/* Pagination */}
       {rowCount > 0 && (
         <div className="flex items-center justify-between px-4 py-3 gap-4" style={{ borderTop: "1px solid var(--border)" }}>
-          <div className="flex items-center gap-2 text-[12px]" style={{ color: "var(--foreground-muted)" }}>
+          <div className="flex items-center gap-2 text-[length:var(--fs-12)]" style={{ color: "var(--foreground-muted)" }}>
             <span>Ανά σελίδα</span>
             <select value={pageSize} onChange={(e) => { const n = Number(e.target.value) as PageSize; setPageSize(n); serverMode ? onPageSizeChange?.(n) : setPage(1) }}
               style={{ width: "auto", padding: "3px 8px", fontSize: 12, borderRadius: "var(--radius-md)", border: "1px solid var(--border-strong)", background: "var(--background)", color: "var(--foreground)", outline: "none" }}>
               {PAGE_SIZES.map((n) => <option key={n} value={n}>{n}</option>)}
             </select>
           </div>
-          <div className="flex items-center gap-2 text-[12px]" style={{ color: "var(--foreground-muted)" }}>
+          <div className="flex items-center gap-2 text-[length:var(--fs-12)]" style={{ color: "var(--foreground-muted)" }}>
             <span>{(safePage - 1) * pageSize + 1}–{Math.min(safePage * pageSize, rowCount)} από {rowCount}</span>
             <button onClick={() => goToPage(safePage - 1)} disabled={safePage <= 1} className="p-1 rounded"
               style={{ color: safePage <= 1 ? "var(--foreground-subtle)" : "var(--foreground-muted)", cursor: safePage <= 1 ? "not-allowed" : "pointer" }}>

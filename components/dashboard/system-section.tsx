@@ -51,13 +51,13 @@ export function SystemSection({
           </div>
           <div className="text-left">
             <h2
-              className="text-[13px] font-semibold"
+              className="text-[length:var(--fs-13)] font-semibold"
               style={{ color: "var(--foreground)" }}
             >
               {title}
             </h2>
             <p
-              className="text-[11px] mt-0.5"
+              className="text-[length:var(--fs-11)] mt-0.5"
               style={{ color: "var(--foreground-muted)" }}
             >
               {subtitle}
@@ -66,13 +66,13 @@ export function SystemSection({
         </div>
         <div className="flex items-center gap-3 shrink-0">
           <span
-            className="text-[11px] font-semibold hidden sm:inline"
+            className="text-[length:var(--fs-11)] font-semibold hidden sm:inline"
             style={{ color: healthy ? "#15803d" : "#b91c1c" }}
           >
             {healthy ? healthyLabel : attentionLabel}
           </span>
           <span
-            className="text-[11px] font-semibold flex items-center gap-1"
+            className="text-[length:var(--fs-11)] font-semibold flex items-center gap-1"
             style={{ color: "var(--primary)" }}
           >
             {open ? collapseLabel : expandLabel}

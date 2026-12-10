@@ -203,7 +203,7 @@ function CustomerSearch({
               ))
             )}
             {filtered.length === 80 && (
-              <p className="px-3 py-2 text-[11px] text-center" style={{ color: "var(--muted-foreground)", borderTop: "1px solid var(--border)" }}>
+              <p className="px-3 py-2 text-[length:var(--fs-11)] text-center" style={{ color: "var(--muted-foreground)", borderTop: "1px solid var(--border)" }}>
                 Showing first 80 — type to narrow down
               </p>
             )}

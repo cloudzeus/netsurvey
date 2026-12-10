@@ -73,7 +73,7 @@ export function ComplianceHistory({ versions }: { versions: ComplianceVersionRow
     <div className="mt-3 rounded-lg border bg-card p-3">
       <div className="mb-2 flex items-center justify-between">
         <span className="text-sm font-semibold">Ιστορικό συμμόρφωσης</span>
-        <span className="flex items-center gap-3 text-[11px]">
+        <span className="flex items-center gap-3 text-[length:var(--fs-11)]">
           <span className="inline-flex items-center gap-1"><span className="size-2 rounded-full" style={{ background: NIS2_C }} />NIS2</span>
           <span className="inline-flex items-center gap-1"><span className="size-2 rounded-full" style={{ background: ISO_C }} />ISO 27001</span>
           <span className="text-muted-foreground">· {versions.length} {versions.length === 1 ? "version" : "versions"}</span>
@@ -94,7 +94,7 @@ export function ComplianceHistory({ versions }: { versions: ComplianceVersionRow
           const gaps = Array.isArray(v.gaps) ? (v.gaps as string[]) : []
           return (
             <li key={v.id} className="flex flex-wrap items-center gap-2 border-t pt-1.5 first:border-t-0 first:pt-0">
-              <span className="rounded-sm bg-muted px-1.5 py-0.5 text-[11px] font-semibold tabular-nums">v{v.version}</span>
+              <span className="rounded-sm bg-muted px-1.5 py-0.5 text-[length:var(--fs-11)] font-semibold tabular-nums">v{v.version}</span>
               <span className="text-xs text-muted-foreground tabular-nums">{fmt(v.createdAt)}</span>
               {v.requirement && (
                 <span className="min-w-0 flex-1 truncate text-xs" title={v.requirement.title}>
@@ -102,9 +102,9 @@ export function ComplianceHistory({ versions }: { versions: ComplianceVersionRow
                 </span>
               )}
               <span className="ml-auto flex items-center gap-1.5">
-                <span className="rounded-sm px-1.5 py-0.5 text-[11px] font-semibold tabular-nums"
+                <span className="rounded-sm px-1.5 py-0.5 text-[length:var(--fs-11)] font-semibold tabular-nums"
                   style={{ background: "var(--muted)", color: scoreColor(v.nis2Score) }}>NIS2 {v.nis2Score}%</span>
-                <span className="rounded-sm px-1.5 py-0.5 text-[11px] font-semibold tabular-nums"
+                <span className="rounded-sm px-1.5 py-0.5 text-[length:var(--fs-11)] font-semibold tabular-nums"
                   style={{ background: "var(--muted)", color: scoreColor(v.isoScore) }}>ISO {v.isoScore}%</span>
                 {gaps.length > 0 && <Badge variant="warning">{gaps.length} κενά</Badge>}
               </span>

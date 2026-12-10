@@ -29,16 +29,16 @@ export function RecentJobs({ jobs }: { jobs: Job[] }) {
         style={{ borderBottom: "1px solid var(--border)" }}
       >
         <div>
-          <h2 className="text-[13px] font-semibold" style={{ color: "var(--foreground)" }}>
+          <h2 className="text-[length:var(--fs-13)] font-semibold" style={{ color: "var(--foreground)" }}>
             Recent Jobs
           </h2>
-          <p className="text-[11px] mt-0.5" style={{ color: "var(--foreground-muted)" }}>
+          <p className="text-[length:var(--fs-11)] mt-0.5" style={{ color: "var(--foreground-muted)" }}>
             Last {jobs.length} sync operations
           </p>
         </div>
         <Link
           href="/jobs"
-          className="flex items-center gap-1 text-[12px] font-medium transition-colors"
+          className="flex items-center gap-1 text-[length:var(--fs-12)] font-medium transition-colors"
           style={{ color: "var(--primary)" }}
         >
           View all <ArrowRight className="size-3" />
@@ -48,7 +48,7 @@ export function RecentJobs({ jobs }: { jobs: Job[] }) {
       {/* Table header */}
       {jobs.length > 0 && (
         <div
-          className="grid px-5 py-2.5 text-[11px] font-medium uppercase tracking-wide"
+          className="grid px-5 py-2.5 text-[length:var(--fs-11)] font-medium uppercase tracking-wide"
           style={{
             color: "var(--foreground-subtle)",
             background: "#fafafa",
@@ -77,10 +77,10 @@ export function RecentJobs({ jobs }: { jobs: Job[] }) {
             >
               <Inbox className="size-5 text-white" />
             </div>
-            <p className="text-[13px] font-medium" style={{ color: "var(--foreground-muted)" }}>
+            <p className="text-[length:var(--fs-13)] font-medium" style={{ color: "var(--foreground-muted)" }}>
               No jobs yet
             </p>
-            <p className="text-[12px] mt-1" style={{ color: "var(--foreground-subtle)" }}>
+            <p className="text-[length:var(--fs-12)] mt-1" style={{ color: "var(--foreground-subtle)" }}>
               Create a sync configuration to get started
             </p>
           </div>
@@ -98,10 +98,10 @@ export function RecentJobs({ jobs }: { jobs: Job[] }) {
             onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
           >
             <div className="min-w-0">
-              <p className="text-[13px] font-medium truncate" style={{ color: "var(--foreground)" }}>
+              <p className="text-[length:var(--fs-13)] font-medium truncate" style={{ color: "var(--foreground)" }}>
                 {job.syncConfig.objectName}
               </p>
-              <p className="text-[11px] font-mono truncate" style={{ color: "var(--foreground-muted)" }}>
+              <p className="text-[length:var(--fs-11)] font-mono truncate" style={{ color: "var(--foreground-muted)" }}>
                 {job.syncConfig.tableName}
               </p>
             </div>
@@ -119,7 +119,7 @@ export function RecentJobs({ jobs }: { jobs: Job[] }) {
                 const s = OP[job.operation] ?? { bg: "#f3f4f6", color: "#4b5563", border: "#e5e7eb" }
                 return (
                   <code
-                    className="text-[11px] px-2 py-0.5 rounded-md font-mono font-medium"
+                    className="text-[length:var(--fs-11)] px-2 py-0.5 rounded-md font-mono font-medium"
                     style={{ background: s.bg, color: s.color, border: `1px solid ${s.border}` }}
                   >
                     {job.operation}
@@ -130,12 +130,12 @@ export function RecentJobs({ jobs }: { jobs: Job[] }) {
 
             <div className="flex items-center gap-2">
               {job.recordsSuccessful > 0 && (
-                <span className="text-[12px] font-semibold" style={{ color: "#16a34a" }}>
+                <span className="text-[length:var(--fs-12)] font-semibold" style={{ color: "#16a34a" }}>
                   +{job.recordsSuccessful}
                 </span>
               )}
               {job.recordsFailed > 0 && (
-                <span className="text-[12px] font-semibold" style={{ color: "#dc2626" }}>
+                <span className="text-[length:var(--fs-12)] font-semibold" style={{ color: "#dc2626" }}>
                   -{job.recordsFailed}
                 </span>
               )}
@@ -145,7 +145,7 @@ export function RecentJobs({ jobs }: { jobs: Job[] }) {
             </div>
 
             <div
-              className="text-[11px]"
+              className="text-[length:var(--fs-11)]"
               style={{ color: "var(--foreground-subtle)" }}
             >
               {formatDistanceToNow(job.createdAt, { addSuffix: true })}

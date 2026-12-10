@@ -90,7 +90,7 @@ function SectionBadges({ sections }: { sections: string[] }) {
         <span
           key={s}
           className={cn(
-            "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold border",
+            "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[length:var(--fs-10)] font-semibold border",
             SECTION_BADGE[s] ?? "bg-zinc-100 text-zinc-600 border-zinc-200"
           )}
         >
@@ -105,7 +105,7 @@ function SectionBadges({ sections }: { sections: string[] }) {
 function StatusBadge({ status }: { status: string }) {
   return (
     <span className={cn(
-      "inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold border",
+      "inline-flex items-center px-2 py-0.5 rounded-full text-[length:var(--fs-11)] font-semibold border",
       STATUS_STYLES[status] ?? "bg-zinc-100 text-zinc-600 border-zinc-200"
     )}>
       {STATUS_LABELS[status] ?? status}
@@ -218,7 +218,7 @@ function RequirementsPanel({ projectId }: { projectId: number }) {
                   )}
                   <span
                     className={cn(
-                      "inline-flex items-center gap-1 mt-1 px-1.5 py-0.5 rounded text-[10px] font-semibold border",
+                      "inline-flex items-center gap-1 mt-1 px-1.5 py-0.5 rounded text-[length:var(--fs-10)] font-semibold border",
                       SECTION_BADGE[SECTION_ENUM_TO_KEY[r.section] ?? "hardware_network"] ?? "bg-zinc-100 text-zinc-600 border-zinc-200"
                     )}
                   >

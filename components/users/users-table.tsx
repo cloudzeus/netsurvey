@@ -43,7 +43,7 @@ const ROLE_COLORS: Record<Role, { bg: string; fg: string }> = {
 function RoleBadge({ role }: { role: string }) {
   const c = ROLE_COLORS[role as Role] ?? { bg: "#f3f4f6", fg: "#374151" }
   return (
-    <span className="inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold"
+    <span className="inline-flex items-center rounded-full px-2 py-0.5 text-[length:var(--fs-11)] font-semibold"
       style={{ background: c.bg, color: c.fg }}>
       {role}
     </span>
@@ -53,7 +53,7 @@ function RoleBadge({ role }: { role: string }) {
 function ModalHeader({ title, onClose }: { title: string; onClose: () => void }) {
   return (
     <div className="flex items-center justify-between">
-      <h2 className="text-[15px] font-semibold" style={{ color: "var(--foreground)" }}>{title}</h2>
+      <h2 className="text-[length:var(--fs-15)] font-semibold" style={{ color: "var(--foreground)" }}>{title}</h2>
       <button onClick={onClose} className="p-1 rounded" style={{ color: "var(--foreground-muted)" }}>
         <X className="size-4" />
       </button>
@@ -63,7 +63,7 @@ function ModalHeader({ title, onClose }: { title: string; onClose: () => void })
 
 function ErrorBanner({ msg }: { msg: string }) {
   return (
-    <p className="text-[12px] px-3 py-2 rounded-lg"
+    <p className="text-[length:var(--fs-12)] px-3 py-2 rounded-lg"
       style={{ background: "var(--danger-light)", color: "var(--danger-fg)" }}>
       {msg}
     </p>
@@ -73,7 +73,7 @@ function ErrorBanner({ msg }: { msg: string }) {
 function SectionDivider({ title }: { title: string }) {
   return (
     <div className="col-span-2 pt-2">
-      <p className="text-[10px] font-semibold uppercase tracking-widest"
+      <p className="text-[length:var(--fs-10)] font-semibold uppercase tracking-widest"
         style={{ color: "var(--foreground-muted)" }}>{title}</p>
       <div className="mt-1.5" style={{ height: 1, background: "var(--border)" }} />
     </div>
@@ -83,7 +83,7 @@ function SectionDivider({ title }: { title: string }) {
 function Field({ label, children, span2 }: { label: string; children: React.ReactNode; span2?: boolean }) {
   return (
     <div className={`space-y-1${span2 ? " col-span-2" : ""}`}>
-      <label className="text-[11px] font-semibold uppercase tracking-wide"
+      <label className="text-[length:var(--fs-11)] font-semibold uppercase tracking-wide"
         style={{ color: "var(--foreground-muted)" }}>{label}</label>
       {children}
     </div>
@@ -151,7 +151,7 @@ function AvatarUpload({ userId, image, initials, onUploaded }: {
   return (
     <div className="flex flex-col items-center gap-2">
       <div className="relative group">
-        <div className="size-20 rounded-full overflow-hidden flex items-center justify-center text-[20px] font-bold text-white"
+        <div className="size-20 rounded-full overflow-hidden flex items-center justify-center text-[length:var(--fs-20)] font-bold text-white"
           style={{ background: "linear-gradient(135deg, #2b3a86, #8b5cf6)" }}>
           {image
             ? <Image src={image} alt="avatar" width={80} height={80}
@@ -169,7 +169,7 @@ function AvatarUpload({ userId, image, initials, onUploaded }: {
           className="hidden" onChange={e => { const f = e.target.files?.[0]; if (f) handleFile(f) }} />
       </div>
 
-      <div className="flex items-center gap-2 text-[12px]">
+      <div className="flex items-center gap-2 text-[length:var(--fs-12)]">
         <button type="button" onClick={() => inputRef.current?.click()} disabled={uploading}
           style={{ color: "var(--primary)" }}>
           {image ? "Change photo" : "Upload photo"}
@@ -180,8 +180,8 @@ function AvatarUpload({ userId, image, initials, onUploaded }: {
             style={{ color: "var(--danger)" }}>Remove</button>
         </>}
       </div>
-      {error && <p className="text-[11px]" style={{ color: "var(--danger)" }}>{error}</p>}
-      <p className="text-[11px]" style={{ color: "var(--foreground-subtle)" }}>
+      {error && <p className="text-[length:var(--fs-11)]" style={{ color: "var(--danger)" }}>{error}</p>}
+      <p className="text-[length:var(--fs-11)]" style={{ color: "var(--foreground-subtle)" }}>
         JPEG · PNG · WebP · GIF — max 5 MB
       </p>
     </div>
@@ -244,7 +244,7 @@ function AddUserDialog({ onSuccess }: { onSuccess: (user: User) => void }) {
               <Field label="Password *" span2>
                 <PasswordInput value={password} onChange={setPassword} />
               </Field>
-              <p className="col-span-2 text-[11px] -mt-1" style={{ color: "var(--foreground-subtle)" }}>
+              <p className="col-span-2 text-[length:var(--fs-11)] -mt-1" style={{ color: "var(--foreground-subtle)" }}>
                 The user can change their password after first login.
               </p>
             </div>
@@ -380,8 +380,8 @@ function DeleteConfirm({ user, onSuccess, onClose }: {
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4"
       style={{ background: "rgba(0,0,0,0.5)" }}>
       <div className="modal-card w-full max-w-sm space-y-4">
-        <h2 className="text-[15px] font-semibold" style={{ color: "var(--foreground)" }}>Delete user?</h2>
-        <p className="text-[13px]" style={{ color: "var(--foreground-muted)" }}>
+        <h2 className="text-[length:var(--fs-15)] font-semibold" style={{ color: "var(--foreground)" }}>Delete user?</h2>
+        <p className="text-[length:var(--fs-13)]" style={{ color: "var(--foreground-muted)" }}>
           <strong style={{ color: "var(--foreground)" }}>{user.email}</strong> will be permanently removed.
         </p>
         {error && <ErrorBanner msg={error} />}
@@ -403,10 +403,10 @@ function BulkDeleteConfirm({ count, onConfirm, onClose, loading }: {
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4"
       style={{ background: "rgba(0,0,0,0.5)" }}>
       <div className="modal-card w-full max-w-sm space-y-4">
-        <h2 className="text-[15px] font-semibold" style={{ color: "var(--foreground)" }}>
+        <h2 className="text-[length:var(--fs-15)] font-semibold" style={{ color: "var(--foreground)" }}>
           Delete {count} user{count !== 1 ? "s" : ""}?
         </h2>
-        <p className="text-[13px]" style={{ color: "var(--foreground-muted)" }}>
+        <p className="text-[length:var(--fs-13)]" style={{ color: "var(--foreground-muted)" }}>
           This permanently removes the selected users. Cannot be undone.
         </p>
         <div className="flex gap-2 justify-end">
@@ -425,7 +425,7 @@ function BulkDeleteConfirm({ count, onConfirm, onClose, loading }: {
 function UserAvatar({ user }: { user: User }) {
   const initials = (user.name ?? user.email).slice(0, 2).toUpperCase()
   return (
-    <div className="size-8 rounded-full overflow-hidden flex-shrink-0 flex items-center justify-center text-[11px] font-bold text-white"
+    <div className="size-8 rounded-full overflow-hidden flex-shrink-0 flex items-center justify-center text-[length:var(--fs-11)] font-bold text-white"
       style={{ background: "linear-gradient(135deg, #2b3a86, #8b5cf6)" }}>
       {user.image
         ? <Image src={user.image} alt="" width={32} height={32} className="object-cover w-full h-full" unoptimized />
@@ -442,18 +442,18 @@ function NameCell({ user, currentUserId }: { user: User; currentUserId: string }
         <p className="font-medium truncate" style={{ color: "var(--foreground)" }}>
           {user.name ?? "—"}
           {user.id === currentUserId && (
-            <span className="ml-2 text-[10px] font-semibold px-1.5 py-0.5 rounded"
+            <span className="ml-2 text-[length:var(--fs-10)] font-semibold px-1.5 py-0.5 rounded"
               style={{ background: "var(--primary-light)", color: "var(--primary)" }}>you</span>
           )}
         </p>
-        <p className="text-[11px] truncate" style={{ color: "var(--foreground-muted)" }}>{user.email}</p>
+        <p className="text-[length:var(--fs-11)] truncate" style={{ color: "var(--foreground-muted)" }}>{user.email}</p>
       </div>
     </div>
   )
 }
 
 const mutedText = (v: string | null) =>
-  <span className="text-[12px]" style={{ color: v ? "var(--foreground-muted)" : "var(--foreground-subtle)" }}>{v || "—"}</span>
+  <span className="text-[length:var(--fs-12)]" style={{ color: v ? "var(--foreground-muted)" : "var(--foreground-subtle)" }}>{v || "—"}</span>
 
 // ─── Main ─────────────────────────────────────────────────────────────────────
 
@@ -529,7 +529,7 @@ export function UsersTable({ users: initial, currentUserId }: {
           if (deletable.length === 0) return null
           return (
             <button onClick={() => setBulk({ ids: deletable, clear })}
-              className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[12px] font-medium"
+              className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[length:var(--fs-12)] font-medium"
               style={{ background: "var(--danger-light)", color: "var(--danger-fg)", border: "1px solid #fca5a5" }}>
               <Trash2 className="size-3.5" />Delete selected ({deletable.length})
             </button>

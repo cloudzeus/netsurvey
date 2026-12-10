@@ -47,10 +47,10 @@ export function LicenseModal({ open, onClose, license }: LicenseModalProps) {
                 <ShieldCheck className="size-5" style={{ color: "#2b3a86" }} />
               </div>
               <div>
-                <Dialog.Title className="text-[15px] font-semibold" style={{ color: "var(--foreground)" }}>
+                <Dialog.Title className="text-[length:var(--fs-15)] font-semibold" style={{ color: "var(--foreground)" }}>
                   Software License Agreement
                 </Dialog.Title>
-                <Dialog.Description className="text-[12px]" style={{ color: "var(--muted-foreground)" }}>
+                <Dialog.Description className="text-[length:var(--fs-12)]" style={{ color: "var(--muted-foreground)" }}>
                   Site Survey Platform — Licensed Copy
                 </Dialog.Description>
               </div>
@@ -79,7 +79,7 @@ export function LicenseModal({ open, onClose, license }: LicenseModalProps) {
           </div>
 
           {/* Agreement body */}
-          <div className="flex-1 overflow-y-auto px-6 py-5 space-y-4 text-[13px]" style={{ color: "var(--foreground)", lineHeight: "1.7" }}>
+          <div className="flex-1 overflow-y-auto px-6 py-5 space-y-4 text-[length:var(--fs-13)]" style={{ color: "var(--foreground)", lineHeight: "1.7" }}>
             <Section title="1. Grant of License">
               {license.vendor} ("Licensor") grants {license.buyer} ("Licensee") a non-exclusive,
               non-transferable, limited license to install and use the Site Survey Platform software
@@ -137,7 +137,7 @@ export function LicenseModal({ open, onClose, license }: LicenseModalProps) {
               exclusive jurisdiction of the courts of Athens, Greece.
             </Section>
 
-            <p className="text-[11px] pt-2" style={{ color: "var(--muted-foreground)" }}>
+            <p className="text-[length:var(--fs-11)] pt-2" style={{ color: "var(--muted-foreground)" }}>
               By using this Software, Licensee acknowledges that it has read this Agreement,
               understands it, and agrees to be bound by its terms and conditions.
             </p>
@@ -148,12 +148,12 @@ export function LicenseModal({ open, onClose, license }: LicenseModalProps) {
             className="flex items-center justify-between px-6 py-4 flex-shrink-0"
             style={{ borderTop: "1px solid var(--border)" }}
           >
-            <span className="text-[11px]" style={{ color: "var(--muted-foreground)" }}>
+            <span className="text-[length:var(--fs-11)]" style={{ color: "var(--muted-foreground)" }}>
               © {issuedYear} {license.vendor}. All rights reserved.
             </span>
             <Dialog.Close asChild>
               <button
-                className="btn-sm px-4 rounded-md text-[13px] font-medium transition-colors"
+                className="btn-sm px-4 rounded-md text-[length:var(--fs-13)] font-medium transition-colors"
                 style={{
                   height: 32,
                   background: "var(--primary)",
@@ -189,11 +189,11 @@ function Detail({
     <div className="flex items-start gap-2.5">
       <Icon className="size-3.5 mt-0.5 flex-shrink-0" style={{ color: "#2b3a86" }} />
       <div className="min-w-0">
-        <p className="text-[10px] font-semibold uppercase tracking-wider mb-0.5" style={{ color: "var(--muted-foreground)" }}>
+        <p className="text-[length:var(--fs-10)] font-semibold uppercase tracking-wider mb-0.5" style={{ color: "var(--muted-foreground)" }}>
           {label}
         </p>
         <p
-          className="text-[13px] font-medium truncate"
+          className="text-[length:var(--fs-13)] font-medium truncate"
           style={{ color: "var(--foreground)", fontFamily: mono ? "monospace" : undefined }}
         >
           {value}
@@ -206,7 +206,7 @@ function Detail({
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <h3 className="text-[12px] font-semibold uppercase tracking-wider mb-1" style={{ color: "#2b3a86" }}>
+      <h3 className="text-[length:var(--fs-12)] font-semibold uppercase tracking-wider mb-1" style={{ color: "#2b3a86" }}>
         {title}
       </h3>
       <p style={{ color: "var(--muted-foreground)" }}>{children}</p>

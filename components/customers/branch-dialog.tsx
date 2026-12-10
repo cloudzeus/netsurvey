@@ -57,12 +57,12 @@ function rowToForm(b: TrdBranchRow): FormState {
 
 // ─── Field helpers ─────────────────────────────────────────────────────────────
 
-const inputBase = "w-full rounded-lg border border-[var(--input)] bg-[var(--background)] text-[var(--foreground)] px-3 py-1.5 text-[12px] focus:outline-none focus:ring-1 focus:ring-indigo-500 placeholder:text-[var(--muted-foreground)]/40 transition-colors"
+const inputBase = "w-full rounded-lg border border-[var(--input)] bg-[var(--background)] text-[var(--foreground)] px-3 py-1.5 text-[length:var(--fs-12)] focus:outline-none focus:ring-1 focus:ring-indigo-500 placeholder:text-[var(--muted-foreground)]/40 transition-colors"
 
 function Field({ label, children, full }: { label: string; children: React.ReactNode; full?: boolean }) {
   return (
     <div className={full ? "col-span-full" : undefined}>
-      <label className="block text-[10px] font-bold uppercase tracking-wider mb-1.5 text-[var(--foreground)]/60">{label}</label>
+      <label className="block text-[length:var(--fs-10)] font-bold uppercase tracking-wider mb-1.5 text-[var(--foreground)]/60">{label}</label>
       {children}
     </div>
   )
@@ -71,7 +71,7 @@ function Field({ label, children, full }: { label: string; children: React.React
 function SectionBox({ accent, title, children }: { accent: string; title: string; children: React.ReactNode }) {
   return (
     <div className="rounded-xl border border-[var(--border)] bg-[var(--muted)]/50 p-4 space-y-3">
-      <p className={cn("text-[10px] font-bold uppercase tracking-widest border-l-2 pl-2", accent)}>{title}</p>
+      <p className={cn("text-[length:var(--fs-10)] font-bold uppercase tracking-widest border-l-2 pl-2", accent)}>{title}</p>
       {children}
     </div>
   )
@@ -120,14 +120,14 @@ function Combobox({ value, onChange, items, loading, placeholder }: {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search…"
-              className="w-full rounded-lg border border-[var(--input)] bg-[var(--background)] px-2.5 py-1 text-[12px] focus:outline-none focus:ring-1 focus:ring-indigo-500 text-[var(--foreground)] placeholder:text-[var(--muted-foreground)]/40"
+              className="w-full rounded-lg border border-[var(--input)] bg-[var(--background)] px-2.5 py-1 text-[length:var(--fs-12)] focus:outline-none focus:ring-1 focus:ring-indigo-500 text-[var(--foreground)] placeholder:text-[var(--muted-foreground)]/40"
             />
           </div>
           <div className="overflow-y-auto max-h-44">
             <button
               type="button"
               onClick={() => { onChange(null); setOpen(false); setQuery("") }}
-              className="flex items-center gap-2 w-full px-3 py-1.5 text-[11px] text-left hover:bg-[var(--muted)] text-[var(--muted-foreground)] transition-colors"
+              className="flex items-center gap-2 w-full px-3 py-1.5 text-[length:var(--fs-11)] text-left hover:bg-[var(--muted)] text-[var(--muted-foreground)] transition-colors"
             >
               — None
             </button>
@@ -136,15 +136,15 @@ function Combobox({ value, onChange, items, loading, placeholder }: {
                 key={item.id}
                 type="button"
                 onClick={() => { onChange(item.id); setOpen(false); setQuery("") }}
-                className="flex items-center gap-2 w-full px-3 py-1.5 text-[11px] text-left hover:bg-[var(--muted)] transition-colors"
+                className="flex items-center gap-2 w-full px-3 py-1.5 text-[length:var(--fs-11)] text-left hover:bg-[var(--muted)] transition-colors"
               >
                 {value === item.id && <Check className="size-3 text-indigo-400 flex-shrink-0" />}
                 <span className={cn("flex-1 text-[var(--foreground)] truncate", value === item.id && "font-semibold")}>{item.name}</span>
-                <span className="text-[10px] font-mono text-[var(--muted-foreground)]/50 flex-shrink-0">{item.id}</span>
+                <span className="text-[length:var(--fs-10)] font-mono text-[var(--muted-foreground)]/50 flex-shrink-0">{item.id}</span>
               </button>
             ))}
             {filtered.length === 0 && (
-              <p className="px-3 py-3 text-[11px] text-center text-[var(--muted-foreground)]">No results</p>
+              <p className="px-3 py-3 text-[length:var(--fs-11)] text-center text-[var(--muted-foreground)]">No results</p>
             )}
           </div>
         </div>
@@ -232,7 +232,7 @@ export function BranchDialog({
 
           {/* Header */}
           <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--border)]">
-            <Dialog.Title className="text-[14px] font-bold text-[var(--foreground)]">
+            <Dialog.Title className="text-[length:var(--fs-14)] font-bold text-[var(--foreground)]">
               {isEdit ? "Edit Branch" : "Add Branch"}
             </Dialog.Title>
             <Dialog.Close asChild>
@@ -329,7 +329,7 @@ export function BranchDialog({
             </SectionBox>
 
             {error && (
-              <div className="rounded-xl border border-[var(--danger)]/30 bg-[var(--danger)]/5 px-4 py-3 text-[12px] text-[var(--danger)]">{error}</div>
+              <div className="rounded-xl border border-[var(--danger)]/30 bg-[var(--danger)]/5 px-4 py-3 text-[length:var(--fs-12)] text-[var(--danger)]">{error}</div>
             )}
           </div>
 

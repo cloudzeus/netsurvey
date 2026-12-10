@@ -50,7 +50,7 @@ type SortDir = "asc" | "desc"
 function CategoryBadge({ category }: { category: WebCategory }) {
   const c = CAT_COLORS[category]
   return (
-    <span className="inline-flex items-center gap-1 rounded-sm px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide"
+    <span className="inline-flex items-center gap-1 rounded-sm px-1.5 py-0.5 text-[length:var(--fs-11)] font-semibold uppercase tracking-wide"
       style={{ background: c.bg, color: c.fg }}>
       <span className="size-1.5 rounded-full" style={{ background: c.fg }} />
       {CAT_LABELS[category]}
@@ -60,7 +60,7 @@ function CategoryBadge({ category }: { category: WebCategory }) {
 
 function SaasBadge({ isSaaS }: { isSaaS: boolean }) {
   return (
-    <span className="inline-flex items-center gap-1 rounded-sm px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide"
+    <span className="inline-flex items-center gap-1 rounded-sm px-1.5 py-0.5 text-[length:var(--fs-11)] font-semibold uppercase tracking-wide"
       style={isSaaS
         ? { background: "#dcfce7", color: "#16a34a" }
         : { background: "#f1f5f9", color: "#475569" }}>
@@ -125,33 +125,33 @@ function AddPlatformDialog({ onSuccess }: { onSuccess: (p: WebPlatformRow) => vo
           style={{ background: "rgba(0,0,0,0.45)", zIndex: 200 }}>
           <div className="modal-card w-full max-w-sm space-y-5">
             <div className="flex items-center justify-between">
-              <h2 className="text-[15px] font-semibold" style={{ color: "var(--foreground)" }}>Add web platform</h2>
+              <h2 className="text-[length:var(--fs-15)] font-semibold" style={{ color: "var(--foreground)" }}>Add web platform</h2>
               <button onClick={close} className="p-1 rounded-md"
                 style={{ color: "var(--foreground-muted)" }}><X className="size-4" /></button>
             </div>
 
             {error && (
-              <p className="text-[12px] px-3 py-2 rounded-lg"
+              <p className="text-[length:var(--fs-12)] px-3 py-2 rounded-lg"
                 style={{ background: "var(--danger-light)", color: "var(--danger-fg)" }}>{error}</p>
             )}
 
             <div className="space-y-3">
               <div className="space-y-1.5">
-                <label className="text-[11px] font-semibold uppercase tracking-wide"
+                <label className="text-[length:var(--fs-11)] font-semibold uppercase tracking-wide"
                   style={{ color: "var(--foreground-muted)" }}>Platform name *</label>
                 <input value={name} onChange={e => setName(e.target.value)}
                   placeholder="e.g. WordPress" className="input-field"
                   onKeyDown={e => e.key === "Enter" && submit()} />
               </div>
               <div className="space-y-1.5">
-                <label className="text-[11px] font-semibold uppercase tracking-wide"
+                <label className="text-[length:var(--fs-11)] font-semibold uppercase tracking-wide"
                   style={{ color: "var(--foreground-muted)" }}>Category</label>
                 <select value={category} onChange={e => setCategory(e.target.value as WebCategory)} className="input-field">
                   {WEB_CATEGORIES.map(c => <option key={c} value={c}>{CAT_LABELS[c]}</option>)}
                 </select>
               </div>
               <div className="space-y-1.5">
-                <label className="text-[11px] font-semibold uppercase tracking-wide"
+                <label className="text-[length:var(--fs-11)] font-semibold uppercase tracking-wide"
                   style={{ color: "var(--foreground-muted)" }}>Hosting model</label>
                 <select value={isSaaS ? "saas" : "self"} onChange={e => setIsSaaS(e.target.value === "saas")} className="input-field">
                   <option value="saas">SaaS (hosted)</option>
@@ -197,32 +197,32 @@ function EditDialog({ platform, onSuccess, onClose }: {
       style={{ background: "rgba(0,0,0,0.45)", zIndex: 200 }}>
       <div className="modal-card w-full max-w-sm space-y-5">
         <div className="flex items-center justify-between">
-          <h2 className="text-[15px] font-semibold" style={{ color: "var(--foreground)" }}>Edit web platform</h2>
+          <h2 className="text-[length:var(--fs-15)] font-semibold" style={{ color: "var(--foreground)" }}>Edit web platform</h2>
           <button onClick={onClose} className="p-1 rounded-md"
             style={{ color: "var(--foreground-muted)" }}><X className="size-4" /></button>
         </div>
 
         {error && (
-          <p className="text-[12px] px-3 py-2 rounded-lg"
+          <p className="text-[length:var(--fs-12)] px-3 py-2 rounded-lg"
             style={{ background: "var(--danger-light)", color: "var(--danger-fg)" }}>{error}</p>
         )}
 
         <div className="space-y-3">
           <div className="space-y-1.5">
-            <label className="text-[11px] font-semibold uppercase tracking-wide"
+            <label className="text-[length:var(--fs-11)] font-semibold uppercase tracking-wide"
               style={{ color: "var(--foreground-muted)" }}>Platform name *</label>
             <input value={name} onChange={e => setName(e.target.value)} className="input-field"
               onKeyDown={e => e.key === "Enter" && submit()} />
           </div>
           <div className="space-y-1.5">
-            <label className="text-[11px] font-semibold uppercase tracking-wide"
+            <label className="text-[length:var(--fs-11)] font-semibold uppercase tracking-wide"
               style={{ color: "var(--foreground-muted)" }}>Category</label>
             <select value={category} onChange={e => setCategory(e.target.value as WebCategory)} className="input-field">
               {WEB_CATEGORIES.map(c => <option key={c} value={c}>{CAT_LABELS[c]}</option>)}
             </select>
           </div>
           <div className="space-y-1.5">
-            <label className="text-[11px] font-semibold uppercase tracking-wide"
+            <label className="text-[length:var(--fs-11)] font-semibold uppercase tracking-wide"
               style={{ color: "var(--foreground-muted)" }}>Hosting model</label>
             <select value={isSaaS ? "saas" : "self"} onChange={e => setIsSaaS(e.target.value === "saas")} className="input-field">
               <option value="saas">SaaS (hosted)</option>
@@ -246,7 +246,7 @@ function ColumnPicker({ visibleCols, onToggle }: { visibleCols: Set<string>; onT
   return (
     <DropdownMenu.Root>
       <DropdownMenu.Trigger asChild>
-        <button className="flex items-center gap-1.5 px-2.5 h-[30px] rounded-lg text-[12px] font-medium"
+        <button className="flex items-center gap-1.5 px-2.5 h-[30px] rounded-lg text-[length:var(--fs-12)] font-medium"
           style={{ background: "#fff", border: "1px solid var(--border)", color: "var(--foreground-muted)",
             boxShadow: "0 1px 2px rgba(0,0,0,0.04)" }}>
           <Columns3 className="size-3.5" />Columns
@@ -259,7 +259,7 @@ function ColumnPicker({ visibleCols, onToggle }: { visibleCols: Set<string>; onT
           {COLUMNS.filter(c => !c.alwaysVisible).map(col => (
             <DropdownMenu.Item key={col.key}
               onSelect={e => { e.preventDefault(); onToggle(col.key) }}
-              className="flex items-center gap-2 px-2.5 py-1.5 rounded-md text-[13px] cursor-pointer select-none outline-none"
+              className="flex items-center gap-2 px-2.5 py-1.5 rounded-md text-[length:var(--fs-13)] cursor-pointer select-none outline-none"
               style={{ color: "var(--foreground)" }}
               onMouseEnter={e => ((e.currentTarget as HTMLElement).style.background = "var(--muted)")}
               onMouseLeave={e => ((e.currentTarget as HTMLElement).style.background = "transparent")}>
@@ -347,15 +347,15 @@ export function WebPlatformsTable({ initialPlatforms }: { initialPlatforms: WebP
           <div className="flex items-center gap-2 flex-1 flex-wrap">
             {selected.size > 0 ? (
               <>
-                <span className="text-[13px] font-medium" style={{ color: "var(--foreground)" }}>
+                <span className="text-[length:var(--fs-13)] font-medium" style={{ color: "var(--foreground)" }}>
                   {selected.size} selected
                 </span>
                 <button onClick={handleBulkDelete}
-                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[12px] font-medium"
+                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[length:var(--fs-12)] font-medium"
                   style={{ background: "var(--danger-light)", color: "var(--danger-fg)", border: "1px solid #fca5a5" }}>
                   <Trash2 className="size-3.5" />Delete selected
                 </button>
-                <button onClick={() => setSelected(new Set())} className="text-[12px]"
+                <button onClick={() => setSelected(new Set())} className="text-[length:var(--fs-12)]"
                   style={{ color: "var(--foreground-muted)" }}>Clear</button>
               </>
             ) : (
@@ -383,7 +383,7 @@ export function WebPlatformsTable({ initialPlatforms }: { initialPlatforms: WebP
 
         {/* Table */}
         <div className="overflow-x-auto">
-          <table className="text-[13px]"
+          <table className="text-[length:var(--fs-13)]"
             style={{ borderCollapse: "collapse", tableLayout: "fixed", width: "100%" }}>
             <colgroup>
               <col style={{ width: 44 }} />
@@ -405,7 +405,7 @@ export function WebPlatformsTable({ initialPlatforms }: { initialPlatforms: WebP
                 {visibleColDefs.map(col => (
                   <th key={col.key} className="px-4 py-3 text-left">
                     <button onClick={() => toggleSort(col.key)}
-                      className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider select-none"
+                      className="flex items-center gap-1 text-[length:var(--fs-11)] font-semibold uppercase tracking-wider select-none"
                       style={{ color: sortKey === col.key ? "var(--foreground)" : "var(--foreground-muted)" }}>
                       {col.label}
                       {sortKey === col.key
@@ -421,7 +421,7 @@ export function WebPlatformsTable({ initialPlatforms }: { initialPlatforms: WebP
               {filtered.length === 0 ? (
                 <tr>
                   <td colSpan={visibleColDefs.length + 2}
-                    className="px-4 py-14 text-center text-[13px]"
+                    className="px-4 py-14 text-center text-[length:var(--fs-13)]"
                     style={{ color: "var(--foreground-muted)" }}>
                     {search || filterCat !== "all"
                       ? "No platforms match your filters"
@@ -469,7 +469,7 @@ export function WebPlatformsTable({ initialPlatforms }: { initialPlatforms: WebP
                               borderRadius: "var(--radius-lg)", boxShadow: "var(--shadow-lg)",
                               padding: 6, minWidth: 140, zIndex: 100 }}>
                             <DropdownMenu.Item onSelect={() => setEditing(platform)}
-                              className="flex items-center gap-2 px-2.5 py-1.5 rounded-md text-[13px] cursor-pointer select-none outline-none"
+                              className="flex items-center gap-2 px-2.5 py-1.5 rounded-md text-[length:var(--fs-13)] cursor-pointer select-none outline-none"
                               style={{ color: "var(--foreground)" }}
                               onMouseEnter={e => ((e.currentTarget as HTMLElement).style.background = "var(--muted)")}
                               onMouseLeave={e => ((e.currentTarget as HTMLElement).style.background = "transparent")}>
@@ -477,7 +477,7 @@ export function WebPlatformsTable({ initialPlatforms }: { initialPlatforms: WebP
                             </DropdownMenu.Item>
                             <DropdownMenu.Separator style={{ height: 1, background: "var(--border)", margin: "4px 0" }} />
                             <DropdownMenu.Item onSelect={() => handleDelete(platform.id)}
-                              className="flex items-center gap-2 px-2.5 py-1.5 rounded-md text-[13px] cursor-pointer select-none outline-none"
+                              className="flex items-center gap-2 px-2.5 py-1.5 rounded-md text-[length:var(--fs-13)] cursor-pointer select-none outline-none"
                               style={{ color: "var(--danger)" }}
                               onMouseEnter={e => ((e.currentTarget as HTMLElement).style.background = "var(--danger-light)")}
                               onMouseLeave={e => ((e.currentTarget as HTMLElement).style.background = "transparent")}>
@@ -498,14 +498,14 @@ export function WebPlatformsTable({ initialPlatforms }: { initialPlatforms: WebP
         {filtered.length > 0 && (
           <div className="flex items-center justify-between px-4 py-3 gap-4"
             style={{ borderTop: "1px solid var(--border)" }}>
-            <div className="flex items-center gap-2 text-[12px]" style={{ color: "var(--foreground-muted)" }}>
+            <div className="flex items-center gap-2 text-[length:var(--fs-12)]" style={{ color: "var(--foreground-muted)" }}>
               <span>Rows per page</span>
               <select value={pageSize} onChange={e => { setPageSize(Number(e.target.value) as PageSize); setPage(1) }}
                 className="input-field" style={{ width: "auto", padding: "3px 8px", fontSize: 12 }}>
                 {PAGE_SIZES.map(s => <option key={s} value={s}>{s}</option>)}
               </select>
             </div>
-            <div className="flex items-center gap-2 text-[12px]" style={{ color: "var(--foreground-muted)" }}>
+            <div className="flex items-center gap-2 text-[length:var(--fs-12)]" style={{ color: "var(--foreground-muted)" }}>
               <span>
                 {(safePage - 1) * pageSize + 1}–{Math.min(safePage * pageSize, filtered.length)} of {filtered.length}
               </span>

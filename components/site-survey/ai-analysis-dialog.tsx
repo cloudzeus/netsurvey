@@ -168,13 +168,13 @@ function CompanySuggestionsPanel({
           <Lightbulb className="size-3.5" strokeWidth={1.5} />
         </div>
         <div className="flex-1 min-w-0">
-          <p className="text-[13px] font-semibold" style={{ color: "#92400E" }}>Προτάσεις Εταιρείας</p>
-          <p className="text-[11px]" style={{ color: "#B45309" }}>
+          <p className="text-[length:var(--fs-13)] font-semibold" style={{ color: "#92400E" }}>Προτάσεις Εταιρείας</p>
+          <p className="text-[length:var(--fs-11)]" style={{ color: "#B45309" }}>
             Εσωτερικές τεχνικές εκτιμήσεις που θα ενσωματωθούν στην ανάλυση
           </p>
         </div>
         {totalCount > 0 && (
-          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0"
+          <span className="text-[length:var(--fs-10)] font-bold px-2 py-0.5 rounded-full shrink-0"
             style={{ background: "rgba(217,119,6,0.15)", color: "#D97706" }}>
             {totalCount}
           </span>
@@ -195,7 +195,7 @@ function CompanySuggestionsPanel({
                   key={key}
                   type="button"
                   onClick={() => setActiveSection(key)}
-                  className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors"
+                  className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[length:var(--fs-11)] font-semibold transition-colors"
                   style={activeSection === key
                     ? { background: m?.accent ? `${m.accent}18` : "#E0F2FE", color: m?.accent ?? "#0369A1", border: `1px solid ${m?.accent ?? "#0369A1"}40` }
                     : { background: "#F3F4F6", color: "#6B7280", border: "1px solid #E5E7EB" }
@@ -204,7 +204,7 @@ function CompanySuggestionsPanel({
                   {m?.icon}
                   <span>{m?.label ?? key}</span>
                   {count > 0 && (
-                    <span className="size-4 flex items-center justify-center rounded-full text-[9px] font-black"
+                    <span className="size-4 flex items-center justify-center rounded-full text-[length:var(--fs-9)] font-black"
                       style={{ background: m?.accent ? `${m.accent}25` : "#DBEAFE", color: m?.accent ?? "#1D4ED8" }}>
                       {count}
                     </span>
@@ -222,9 +222,9 @@ function CompanySuggestionsPanel({
                   className="flex items-start gap-2.5 px-3 py-2 rounded-lg border"
                   style={{ background: "#FFFFFF", borderColor: "#FDE68A" }}>
                   <div className="flex-1 min-w-0">
-                    <p className="text-[12px] font-semibold" style={{ color: "#1F2937" }}>{sugg.title}</p>
+                    <p className="text-[length:var(--fs-12)] font-semibold" style={{ color: "#1F2937" }}>{sugg.title}</p>
                     {sugg.description && (
-                      <p className="text-[11px] mt-0.5" style={{ color: "#6B7280" }}>{sugg.description}</p>
+                      <p className="text-[length:var(--fs-11)] mt-0.5" style={{ color: "#6B7280" }}>{sugg.description}</p>
                     )}
                   </div>
                   <button
@@ -244,7 +244,7 @@ function CompanySuggestionsPanel({
           )}
 
           {currentSuggs.length === 0 && (
-            <p className="text-[11px] italic" style={{ color: "#B45309" }}>
+            <p className="text-[length:var(--fs-11)] italic" style={{ color: "#B45309" }}>
               Δεν υπάρχουν προτάσεις εταιρείας για αυτή την ενότητα.
             </p>
           )}
@@ -257,7 +257,7 @@ function CompanySuggestionsPanel({
               onChange={e => setNewTitle(e.target.value)}
               onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); addSuggestion() } }}
               placeholder="Τίτλος πρότασης εταιρείας…"
-              className="w-full rounded-lg border px-3 py-2 text-[12px] focus:outline-none focus:ring-1"
+              className="w-full rounded-lg border px-3 py-2 text-[length:var(--fs-12)] focus:outline-none focus:ring-1"
               style={{ borderColor: "#FCD34D", background: "#FFFBEB", color: "#1F2937" }}
             />
             <textarea
@@ -265,15 +265,15 @@ function CompanySuggestionsPanel({
               onChange={e => setNewDesc(e.target.value)}
               placeholder="Τεχνικές λεπτομέρειες (προαιρετικό)…"
               rows={2}
-              className="w-full rounded-lg border px-3 py-2 text-[12px] resize-none focus:outline-none focus:ring-1"
+              className="w-full rounded-lg border px-3 py-2 text-[length:var(--fs-12)] resize-none focus:outline-none focus:ring-1"
               style={{ borderColor: "#FCD34D", background: "#FFFBEB", color: "#1F2937", fontFamily: "inherit" }}
             />
-            {error && <p className="text-[11px]" style={{ color: "#EF4444" }}>{error}</p>}
+            {error && <p className="text-[length:var(--fs-11)]" style={{ color: "#EF4444" }}>{error}</p>}
             <button
               type="button"
               onClick={addSuggestion}
               disabled={saving || !newTitle.trim()}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12px] font-semibold transition-colors disabled:opacity-50"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[length:var(--fs-12)] font-semibold transition-colors disabled:opacity-50"
               style={{ background: "rgba(217,119,6,0.12)", color: "#D97706" }}
             >
               {saving ? <Loader2 className="size-3.5 animate-spin" /> : <Plus className="size-3.5" strokeWidth={1.5} />}
@@ -296,11 +296,11 @@ function EditableTextArea({
   return (
     <div className="mt-5">
       <div className="flex items-center gap-2 mb-2 pb-1.5" style={{ borderBottom: `1px solid ${accent}25` }}>
-        <span className="flex-1 text-[10px] font-bold uppercase tracking-[0.08em]" style={{ color: accent }}>{title}</span>
+        <span className="flex-1 text-[length:var(--fs-10)] font-bold uppercase tracking-[0.08em]" style={{ color: accent }}>{title}</span>
         <button
           type="button"
           onClick={() => setEditing(v => !v)}
-          className="flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-lg transition-colors"
+          className="flex items-center gap-1 text-[length:var(--fs-11)] font-semibold px-2.5 py-1 rounded-lg transition-colors"
           style={editing ? { background: `${accent}18`, color: accent } : { background: "#F3F2F1", color: "#605E5C" }}
         >
           {editing
@@ -311,7 +311,7 @@ function EditableTextArea({
       {editing ? (
         <textarea
           autoFocus
-          className="w-full rounded-xl border text-[12px] leading-relaxed p-3 resize-y focus:outline-none focus:ring-2"
+          className="w-full rounded-xl border text-[length:var(--fs-12)] leading-relaxed p-3 resize-y focus:outline-none focus:ring-2"
           style={{
             borderColor: `${accent}50`,
             background: `${accent}05`,
@@ -331,20 +331,20 @@ function EditableTextArea({
             const numMatch = t.match(/^(\d+[\.\)])\s*/)
             const isBullet = t.startsWith("•") || t.startsWith("-")
             if (isBullet) return (
-              <div key={i} className="flex gap-2 text-[13px] leading-relaxed text-[#374151]">
+              <div key={i} className="flex gap-2 text-[length:var(--fs-13)] leading-relaxed text-[#374151]">
                 <span className="shrink-0 font-bold" style={{ color: accent }}>•</span>
                 <span>{t.slice(1).trim()}</span>
               </div>
             )
             if (numMatch) return (
-              <div key={i} className="flex gap-2 text-[13px] leading-relaxed text-[#374151]">
+              <div key={i} className="flex gap-2 text-[length:var(--fs-13)] leading-relaxed text-[#374151]">
                 <span className="shrink-0 font-semibold" style={{ color: accent }}>{numMatch[1]}</span>
                 <span>{t.slice(numMatch[0].length)}</span>
               </div>
             )
-            return <p key={i} className="text-[13px] leading-relaxed text-[#374151]">{t}</p>
+            return <p key={i} className="text-[length:var(--fs-13)] leading-relaxed text-[#374151]">{t}</p>
           })}
-          <p className="text-[11px] mt-1 italic" style={{ color: "#A19F9D" }}>Κλικ για επεξεργασία</p>
+          <p className="text-[length:var(--fs-11)] mt-1 italic" style={{ color: "#A19F9D" }}>Κλικ για επεξεργασία</p>
         </div>
       )}
     </div>
@@ -368,7 +368,7 @@ function EstimationBlock({ value, onChange }: { value: string; onChange: (v: str
       return (
         <div key={i} className="my-3 flex items-center gap-2">
           <div className="flex-1 h-px" style={{ background: `${ACCENT}35` }} />
-          {label && <span className="text-[10px] font-bold uppercase tracking-wider shrink-0" style={{ color: ACCENT }}>{label}</span>}
+          {label && <span className="text-[length:var(--fs-10)] font-bold uppercase tracking-wider shrink-0" style={{ color: ACCENT }}>{label}</span>}
           <div className="flex-1 h-px" style={{ background: `${ACCENT}35` }} />
         </div>
       )
@@ -383,11 +383,11 @@ function EstimationBlock({ value, onChange }: { value: string; onChange: (v: str
       const parts = content.split(" | ")
       return (
         <div key={i} className="flex items-center flex-wrap gap-x-3 gap-y-1 pl-1">
-          {isBullet && <span className="text-[11px]" style={{ color: ACCENT }}>•</span>}
+          {isBullet && <span className="text-[length:var(--fs-11)]" style={{ color: ACCENT }}>•</span>}
           {parts.map((part, pi) => (
             <React.Fragment key={pi}>
-              {pi > 0 && <span className="text-[#D1D5DB] text-[11px]">·</span>}
-              <span className="text-[12px] font-semibold" style={{ color: "#1F2937" }}>{part.trim()}</span>
+              {pi > 0 && <span className="text-[#D1D5DB] text-[length:var(--fs-11)]">·</span>}
+              <span className="text-[length:var(--fs-12)] font-semibold" style={{ color: "#1F2937" }}>{part.trim()}</span>
             </React.Fragment>
           ))}
         </div>
@@ -396,7 +396,7 @@ function EstimationBlock({ value, onChange }: { value: string; onChange: (v: str
 
     // Numbered item — proposal header
     if (numMatch) return (
-      <p key={i} className="text-[13px] font-semibold mt-2.5" style={{ color: "#1F2937" }}>
+      <p key={i} className="text-[length:var(--fs-13)] font-semibold mt-2.5" style={{ color: "#1F2937" }}>
         <span className="mr-1" style={{ color: ACCENT }}>{numMatch[1]}</span>
         {content}
       </p>
@@ -404,31 +404,31 @@ function EstimationBlock({ value, onChange }: { value: string; onChange: (v: str
 
     // Regular bullet
     if (isBullet) return (
-      <div key={i} className="flex gap-2 text-[12px] leading-relaxed pl-1">
+      <div key={i} className="flex gap-2 text-[length:var(--fs-12)] leading-relaxed pl-1">
         <span className="shrink-0 mt-0.5" style={{ color: ACCENT }}>•</span>
         <span style={{ color: "#374151" }}>{content}</span>
       </div>
     )
 
     // Paragraph (e.g. "ΓΙΑΤΙ CLAUDE CODE" explanation)
-    return <p key={i} className="text-[12px] leading-relaxed" style={{ color: "#374151" }}>{t}</p>
+    return <p key={i} className="text-[length:var(--fs-12)] leading-relaxed" style={{ color: "#374151" }}>{t}</p>
   }
 
   return (
     <div className="mt-5 rounded-xl border-2 overflow-hidden" style={{ borderColor: ACCENT }}>
       <div className="px-3 py-2 flex items-center justify-between gap-2" style={{ background: "rgba(217,119,6,0.08)" }}>
         <div className="flex items-center gap-2">
-          <span className="text-[10px] font-bold uppercase tracking-[0.08em]" style={{ color: ACCENT }}>
+          <span className="text-[length:var(--fs-10)] font-bold uppercase tracking-[0.08em]" style={{ color: ACCENT }}>
             Εκτίμηση Ωρών & Κόστους
           </span>
-          <span className="text-[9px] px-1.5 py-0.5 rounded font-semibold" style={{ background: "rgba(217,119,6,0.15)", color: "#B45309" }}>
+          <span className="text-[length:var(--fs-9)] px-1.5 py-0.5 rounded font-semibold" style={{ background: "rgba(217,119,6,0.15)", color: "#B45309" }}>
             Claude Code
           </span>
         </div>
         <button
           type="button"
           onClick={() => setEditing(v => !v)}
-          className="flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-lg transition-colors"
+          className="flex items-center gap-1 text-[length:var(--fs-11)] font-semibold px-2.5 py-1 rounded-lg transition-colors"
           style={editing ? { background: `${ACCENT}18`, color: ACCENT } : { background: "#F3F2F1", color: "#605E5C" }}
         >
           {editing ? <><Check className="size-3" strokeWidth={2} /> Αποθήκευση</> : <><Pencil className="size-3" strokeWidth={1.5} /> Επεξεργασία</>}
@@ -438,7 +438,7 @@ function EstimationBlock({ value, onChange }: { value: string; onChange: (v: str
         {editing ? (
           <textarea
             autoFocus
-            className="w-full rounded-xl border text-[12px] leading-relaxed p-3 resize-y focus:outline-none focus:ring-2"
+            className="w-full rounded-xl border text-[length:var(--fs-12)] leading-relaxed p-3 resize-y focus:outline-none focus:ring-2"
             style={{ borderColor: `${ACCENT}50`, background: `${ACCENT}05`, color: "#201F1E", minHeight: 200, fontFamily: "inherit", lineHeight: 1.7 } as React.CSSProperties}
             value={value}
             onChange={e => onChange(e.target.value)}
@@ -446,7 +446,7 @@ function EstimationBlock({ value, onChange }: { value: string; onChange: (v: str
         ) : (
           <div className="cursor-text" onClick={() => setEditing(true)}>
             {value.split("\n").map(renderLine)}
-            <p className="text-[11px] mt-2 italic" style={{ color: "#A19F9D" }}>Κλικ για επεξεργασία</p>
+            <p className="text-[length:var(--fs-11)] mt-2 italic" style={{ color: "#A19F9D" }}>Κλικ για επεξεργασία</p>
           </div>
         )}
       </div>
@@ -464,10 +464,10 @@ function IdeaCardsBlock({
     <div className="mt-5">
       <div className="flex items-center gap-2 mb-3 pb-1.5" style={{ borderBottom: `1px solid ${accent}25` }}>
         <Lightbulb className="size-3.5 shrink-0" style={{ color: accent }} strokeWidth={1.5} />
-        <span className="flex-1 text-[10px] font-bold uppercase tracking-[0.08em]" style={{ color: accent }}>
+        <span className="flex-1 text-[length:var(--fs-10)] font-bold uppercase tracking-[0.08em]" style={{ color: accent }}>
           Ιδέες για Αναβάθμιση
         </span>
-        <span className="text-[10px]" style={{ color: "#9CA3AF" }}>δεν συμπεριλαμβάνονται στην πρόταση</span>
+        <span className="text-[length:var(--fs-10)]" style={{ color: "#9CA3AF" }}>δεν συμπεριλαμβάνονται στην πρόταση</span>
       </div>
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         {ideas.map((idea, i) => (
@@ -475,7 +475,7 @@ function IdeaCardsBlock({
             className="relative flex items-start gap-2.5 rounded-xl border px-3 py-2.5 group"
             style={{ borderColor: `${accent}30`, background: `${accent}05` }}>
             <Lightbulb className="size-3.5 shrink-0 mt-0.5" style={{ color: accent }} strokeWidth={1.5} />
-            <p className="flex-1 text-[12px] leading-relaxed" style={{ color: "#374151" }}>{idea}</p>
+            <p className="flex-1 text-[length:var(--fs-12)] leading-relaxed" style={{ color: "#374151" }}>{idea}</p>
             <button
               type="button"
               onClick={() => onDelete(i)}
@@ -522,28 +522,28 @@ function ServicesBlock({ value, accent }: { value: string; accent: string }) {
   return (
     <div className="mt-5">
       <div className="flex items-center gap-2 mb-3 pb-1.5" style={{ borderBottom: `1px solid ${accent}25` }}>
-        <span className="flex-1 text-[10px] font-bold uppercase tracking-[0.08em]" style={{ color: accent }}>
+        <span className="flex-1 text-[length:var(--fs-10)] font-bold uppercase tracking-[0.08em]" style={{ color: accent }}>
           APIs & Υπηρεσίες Τρίτων
         </span>
-        <span className="text-[10px] font-medium px-2 py-0.5 rounded-full" style={{ background: `${accent}12`, color: accent }}>
+        <span className="text-[length:var(--fs-10)] font-medium px-2 py-0.5 rounded-full" style={{ background: `${accent}12`, color: accent }}>
           {entries.length} υπηρεσίες
         </span>
       </div>
       <div className="grid gap-2 sm:grid-cols-2">
         {entries.map((entry, i) => (
           <div key={i} className="rounded-xl border px-3 py-2.5" style={{ borderColor: `${accent}22`, background: `${accent}04` }}>
-            <p className="text-[13px] font-semibold mb-1.5" style={{ color: "#1F2937" }}>{entry.name}</p>
+            <p className="text-[length:var(--fs-13)] font-semibold mb-1.5" style={{ color: "#1F2937" }}>{entry.name}</p>
             <div className="space-y-0.5">
               {entry.details.map((d, di) => {
                 const [label, ...rest] = d.split(":")
                 const val = rest.join(":").trim()
                 if (val) return (
-                  <div key={di} className="flex gap-1.5 text-[11px]">
+                  <div key={di} className="flex gap-1.5 text-[length:var(--fs-11)]">
                     <span className="font-semibold shrink-0" style={{ color: accent }}>{label.trim()}:</span>
                     <span style={{ color: "#6B7280" }}>{val}</span>
                   </div>
                 )
-                return <p key={di} className="text-[11px]" style={{ color: "#6B7280" }}>{d}</p>
+                return <p key={di} className="text-[length:var(--fs-11)]" style={{ color: "#6B7280" }}>{d}</p>
               })}
             </div>
           </div>
@@ -590,10 +590,10 @@ function ProposalItemsEditor({
   return (
     <div className="mt-5">
       <div className="flex items-center gap-2 mb-3 pb-1.5" style={{ borderBottom: `1px solid ${accent}25` }}>
-        <span className="flex-1 text-[10px] font-bold uppercase tracking-[0.08em]" style={{ color: accent }}>
+        <span className="flex-1 text-[length:var(--fs-10)] font-bold uppercase tracking-[0.08em]" style={{ color: accent }}>
           Προτεινόμενες Βελτιώσεις
         </span>
-        <span className="text-[10px] font-medium px-2 py-0.5 rounded-full" style={{ background: `${accent}18`, color: accent }}>
+        <span className="text-[length:var(--fs-10)] font-medium px-2 py-0.5 rounded-full" style={{ background: `${accent}18`, color: accent }}>
           {includedCount} / {items.length} επιλεγμένες
         </span>
       </div>
@@ -620,7 +620,7 @@ function ProposalItemsEditor({
                 <div className="flex gap-1.5">
                   <textarea
                     autoFocus
-                    className="flex-1 rounded-lg border text-[12px] p-1.5 resize-none focus:outline-none focus:ring-1"
+                    className="flex-1 rounded-lg border text-[length:var(--fs-12)] p-1.5 resize-none focus:outline-none focus:ring-1"
                     style={{ borderColor: `${accent}50`, background: `${accent}05`, color: "#201F1E", minHeight: 56, fontFamily: "inherit" } as React.CSSProperties}
                     value={editBuf}
                     onChange={e => setEditBuf(e.target.value)}
@@ -637,10 +637,10 @@ function ProposalItemsEditor({
                   </button>
                 </div>
               ) : (
-                <p className="text-[12px] leading-relaxed text-[#374151]">
+                <p className="text-[length:var(--fs-12)] leading-relaxed text-[#374151]">
                   <span className="font-semibold mr-1" style={{ color: accent }}>{idx + 1}.</span>
                   {item.text}
-                  {item.custom && <span className="ml-1.5 text-[10px] italic" style={{ color: "#9CA3AF" }}>(δική σας)</span>}
+                  {item.custom && <span className="ml-1.5 text-[length:var(--fs-10)] italic" style={{ color: "#9CA3AF" }}>(δική σας)</span>}
                 </p>
               )}
             </div>
@@ -671,14 +671,14 @@ function ProposalItemsEditor({
           onChange={e => setNewText(e.target.value)}
           onKeyDown={e => { if (e.key === "Enter") addItem() }}
           placeholder="Προσθήκη δικής σας πρότασης…"
-          className="flex-1 rounded-lg border px-3 py-2 text-[12px] focus:outline-none focus:ring-1"
+          className="flex-1 rounded-lg border px-3 py-2 text-[length:var(--fs-12)] focus:outline-none focus:ring-1"
           style={{ borderColor: `${accent}40`, background: "transparent", color: "#201F1E" } as React.CSSProperties}
         />
         <button
           type="button"
           onClick={addItem}
           disabled={!newText.trim()}
-          className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-[12px] font-semibold transition-colors disabled:opacity-40"
+          className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-[length:var(--fs-12)] font-semibold transition-colors disabled:opacity-40"
           style={{ background: `${accent}18`, color: accent }}
         >
           <Plus className="size-3.5" strokeWidth={1.5} /> Προσθήκη
@@ -732,12 +732,12 @@ function SectionCard({
         <div className="size-8 rounded-lg flex items-center justify-center shrink-0" style={{ background: meta.accentBg, color: meta.accent }}>
           {meta.icon}
         </div>
-        <span className="flex-1 text-[14px] font-semibold text-[#1F2937]">{meta.label}</span>
+        <span className="flex-1 text-[length:var(--fs-14)] font-semibold text-[#1F2937]">{meta.label}</span>
 
         {state === "idle" && (
           <div className="flex items-center gap-1.5">
             <button type="button" onClick={() => onGenerate(sectionKey)}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12px] font-semibold"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[length:var(--fs-12)] font-semibold"
               style={{ background: meta.accentBg, color: meta.accent }}>
               <PlayCircle className="size-3.5" strokeWidth={1.5} /> Ανάλυση
             </button>
@@ -749,14 +749,14 @@ function SectionCard({
           </div>
         )}
         {state === "loading" && (
-          <span className="flex items-center gap-1.5 text-[12px]" style={{ color: meta.accent }}>
+          <span className="flex items-center gap-1.5 text-[length:var(--fs-12)]" style={{ color: meta.accent }}>
             <Loader2 className="size-3.5 animate-spin" /> Επεξεργασία…
           </span>
         )}
         {state === "error" && (
           <div className="flex items-center gap-1.5">
             <button type="button" onClick={() => onGenerate(sectionKey)}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12px] font-semibold"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[length:var(--fs-12)] font-semibold"
               style={{ background: "rgba(190,18,60,0.08)", color: "#BE123C" }}>
               <RefreshCw className="size-3.5" strokeWidth={1.5} /> Επανάληψη
             </button>
@@ -770,7 +770,7 @@ function SectionCard({
         {state === "done" && analysis && (
           <div className="flex items-center gap-1.5">
             <button type="button" onClick={() => onToggleInclude(sectionKey)}
-              className="flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-lg transition-colors"
+              className="flex items-center gap-1 text-[length:var(--fs-11)] font-semibold px-2.5 py-1 rounded-lg transition-colors"
               style={included
                 ? { background: "rgba(16,124,16,0.09)", color: "#0D6D12", border: "1px solid rgba(16,124,16,0.18)" }
                 : { background: "#F3F2F1", color: "#9CA3AF", border: "1px solid #E1DFDD" }}>
@@ -797,7 +797,7 @@ function SectionCard({
 
       {/* Error */}
       {state === "error" && error && (
-        <div className="mx-4 mb-3 flex items-start gap-2 px-3 py-2 rounded-lg text-[12px]"
+        <div className="mx-4 mb-3 flex items-start gap-2 px-3 py-2 rounded-lg text-[length:var(--fs-12)]"
           style={{ background: "rgba(190,18,60,0.06)", color: "#BE123C" }}>
           <AlertCircle className="size-3.5 mt-0.5 shrink-0" strokeWidth={1.5} />{error}
         </div>
@@ -918,7 +918,7 @@ function ProposalPanel({
   }
 
   if (done) return (
-    <div className="flex items-center gap-2 text-[13px]" style={{ color: "#0D6D12" }}>
+    <div className="flex items-center gap-2 text-[length:var(--fs-13)]" style={{ color: "#0D6D12" }}>
       <CheckCircle2 className="size-4 shrink-0" strokeWidth={1.5} />
       Η πρόταση δημιουργήθηκε. Ανοίξτε την από τις ενέργειες της έρευνας.
     </div>
@@ -931,7 +931,7 @@ function ProposalPanel({
           type="text"
           value={title}
           onChange={e => setTitle(e.target.value)}
-          className="flex-1 rounded-xl border px-3 py-2 text-[13px] focus:outline-none focus:ring-1"
+          className="flex-1 rounded-xl border px-3 py-2 text-[length:var(--fs-13)] focus:outline-none focus:ring-1"
           style={{ borderColor: "#C8C6C4", background: "#FAFAFA", color: "#201F1E" }}
           placeholder="Τίτλος πρότασης…"
         />
@@ -939,7 +939,7 @@ function ProposalPanel({
           type="button"
           onClick={create}
           disabled={saving || !title.trim()}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-[13px] font-semibold text-white transition-all hover:opacity-90 active:scale-[0.98] disabled:opacity-60 shrink-0"
+          className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-[length:var(--fs-13)] font-semibold text-white transition-all hover:opacity-90 active:scale-[0.98] disabled:opacity-60 shrink-0"
           style={{ background: "linear-gradient(135deg, #2b3a86 0%, #106EBE 100%)" }}
         >
           {saving
@@ -948,7 +948,7 @@ function ProposalPanel({
         </button>
       </div>
       {saving && (
-        <p className="text-[11px] leading-relaxed" style={{ color: "#6B7280" }}>
+        <p className="text-[length:var(--fs-11)] leading-relaxed" style={{ color: "#6B7280" }}>
           Συντάσσεται ολοκληρωμένη πρόταση με ενιαίο πλάνο εκτέλεσης και οικονομική εκτίμηση. Η διαδικασία διαρκεί 1-3 λεπτά.
         </p>
       )}
@@ -1181,13 +1181,13 @@ export function AiAnalysisDialog({ surveyId, surveyName, customerName, sections,
             <Sparkles className="size-4 text-white" strokeWidth={1.5} />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-[15px] font-bold text-white leading-none">Ανάλυση AI</p>
-            <p className="text-[12px] mt-0.5 truncate" style={{ color: "rgba(255,255,255,0.5)" }}>
+            <p className="text-[length:var(--fs-15)] font-bold text-white leading-none">Ανάλυση AI</p>
+            <p className="text-[length:var(--fs-12)] mt-0.5 truncate" style={{ color: "rgba(255,255,255,0.5)" }}>
               {customerName} — {surveyName}
             </p>
           </div>
           <button type="button" onClick={generateAll}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12px] font-semibold"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[length:var(--fs-12)] font-semibold"
             style={{ background: "rgba(255,255,255,0.15)", color: "#ffffff", border: "1px solid rgba(255,255,255,0.2)" }}>
             <PlayCircle className="size-3.5" strokeWidth={1.5} /> Όλες οι ενότητες
           </button>
@@ -1208,7 +1208,7 @@ export function AiAnalysisDialog({ surveyId, surveyName, customerName, sections,
             onDelete={deleteCompanySuggestion}
           />
           {savedUrl && (
-            <div className="flex items-center gap-2.5 px-4 py-3 rounded-xl text-[13px]"
+            <div className="flex items-center gap-2.5 px-4 py-3 rounded-xl text-[length:var(--fs-13)]"
               style={{ background: "rgba(16,124,16,0.08)", border: "1px solid rgba(16,124,16,0.20)", color: "#0D6D12" }}>
               <CheckCircle2 className="size-4 shrink-0" strokeWidth={1.5} />
               <span>Αποθηκεύτηκε στα αρχεία.{" "}
@@ -1243,13 +1243,13 @@ export function AiAnalysisDialog({ surveyId, surveyName, customerName, sections,
         {doneCount > 0 && (
           <div className="shrink-0 px-5 py-4 space-y-3" style={{ background: "#ffffff", borderTop: "1px solid #E1DFDD" }}>
             <div className="flex items-center justify-between">
-              <span className="text-[12px]" style={{ color: "#9CA3AF" }}>
+              <span className="text-[length:var(--fs-12)]" style={{ color: "#9CA3AF" }}>
                 {doneCount}/{activeSections.length} ενότητες αναλύθηκαν
                 {includedDone.length < doneCount && ` · ${includedDone.length} συμπεριλαμβάνονται`}
               </span>
               <div className="flex items-center gap-2">
                 <button type="button" onClick={() => setShowProposal(v => !v)}
-                  className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-[12px] font-semibold transition-colors"
+                  className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-[length:var(--fs-12)] font-semibold transition-colors"
                   style={showProposal
                     ? { background: "rgba(0,120,212,0.10)", color: "#2b3a86" }
                     : { background: "#F3F2F1", color: "#3B3A39", border: "1px solid #E1DFDD" }}>
@@ -1257,7 +1257,7 @@ export function AiAnalysisDialog({ surveyId, surveyName, customerName, sections,
                 </button>
                 <button type="button" onClick={saveDocx}
                   disabled={saving || includedDone.length === 0}
-                  className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-[12px] font-semibold text-white transition-all hover:opacity-90 disabled:opacity-60"
+                  className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-[length:var(--fs-12)] font-semibold text-white transition-all hover:opacity-90 disabled:opacity-60"
                   style={{ background: "linear-gradient(135deg, #2b3a86 0%, #106EBE 100%)" }}>
                   {saving ? <><Loader2 className="size-3.5 animate-spin" /> Αποθήκευση…</> : <><Download className="size-3.5" strokeWidth={1.5} /> Word</>}
                 </button>
@@ -1266,11 +1266,11 @@ export function AiAnalysisDialog({ surveyId, surveyName, customerName, sections,
 
             {showProposal && (
               <div className="rounded-xl p-4" style={{ background: "rgba(0,120,212,0.05)", border: "1px solid rgba(0,120,212,0.18)" }}>
-                <p className="text-[11px] font-bold uppercase tracking-[0.06em] mb-3" style={{ color: "#2b3a86" }}>
+                <p className="text-[length:var(--fs-11)] font-bold uppercase tracking-[0.06em] mb-3" style={{ color: "#2b3a86" }}>
                   Δημιουργία Πρότασης από AI Ανάλυση
                 </p>
                 {includedDone.length === 0 ? (
-                  <p className="text-[12px]" style={{ color: "#9CA3AF" }}>Αναλύστε τουλάχιστον μία ενότητα πρώτα.</p>
+                  <p className="text-[length:var(--fs-12)]" style={{ color: "#9CA3AF" }}>Αναλύστε τουλάχιστον μία ενότητα πρώτα.</p>
                 ) : (
                   <ProposalPanel
                     surveyId={surveyId}

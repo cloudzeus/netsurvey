@@ -144,11 +144,11 @@ export default async function LoginPage({
                 <Map className="size-5 text-white" />
               </div>
               <div>
-                <p className="text-[15px] font-bold text-white leading-none">
+                <p className="text-[length:var(--fs-15)] font-bold text-white leading-none">
                   Site Survey
                 </p>
                 <p
-                  className="text-[11px] font-medium leading-none mt-1"
+                  className="text-[length:var(--fs-11)] font-medium leading-none mt-1"
                   style={{ color: "rgba(255,255,255,0.5)" }}
                 >
                   Platform
@@ -159,7 +159,7 @@ export default async function LoginPage({
             {/* Headline */}
             <div className="mt-14 mb-10">
               <div
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full mb-5 text-[11px] font-semibold tracking-wide uppercase"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full mb-5 text-[length:var(--fs-11)] font-semibold tracking-wide uppercase"
                 style={{
                   background: "rgba(255,255,255,0.1)",
                   border: "1px solid rgba(255,255,255,0.15)",
@@ -170,13 +170,13 @@ export default async function LoginPage({
                 <CheckCircle2 className="size-3" />
                 Professional Edition
               </div>
-              <h2 className="text-[36px] font-extrabold text-white leading-[1.15] mb-4">
+              <h2 className="text-[length:var(--fs-36)] font-extrabold text-white leading-[1.15] mb-4">
                 Survey smarter,
                 <br />
                 <span style={{ color: "#c7d0ec" }}>deliver faster.</span>
               </h2>
               <p
-                className="text-[14px] leading-relaxed"
+                className="text-[length:var(--fs-14)] leading-relaxed"
                 style={{ color: "rgba(255,255,255,0.5)", maxWidth: "300px" }}
               >
                 The all-in-one platform for professional site survey teams. Capture, analyze, and report — all in one place.
@@ -197,7 +197,7 @@ export default async function LoginPage({
                     <Icon className="size-4" style={{ color: "#e2e7f5" }} />
                   </div>
                   <span
-                    className="text-[13px]"
+                    className="text-[length:var(--fs-13)]"
                     style={{ color: "rgba(255,255,255,0.6)" }}
                   >
                     {text}
@@ -207,7 +207,7 @@ export default async function LoginPage({
             </div>
 
             <p
-              className="text-[11px] mt-10"
+              className="text-[length:var(--fs-11)] mt-10"
               style={{ color: "rgba(255,255,255,0.2)" }}
             >
               © {new Date().getFullYear()} World Wide Associates E.E
@@ -228,7 +228,7 @@ export default async function LoginPage({
               <Map className="size-4 text-white" />
             </div>
             <div>
-              <p className="text-[15px] font-bold text-gray-900 leading-none">
+              <p className="text-[length:var(--fs-15)] font-bold text-gray-900 leading-none">
                 Site Survey Platform
               </p>
             </div>
@@ -244,12 +244,12 @@ export default async function LoginPage({
                 />
               </div>
               <h2
-                className="text-[26px] font-extrabold leading-tight"
+                className="text-[length:var(--fs-26)] font-extrabold leading-tight"
                 style={{ color: "#111827" }}
               >
                 Welcome back
               </h2>
-              <p className="text-[14px] mt-1.5" style={{ color: "#6b7280" }}>
+              <p className="text-[length:var(--fs-14)] mt-1.5" style={{ color: "#6b7280" }}>
                 Sign in to your workspace to continue
               </p>
             </div>
@@ -259,7 +259,7 @@ export default async function LoginPage({
                 className="flex items-start gap-2.5 px-4 py-3 rounded-xl mb-5"
                 style={{ background: "#fef3c7", border: "1px solid #fde68a" }}
               >
-                <div className="text-[12px]" style={{ color: "#78350f" }}>
+                <div className="text-[length:var(--fs-12)]" style={{ color: "#78350f" }}>
                   <p className="font-semibold">
                     {showNotImported ? "Δεν έχετε πρόσβαση" : "Λείπει το email"}
                   </p>
@@ -278,13 +278,13 @@ export default async function LoginPage({
               <>
                 <div className="flex items-center gap-3 my-5">
                   <div className="flex-1 h-px" style={{ background: "#e5e7eb" }} />
-                  <span className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: "#9ca3af" }}>ή</span>
+                  <span className="text-[length:var(--fs-11)] font-semibold uppercase tracking-wider" style={{ color: "#9ca3af" }}>ή</span>
                   <div className="flex-1 h-px" style={{ background: "#e5e7eb" }} />
                 </div>
                 <form action={microsoftSignInAction}>
                   <button
                     type="submit"
-                    className="w-full rounded-xl py-3 text-[14px] font-semibold transition-all hover:bg-gray-50 active:scale-[0.99] flex items-center justify-center gap-2.5"
+                    className="w-full rounded-xl py-3 text-[length:var(--fs-14)] font-semibold transition-all hover:bg-gray-50 active:scale-[0.99] flex items-center justify-center gap-2.5"
                     style={{ background: "#fff", border: "1px solid #d1d5db", color: "#374151" }}
                   >
                     <svg width="18" height="18" viewBox="0 0 23 23" aria-hidden>
@@ -299,7 +299,7 @@ export default async function LoginPage({
               </>
             )}
 
-            <p className="text-center text-[12px] mt-8" style={{ color: "#9ca3af" }}>
+            <p className="text-center text-[length:var(--fs-12)] mt-8" style={{ color: "#9ca3af" }}>
               Need access?{" "}
               <span style={{ color: "#2b3a86", fontWeight: 600 }}>
                 Contact your administrator

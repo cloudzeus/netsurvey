@@ -177,7 +177,7 @@ function RichEditor({
       <div className="relative">
         {isEmpty && placeholder && (
           <span
-            className="absolute top-2.5 left-3 text-[12px] pointer-events-none select-none"
+            className="absolute top-2.5 left-3 text-[length:var(--fs-12)] pointer-events-none select-none"
             style={{ color: "var(--muted-foreground)", opacity: 0.5 }}
           >
             {placeholder}
@@ -196,7 +196,7 @@ function RichEditor({
             }
           }}
           className={cn(
-            "px-3 py-2.5 text-[13px] outline-none leading-relaxed bg-[var(--background)]",
+            "px-3 py-2.5 text-[length:var(--fs-13)] outline-none leading-relaxed bg-[var(--background)]",
             "[&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5",
             "[&_b]:font-bold [&_strong]:font-bold [&_i]:italic [&_em]:italic [&_u]:underline",
           )}
@@ -241,7 +241,7 @@ function AssigneeSelector({
         type="button"
         onClick={() => setOpen(o => !o)}
         className={cn(
-          "w-full flex items-center gap-2 rounded-xl border px-3 py-2 text-[12px] transition-colors",
+          "w-full flex items-center gap-2 rounded-xl border px-3 py-2 text-[length:var(--fs-12)] transition-colors",
           "border-[var(--input)] bg-[var(--background)] hover:bg-[var(--muted)]/40 text-left",
           open && "ring-1 ring-[var(--ring)]",
         )}
@@ -253,7 +253,7 @@ function AssigneeSelector({
             {selectedUsers.map(u => (
               <span
                 key={u.id}
-                className="inline-flex items-center gap-1 rounded-full bg-indigo-950/70 border border-indigo-800/50 text-indigo-300 px-2 py-0.5 text-[11px] font-medium"
+                className="inline-flex items-center gap-1 rounded-full bg-indigo-950/70 border border-indigo-800/50 text-indigo-300 px-2 py-0.5 text-[length:var(--fs-11)] font-medium"
               >
                 <User className="size-2.5" />
                 {u.name ?? u.email}
@@ -273,7 +273,7 @@ function AssigneeSelector({
                 key={u.id}
                 type="button"
                 onClick={() => toggle(u.id)}
-                className="w-full flex items-center gap-2.5 px-3 py-2 text-[12px] hover:bg-[var(--muted)] transition-colors text-left"
+                className="w-full flex items-center gap-2.5 px-3 py-2 text-[length:var(--fs-12)] hover:bg-[var(--muted)] transition-colors text-left"
               >
                 <div className={cn(
                   "size-4 rounded border flex items-center justify-center shrink-0 transition-colors",
@@ -282,12 +282,12 @@ function AssigneeSelector({
                   {checked && <Check className="size-2.5 text-white" />}
                 </div>
                 <span style={{ color: "var(--foreground)" }}>{u.name ?? u.email}</span>
-                <span className="text-[10px] ml-auto" style={{ color: "var(--muted-foreground)" }}>{u.email}</span>
+                <span className="text-[length:var(--fs-10)] ml-auto" style={{ color: "var(--muted-foreground)" }}>{u.email}</span>
               </button>
             )
           })}
           {users.length === 0 && (
-            <p className="px-3 py-2.5 text-[12px]" style={{ color: "var(--muted-foreground)" }}>No users found</p>
+            <p className="px-3 py-2.5 text-[length:var(--fs-12)]" style={{ color: "var(--muted-foreground)" }}>No users found</p>
           )}
         </div>
       )}
@@ -557,17 +557,17 @@ export function SurveyProposalModal({ open, onClose, survey, users }: Props) {
               <div className="min-w-0">
                 <div className="flex items-center gap-2 mb-0.5">
                   <FileText className="size-4 text-indigo-400 shrink-0" />
-                  <h2 className="text-[15px] font-bold truncate" style={{ color: "var(--foreground)" }}>
+                  <h2 className="text-[length:var(--fs-15)] font-bold truncate" style={{ color: "var(--foreground)" }}>
                     {existingId ? "Edit Proposal" : "New Proposal"}
                   </h2>
                   {existingId && (
-                    <span className={cn("inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold", currentStatus.style)}>
+                    <span className={cn("inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[length:var(--fs-10)] font-semibold", currentStatus.style)}>
                       {currentStatus.icon}
                       {currentStatus.label}
                     </span>
                   )}
                 </div>
-                <div className="flex items-center gap-3 text-[11px]" style={{ color: "var(--muted-foreground)" }}>
+                <div className="flex items-center gap-3 text-[length:var(--fs-11)]" style={{ color: "var(--muted-foreground)" }}>
                   <span className="flex items-center gap-1">
                     <Building2 className="size-3" />
                     {survey.customer.name ?? `#${survey.customer.id}`}
@@ -588,7 +588,7 @@ export function SurveyProposalModal({ open, onClose, survey, users }: Props) {
             {/* ── Body ── */}
             <div className="flex-1 overflow-y-auto">
               {loadingData ? (
-                <div className="flex items-center justify-center gap-2 h-40 text-[13px]" style={{ color: "var(--muted-foreground)" }}>
+                <div className="flex items-center justify-center gap-2 h-40 text-[length:var(--fs-13)]" style={{ color: "var(--muted-foreground)" }}>
                   <Loader2 className="size-4 animate-spin" /> Loading…
                 </div>
               ) : (
@@ -599,7 +599,7 @@ export function SurveyProposalModal({ open, onClose, survey, users }: Props) {
 
                     {/* Title */}
                     <div className="sm:col-span-2 space-y-1.5">
-                      <label className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>
+                      <label className="text-[length:var(--fs-11)] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>
                         Proposal Title
                       </label>
                       <input
@@ -608,20 +608,20 @@ export function SurveyProposalModal({ open, onClose, survey, users }: Props) {
                         onChange={e => setTitle(e.target.value)}
                         placeholder="Enter proposal title…"
                         required
-                        className="w-full rounded-xl border border-[var(--input)] bg-[var(--background)] px-3 py-2 text-[13px] outline-none focus:ring-1 focus:ring-[var(--ring)] transition"
+                        className="w-full rounded-xl border border-[var(--input)] bg-[var(--background)] px-3 py-2 text-[length:var(--fs-13)] outline-none focus:ring-1 focus:ring-[var(--ring)] transition"
                         style={{ color: "var(--foreground)" }}
                       />
                     </div>
 
                     {/* Status */}
                     <div className="space-y-1.5">
-                      <label className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>
+                      <label className="text-[length:var(--fs-11)] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>
                         Status
                       </label>
                       <select
                         value={status}
                         onChange={e => setStatus(e.target.value)}
-                        className="w-full rounded-xl border border-[var(--input)] bg-[var(--background)] px-3 py-2 text-[13px] outline-none focus:ring-1 focus:ring-[var(--ring)] transition"
+                        className="w-full rounded-xl border border-[var(--input)] bg-[var(--background)] px-3 py-2 text-[length:var(--fs-13)] outline-none focus:ring-1 focus:ring-[var(--ring)] transition"
                         style={{ color: "var(--foreground)" }}
                       >
                         {PROPOSAL_STATUSES.map(s => (
@@ -632,7 +632,7 @@ export function SurveyProposalModal({ open, onClose, survey, users }: Props) {
 
                     {/* Assignees */}
                     <div className="space-y-1.5">
-                      <label className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>
+                      <label className="text-[length:var(--fs-11)] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>
                         Assignees
                       </label>
                       <AssigneeSelector users={users} selected={assigneeIds} onChange={setAssigneeIds} />
@@ -642,14 +642,14 @@ export function SurveyProposalModal({ open, onClose, survey, users }: Props) {
                   {/* ── Description ── */}
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between">
-                      <label className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>
+                      <label className="text-[length:var(--fs-11)] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>
                         Proposal Description
                       </label>
                       <button
                         type="button"
                         onClick={generateDescription}
                         disabled={generatingDesc}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-violet-800/50 bg-violet-950/70 px-2.5 py-1 text-[11px] font-semibold text-violet-300 hover:bg-violet-900/80 transition-colors disabled:opacity-50 disabled:pointer-events-none"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-violet-800/50 bg-violet-950/70 px-2.5 py-1 text-[length:var(--fs-11)] font-semibold text-violet-300 hover:bg-violet-900/80 transition-colors disabled:opacity-50 disabled:pointer-events-none"
                       >
                         {generatingDesc
                           ? <Loader2 className="size-3 animate-spin" />
@@ -670,7 +670,7 @@ export function SurveyProposalModal({ open, onClose, survey, users }: Props) {
                     <div className="space-y-5">
                       <div className="flex items-center gap-2">
                         <div className="h-px flex-1 bg-[var(--border)]" />
-                        <span className="text-[10px] font-black uppercase tracking-widest px-2" style={{ color: "var(--muted-foreground)" }}>
+                        <span className="text-[length:var(--fs-10)] font-black uppercase tracking-widest px-2" style={{ color: "var(--muted-foreground)" }}>
                           Requirement Responses ({requirements.length})
                         </span>
                         <div className="h-px flex-1 bg-[var(--border)]" />
@@ -685,10 +685,10 @@ export function SurveyProposalModal({ open, onClose, survey, users }: Props) {
                               <div className={cn("size-5 rounded-md border flex items-center justify-center shrink-0", meta.iconBg)}>
                                 {meta.icon}
                               </div>
-                              <span className="text-[10px] font-black uppercase tracking-widest" style={{ color: "var(--muted-foreground)" }}>
+                              <span className="text-[length:var(--fs-10)] font-black uppercase tracking-widest" style={{ color: "var(--muted-foreground)" }}>
                                 {SECTION_LABELS[sec]}
                               </span>
-                              <span className={cn("ml-1 px-1.5 py-0.5 rounded-full text-[9px] font-bold border tabular-nums", meta.badge)}>
+                              <span className={cn("ml-1 px-1.5 py-0.5 rounded-full text-[length:var(--fs-9)] font-bold border tabular-nums", meta.badge)}>
                                 {grouped[sec].length}
                               </span>
                             </div>
@@ -705,15 +705,15 @@ export function SurveyProposalModal({ open, onClose, survey, users }: Props) {
                                 >
                                   {/* Requirement info */}
                                   <div className="flex items-start gap-2.5">
-                                    <span className={cn("size-5 rounded-full border flex items-center justify-center shrink-0 text-[9px] font-black tabular-nums mt-0.5", meta.badge)}>
+                                    <span className={cn("size-5 rounded-full border flex items-center justify-center shrink-0 text-[length:var(--fs-9)] font-black tabular-nums mt-0.5", meta.badge)}>
                                       {idx + 1}
                                     </span>
                                     <div className="min-w-0 flex-1">
-                                      <p className="text-[13px] font-semibold leading-snug" style={{ color: "var(--foreground)" }}>
+                                      <p className="text-[length:var(--fs-13)] font-semibold leading-snug" style={{ color: "var(--foreground)" }}>
                                         {req.title}
                                       </p>
                                       {req.description && (
-                                        <p className="text-[11px] mt-0.5 leading-relaxed" style={{ color: "var(--muted-foreground)" }}>
+                                        <p className="text-[length:var(--fs-11)] mt-0.5 leading-relaxed" style={{ color: "var(--muted-foreground)" }}>
                                           {req.description}
                                         </p>
                                       )}
@@ -723,14 +723,14 @@ export function SurveyProposalModal({ open, onClose, survey, users }: Props) {
                                   {/* Response field */}
                                   <div className="space-y-1.5">
                                     <div className="flex items-center justify-between">
-                                      <label className="text-[10px] font-semibold uppercase tracking-wider flex items-center gap-1" style={{ color: "var(--muted-foreground)" }}>
+                                      <label className="text-[length:var(--fs-10)] font-semibold uppercase tracking-wider flex items-center gap-1" style={{ color: "var(--muted-foreground)" }}>
                                         <Plus className="size-3" /> Our Response
                                       </label>
                                       <button
                                         type="button"
                                         onClick={() => generateResponse(req)}
                                         disabled={generatingReqId === req.id || generatingDesc}
-                                        className="inline-flex items-center gap-1 rounded-lg border border-violet-800/50 bg-violet-950/70 px-2 py-0.5 text-[10px] font-semibold text-violet-300 hover:bg-violet-900/80 transition-colors disabled:opacity-50 disabled:pointer-events-none"
+                                        className="inline-flex items-center gap-1 rounded-lg border border-violet-800/50 bg-violet-950/70 px-2 py-0.5 text-[length:var(--fs-10)] font-semibold text-violet-300 hover:bg-violet-900/80 transition-colors disabled:opacity-50 disabled:pointer-events-none"
                                       >
                                         {generatingReqId === req.id
                                           ? <Loader2 className="size-2.5 animate-spin" />
@@ -760,10 +760,10 @@ export function SurveyProposalModal({ open, onClose, survey, users }: Props) {
                       <div className="size-9 rounded-xl bg-zinc-500/10 border border-zinc-500/20 flex items-center justify-center" style={{ color: "var(--muted-foreground)" }}>
                         <ClipboardList className="size-4.5" />
                       </div>
-                      <p className="text-[12px] font-medium" style={{ color: "var(--muted-foreground)" }}>
+                      <p className="text-[length:var(--fs-12)] font-medium" style={{ color: "var(--muted-foreground)" }}>
                         No client requirements found for this survey
                       </p>
-                      <p className="text-[11px]" style={{ color: "var(--muted-foreground)", opacity: 0.6 }}>
+                      <p className="text-[length:var(--fs-11)]" style={{ color: "var(--muted-foreground)", opacity: 0.6 }}>
                         Add requirements from the Requirements tab first
                       </p>
                     </div>
@@ -774,9 +774,9 @@ export function SurveyProposalModal({ open, onClose, survey, users }: Props) {
                     <div className="rounded-xl border border-violet-800/40 bg-violet-950/30 p-4 space-y-3">
                       <div className="flex items-center gap-2">
                         <Code2 className="size-4 text-violet-400" />
-                        <span className="text-[12px] font-bold text-violet-300">Cursor / Claude Code Project Files</span>
+                        <span className="text-[length:var(--fs-12)] font-bold text-violet-300">Cursor / Claude Code Project Files</span>
                       </div>
-                      <p className="text-[11px] text-violet-300/70">
+                      <p className="text-[length:var(--fs-11)] text-violet-300/70">
                         Place these files in the project root before starting development.
                       </p>
                       <div className="space-y-2">
@@ -790,8 +790,8 @@ export function SurveyProposalModal({ open, onClose, survey, users }: Props) {
                           >
                             <Code2 className="size-3.5 shrink-0 text-violet-400" />
                             <div className="flex-1 min-w-0">
-                              <p className="text-[12px] font-semibold text-violet-200">{f.name}</p>
-                              <p className="text-[10px] text-violet-400/70 truncate">{f.description}</p>
+                              <p className="text-[length:var(--fs-12)] font-semibold text-violet-200">{f.name}</p>
+                              <p className="text-[length:var(--fs-10)] text-violet-400/70 truncate">{f.description}</p>
                             </div>
                             <ExternalLink className="size-3 shrink-0 text-violet-500" />
                           </a>
@@ -801,7 +801,7 @@ export function SurveyProposalModal({ open, onClose, survey, users }: Props) {
                   )}
 
                   {error && (
-                    <p className="text-[12px] text-rose-400 bg-rose-500/10 border border-rose-500/20 rounded-xl px-3 py-2">
+                    <p className="text-[length:var(--fs-12)] text-rose-400 bg-rose-500/10 border border-rose-500/20 rounded-xl px-3 py-2">
                       {error}
                     </p>
                   )}
@@ -817,7 +817,7 @@ export function SurveyProposalModal({ open, onClose, survey, users }: Props) {
                     type="button"
                     onClick={handleDelete}
                     disabled={deleting}
-                    className="inline-flex items-center gap-2 rounded-xl border border-[var(--destructive)]/30 px-3.5 py-2 text-[12px] font-semibold text-[var(--destructive)] hover:bg-[var(--destructive)]/8 transition-colors disabled:opacity-50 disabled:pointer-events-none"
+                    className="inline-flex items-center gap-2 rounded-xl border border-[var(--destructive)]/30 px-3.5 py-2 text-[length:var(--fs-12)] font-semibold text-[var(--destructive)] hover:bg-[var(--destructive)]/8 transition-colors disabled:opacity-50 disabled:pointer-events-none"
                   >
                     {deleting ? <Loader2 className="size-3.5 animate-spin" /> : <Trash2 className="size-3.5" />}
                     Delete
@@ -830,7 +830,7 @@ export function SurveyProposalModal({ open, onClose, survey, users }: Props) {
                     type="button"
                     onClick={handleExport}
                     disabled={exporting}
-                    className="inline-flex items-center gap-2 rounded-xl border border-emerald-800/50 bg-emerald-950/70 px-3.5 py-2 text-[12px] font-semibold text-emerald-300 hover:bg-emerald-900/80 transition-colors disabled:opacity-50 disabled:pointer-events-none"
+                    className="inline-flex items-center gap-2 rounded-xl border border-emerald-800/50 bg-emerald-950/70 px-3.5 py-2 text-[length:var(--fs-12)] font-semibold text-emerald-300 hover:bg-emerald-900/80 transition-colors disabled:opacity-50 disabled:pointer-events-none"
                   >
                     {exporting ? <Loader2 className="size-3.5 animate-spin" /> : <Download className="size-3.5" />}
                     {exporting ? "Exporting…" : "Download Word"}
@@ -842,7 +842,7 @@ export function SurveyProposalModal({ open, onClose, survey, users }: Props) {
                     onClick={handleCursorExport}
                     disabled={cursorExporting}
                     title="Generate CLAUDE.md, SPECIFICATIONS.md and PROJECT_PLAN.md for AI-assisted development"
-                    className="inline-flex items-center gap-2 rounded-xl border border-violet-800/50 bg-violet-950/70 px-3.5 py-2 text-[12px] font-semibold text-violet-300 hover:bg-violet-900/80 transition-colors disabled:opacity-50 disabled:pointer-events-none"
+                    className="inline-flex items-center gap-2 rounded-xl border border-violet-800/50 bg-violet-950/70 px-3.5 py-2 text-[length:var(--fs-12)] font-semibold text-violet-300 hover:bg-violet-900/80 transition-colors disabled:opacity-50 disabled:pointer-events-none"
                   >
                     {cursorExporting ? <Loader2 className="size-3.5 animate-spin" /> : <Code2 className="size-3.5" />}
                     {cursorExporting ? "Generating…" : "Cursor Files"}
@@ -851,7 +851,7 @@ export function SurveyProposalModal({ open, onClose, survey, users }: Props) {
                 <button
                   type="button"
                   onClick={onClose}
-                  className="rounded-xl border border-[var(--input)] bg-[var(--background)] px-4 py-2 text-[12px] font-semibold transition-colors hover:bg-[var(--muted)]"
+                  className="rounded-xl border border-[var(--input)] bg-[var(--background)] px-4 py-2 text-[length:var(--fs-12)] font-semibold transition-colors hover:bg-[var(--muted)]"
                   style={{ color: "var(--foreground)" }}
                 >
                   Cancel
@@ -859,7 +859,7 @@ export function SurveyProposalModal({ open, onClose, survey, users }: Props) {
                 <button
                   type="submit"
                   disabled={saving || loadingData}
-                  className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 px-4 py-2 text-[12px] font-semibold text-white transition-colors disabled:opacity-50 disabled:pointer-events-none"
+                  className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 px-4 py-2 text-[length:var(--fs-12)] font-semibold text-white transition-colors disabled:opacity-50 disabled:pointer-events-none"
                 >
                   {saving ? <Loader2 className="size-3.5 animate-spin" /> : <Save className="size-3.5" />}
                   {existingId ? "Save Changes" : "Create Proposal"}

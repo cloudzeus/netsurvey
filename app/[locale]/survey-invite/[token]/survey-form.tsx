@@ -34,7 +34,7 @@ function TextInput({ value, onChange }: { value: string; onChange: (v: string) =
       onChange={e => onChange(e.target.value)}
       rows={3}
       placeholder="Type your answer here…"
-      className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-[14px] text-white placeholder-white/30 resize-none focus:outline-none focus:ring-2 focus:ring-red-500/50 focus:border-red-500/40 transition-all"
+      className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-[length:var(--fs-14)] text-white placeholder-white/30 resize-none focus:outline-none focus:ring-2 focus:ring-red-500/50 focus:border-red-500/40 transition-all"
     />
   )
 }
@@ -46,7 +46,7 @@ function NumberInput({ value, onChange }: { value: string; onChange: (v: string)
       value={value}
       onChange={e => onChange(e.target.value)}
       placeholder="0"
-      className="w-40 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-[14px] text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-red-500/50 focus:border-red-500/40 transition-all"
+      className="w-40 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-[length:var(--fs-14)] text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-red-500/50 focus:border-red-500/40 transition-all"
     />
   )
 }
@@ -62,7 +62,7 @@ function BooleanInput({ value, onChange }: { value: string; onChange: (v: string
             type="button"
             onClick={() => onChange(opt === "Yes" ? "true" : "false")}
             className={cn(
-              "px-8 py-2.5 rounded-xl border text-[14px] font-semibold transition-all",
+              "px-8 py-2.5 rounded-xl border text-[length:var(--fs-14)] font-semibold transition-all",
               isActive
                 ? "bg-red-600 border-red-600 text-white shadow-lg shadow-red-900/40"
                 : "border-white/10 bg-white/5 text-white/60 hover:bg-white/10 hover:text-white",
@@ -76,7 +76,7 @@ function BooleanInput({ value, onChange }: { value: string; onChange: (v: string
         <button
           type="button"
           onClick={() => onChange("")}
-          className="px-4 py-2.5 rounded-xl border border-dashed border-white/10 text-[13px] text-white/30 hover:text-white/50 transition-colors"
+          className="px-4 py-2.5 rounded-xl border border-dashed border-white/10 text-[length:var(--fs-13)] text-white/30 hover:text-white/50 transition-colors"
         >
           Clear
         </button>
@@ -101,7 +101,7 @@ function DropdownInput({
         type="button"
         onClick={() => setOpen(v => !v)}
         className={cn(
-          "w-full flex items-center justify-between rounded-xl border px-4 py-3 text-[14px] text-left transition-all",
+          "w-full flex items-center justify-between rounded-xl border px-4 py-3 text-[length:var(--fs-14)] text-left transition-all",
           open
             ? "border-red-500/40 bg-white/8 ring-2 ring-red-500/20"
             : "border-white/10 bg-white/5 hover:bg-white/8",
@@ -119,7 +119,7 @@ function DropdownInput({
             <button
               type="button"
               onClick={() => { onChange(""); setOpen(false) }}
-              className="w-full text-left px-4 py-2.5 text-[13px] text-white/30 hover:bg-white/5 transition-colors"
+              className="w-full text-left px-4 py-2.5 text-[length:var(--fs-13)] text-white/30 hover:bg-white/5 transition-colors"
             >
               — None —
             </button>
@@ -129,7 +129,7 @@ function DropdownInput({
                 type="button"
                 onClick={() => { onChange(String(o.id)); setOpen(false) }}
                 className={cn(
-                  "w-full text-left px-4 py-2.5 text-[14px] transition-colors flex items-center justify-between",
+                  "w-full text-left px-4 py-2.5 text-[length:var(--fs-14)] transition-colors flex items-center justify-between",
                   String(o.id) === value
                     ? "bg-red-600/20 text-red-300"
                     : "text-white/80 hover:bg-white/5",
@@ -179,7 +179,7 @@ function MultiSelectInput({
             type="button"
             onClick={() => toggle(id)}
             className={cn(
-              "inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-[13px] font-medium transition-all",
+              "inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-[length:var(--fs-13)] font-medium transition-all",
               isOn
                 ? "bg-red-600/20 border-red-500/40 text-red-300 shadow-sm"
                 : "border-white/10 bg-white/5 text-white/60 hover:bg-white/10 hover:text-white",
@@ -219,7 +219,7 @@ function DeviceListInput({ value, onChange }: { value: string; onChange: (v: str
       onChange={e => onChange(e.target.value)}
       rows={4}
       placeholder={"List your devices, one per line\ne.g. Cisco — ASR1000 | SN123456 | Server Room"}
-      className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-[14px] text-white placeholder-white/30 resize-none focus:outline-none focus:ring-2 focus:ring-red-500/50 focus:border-red-500/40 transition-all font-mono text-[13px]"
+      className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-[length:var(--fs-14)] text-white placeholder-white/30 resize-none focus:outline-none focus:ring-2 focus:ring-red-500/50 focus:border-red-500/40 transition-all font-mono text-[length:var(--fs-13)]"
     />
   )
 }
@@ -283,11 +283,11 @@ export function SurveyForm({ token, surveyName, customerName, sectionLabel, ques
           <Check className="size-10 text-emerald-400" strokeWidth={2.5} />
         </div>
         <h2 className="text-2xl font-bold text-white mb-3">Thank you!</h2>
-        <p className="text-white/60 text-[15px] max-w-sm leading-relaxed">
+        <p className="text-white/60 text-[length:var(--fs-15)] max-w-sm leading-relaxed">
           Your answers for the <strong className="text-white">{sectionLabel}</strong> questionnaire
           have been submitted. Our team will be in touch shortly.
         </p>
-        <p className="mt-6 text-white/30 text-[13px]">You can now close this page.</p>
+        <p className="mt-6 text-white/30 text-[length:var(--fs-13)]">You can now close this page.</p>
       </div>
     )
   }
@@ -299,9 +299,9 @@ export function SurveyForm({ token, surveyName, customerName, sectionLabel, ques
       {questions.length > 0 && (
         <div className="mb-8">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-[11px] font-bold uppercase tracking-widest text-white/30">Progress</span>
+            <span className="text-[length:var(--fs-11)] font-bold uppercase tracking-widest text-white/30">Progress</span>
             <span className={cn(
-              "text-[12px] font-bold tabular-nums transition-colors",
+              "text-[length:var(--fs-12)] font-bold tabular-nums transition-colors",
               pct === 100 ? "text-emerald-400" : "text-white/50",
             )}>
               {answeredCount}/{questions.length} answered
@@ -347,10 +347,10 @@ export function SurveyForm({ token, surveyName, customerName, sectionLabel, ques
                 )}>
                   {isAnswered
                     ? <Check className="size-3" strokeWidth={3} />
-                    : <span className="text-[10px] font-black leading-none">{idx + 1}</span>
+                    : <span className="text-[length:var(--fs-10)] font-black leading-none">{idx + 1}</span>
                   }
                 </div>
-                <p className="text-[15px] font-semibold text-white leading-snug">{q.label}</p>
+                <p className="text-[length:var(--fs-15)] font-semibold text-white leading-snug">{q.label}</p>
               </div>
 
               {/* Input */}
@@ -391,7 +391,7 @@ export function SurveyForm({ token, surveyName, customerName, sectionLabel, ques
       {error && (
         <div className="mt-6 flex items-start gap-3 rounded-xl border border-red-500/30 bg-red-500/8 px-4 py-3">
           <AlertCircle className="size-4 text-red-400 shrink-0 mt-0.5" />
-          <p className="text-[13px] text-red-400">{error}</p>
+          <p className="text-[length:var(--fs-13)] text-red-400">{error}</p>
         </div>
       )}
 
@@ -401,7 +401,7 @@ export function SurveyForm({ token, surveyName, customerName, sectionLabel, ques
           type="submit"
           disabled={submitting || answeredCount === 0}
           className={cn(
-            "w-full flex items-center justify-center gap-2 rounded-2xl px-8 py-4 text-[15px] font-bold transition-all",
+            "w-full flex items-center justify-center gap-2 rounded-2xl px-8 py-4 text-[length:var(--fs-15)] font-bold transition-all",
             submitting || answeredCount === 0
               ? "bg-white/5 border border-white/10 text-white/30 cursor-not-allowed"
               : "bg-red-600 hover:bg-red-500 text-white shadow-xl shadow-red-900/40 active:scale-[0.99]",
@@ -413,7 +413,7 @@ export function SurveyForm({ token, surveyName, customerName, sectionLabel, ques
           }
         </button>
         {answeredCount === 0 && (
-          <p className="text-center text-[12px] text-white/25 mt-2">Answer at least one question to submit</p>
+          <p className="text-center text-[length:var(--fs-12)] text-white/25 mt-2">Answer at least one question to submit</p>
         )}
       </div>
     </form>

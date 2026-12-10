@@ -14,10 +14,10 @@ export function UsersHeader({ count, microsoftEnabled }: { count: number; micros
     <>
       <div className="flex items-center justify-between gap-3">
         <div>
-          <h1 className="text-[22px] font-bold tracking-tight" style={{ color: "var(--foreground)" }}>
+          <h1 className="text-[length:var(--fs-22)] font-bold tracking-tight" style={{ color: "var(--foreground)" }}>
             Χρήστες
           </h1>
-          <p className="text-[12px] mt-0.5" style={{ color: "var(--foreground-muted)" }}>
+          <p className="text-[length:var(--fs-12)] mt-0.5" style={{ color: "var(--foreground-muted)" }}>
             {count} χρήστ{count === 1 ? "ης" : "ες"} · διαχείριση λογαριασμών και ρόλων
           </p>
         </div>

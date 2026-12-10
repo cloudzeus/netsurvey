@@ -49,7 +49,7 @@ const STATUS_LABEL: Record<string, string> = {
 
 function StatusBadge({ status }: { status: string }) {
   return (
-    <span className={cn("inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium", STATUS_STYLE[status] ?? "bg-zinc-500/15 text-zinc-400 border border-zinc-500/25")}>
+    <span className={cn("inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[length:var(--fs-11)] font-medium", STATUS_STYLE[status] ?? "bg-zinc-500/15 text-zinc-400 border border-zinc-500/25")}>
       {status === "PENDING" && <RefreshCw className="size-2.5 animate-spin" />}
       {STATUS_LABEL[status] ?? status}
     </span>
@@ -126,7 +126,7 @@ export function BackupsClient({ initialBackups }: { initialBackups: BackupRow[] 
     <div className="space-y-4">
       {/* Toolbar */}
       <div className="flex items-center justify-between">
-        <p className="text-[13px]" style={{ color: "var(--muted-foreground)" }}>
+        <p className="text-[length:var(--fs-13)]" style={{ color: "var(--muted-foreground)" }}>
           {backups.length} backup{backups.length !== 1 ? "s" : ""} stored on Bunny CDN
         </p>
         <div className="flex items-center gap-2">
@@ -143,13 +143,13 @@ export function BackupsClient({ initialBackups }: { initialBackups: BackupRow[] 
 
       {/* Table */}
       <div className="rounded-lg border overflow-hidden" style={{ borderColor: "var(--border)" }}>
-        <table className="w-full text-[13px]">
+        <table className="w-full text-[length:var(--fs-13)]">
           <thead>
             <tr style={{ borderBottom: "1px solid var(--border)", background: "var(--muted)" }}>
               {["Filename", "Size", "Status", "Created", "Last Restored", ""].map((h) => (
                 <th
                   key={h}
-                  className={cn("px-3 py-2.5 text-left text-[11px] font-semibold uppercase tracking-wide", h === "" && "text-right")}
+                  className={cn("px-3 py-2.5 text-left text-[length:var(--fs-11)] font-semibold uppercase tracking-wide", h === "" && "text-right")}
                   style={{ color: "var(--muted-foreground)" }}
                 >
                   {h}
@@ -160,7 +160,7 @@ export function BackupsClient({ initialBackups }: { initialBackups: BackupRow[] 
           <tbody>
             {backups.length === 0 && (
               <tr>
-                <td colSpan={6} className="text-center py-12 text-[13px]" style={{ color: "var(--muted-foreground)" }}>
+                <td colSpan={6} className="text-center py-12 text-[length:var(--fs-13)]" style={{ color: "var(--muted-foreground)" }}>
                   No backups yet. Click &quot;Create Backup&quot; to get started.
                 </td>
               </tr>
@@ -173,7 +173,7 @@ export function BackupsClient({ initialBackups }: { initialBackups: BackupRow[] 
                   background: "var(--background)",
                 }}
               >
-                <td className="px-3 py-3 font-mono text-[11px]" style={{ color: "var(--foreground)" }}>
+                <td className="px-3 py-3 font-mono text-[length:var(--fs-11)]" style={{ color: "var(--foreground)" }}>
                   {b.filename}
                 </td>
                 <td className="px-3 py-3" style={{ color: "var(--muted-foreground)" }}>
@@ -182,7 +182,7 @@ export function BackupsClient({ initialBackups }: { initialBackups: BackupRow[] 
                 <td className="px-3 py-3">
                   <StatusBadge status={b.status} />
                   {b.status === "FAILED" && b.notes && (
-                    <p className="text-[11px] mt-0.5 truncate max-w-[200px]" style={{ color: "var(--destructive)" }} title={b.notes}>
+                    <p className="text-[length:var(--fs-11)] mt-0.5 truncate max-w-[200px]" style={{ color: "var(--destructive)" }} title={b.notes}>
                       {b.notes}
                     </p>
                   )}
@@ -252,16 +252,16 @@ export function BackupsClient({ initialBackups }: { initialBackups: BackupRow[] 
             style={{ background: "var(--card)", border: "1px solid var(--border)" }}
           >
             <div className="flex items-start justify-between mb-4">
-              <Dialog.Title className="text-[15px] font-semibold" style={{ color: "var(--foreground)" }}>
+              <Dialog.Title className="text-[length:var(--fs-15)] font-semibold" style={{ color: "var(--foreground)" }}>
                 Restore this backup?
               </Dialog.Title>
               <Dialog.Close className="btn btn-ghost btn-icon-sm -mt-1 -mr-1">
                 <X className="size-3.5" />
               </Dialog.Close>
             </div>
-            <Dialog.Description className="text-[13px] mb-6" style={{ color: "var(--muted-foreground)" }}>
+            <Dialog.Description className="text-[length:var(--fs-13)] mb-6" style={{ color: "var(--muted-foreground)" }}>
               This will overwrite the current database with{" "}
-              <span className="font-mono text-[11px]" style={{ color: "var(--foreground)" }}>
+              <span className="font-mono text-[length:var(--fs-11)]" style={{ color: "var(--foreground)" }}>
                 {confirmBackup?.filename}
               </span>{" "}
               from {confirmBackup ? formatDate(confirmBackup.createdAt) : ""}. This action cannot be undone.

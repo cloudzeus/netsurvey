@@ -29,7 +29,7 @@ const AddressMap = dynamic(
 function MapPlaceholder({ label }: { label: string }) {
   return (
     <div className="w-full h-full flex items-center justify-center rounded-2xl" style={{ background: "var(--muted)" }}>
-      <span className="text-[12px]" style={{ color: "var(--muted-foreground)" }}>{label}</span>
+      <span className="text-[length:var(--fs-12)]" style={{ color: "var(--muted-foreground)" }}>{label}</span>
     </div>
   )
 }
@@ -38,10 +38,10 @@ function InfoRow({ label, value }: { label: string; value: string | null | undef
   if (!value) return null
   return (
     <div className="flex gap-3 py-2.5" style={{ borderBottom: "1px solid var(--border)" }}>
-      <span className="text-[11px] w-40 shrink-0 font-medium pt-px" style={{ color: "var(--muted-foreground)" }}>
+      <span className="text-[length:var(--fs-11)] w-40 shrink-0 font-medium pt-px" style={{ color: "var(--muted-foreground)" }}>
         {label}
       </span>
-      <span className="text-[13px] font-medium flex-1" style={{ color: "var(--foreground)" }}>
+      <span className="text-[length:var(--fs-13)] font-medium flex-1" style={{ color: "var(--foreground)" }}>
         {value}
       </span>
     </div>
@@ -51,7 +51,7 @@ function InfoRow({ label, value }: { label: string; value: string | null | undef
 function StatusPill({ active }: { active: boolean }) {
   return (
     <span className={cn(
-      "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold border shrink-0",
+      "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[length:var(--fs-11)] font-semibold border shrink-0",
       active
         ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
         : "bg-red-500/10 text-red-400 border-red-500/20"
@@ -66,13 +66,13 @@ function GemiRow({ icon, label, value, link }: { icon: React.ReactNode; label: s
   return (
     <div className="flex items-start gap-2 py-1">
       <span className="mt-0.5 text-[var(--muted-foreground)]">{icon}</span>
-      <span className="text-[10px] font-medium w-28 shrink-0 pt-px" style={{ color: "var(--muted-foreground)" }}>{label}</span>
+      <span className="text-[length:var(--fs-10)] font-medium w-28 shrink-0 pt-px" style={{ color: "var(--muted-foreground)" }}>{label}</span>
       {link ? (
-        <a href={link} target="_blank" rel="noopener noreferrer" className="text-[12px] flex-1 text-indigo-400 hover:text-indigo-300 underline underline-offset-2 break-all">
+        <a href={link} target="_blank" rel="noopener noreferrer" className="text-[length:var(--fs-12)] flex-1 text-indigo-400 hover:text-indigo-300 underline underline-offset-2 break-all">
           {value}
         </a>
       ) : (
-        <span className="text-[12px] font-medium flex-1 break-words" style={{ color: "var(--foreground)" }}>{value}</span>
+        <span className="text-[length:var(--fs-12)] font-medium flex-1 break-words" style={{ color: "var(--foreground)" }}>{value}</span>
       )}
     </div>
   )
@@ -82,7 +82,7 @@ function KadBadge({ kind }: { kind: string }) {
   const primary = kind === "1"
   return (
     <span className={cn(
-      "inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold border shrink-0",
+      "inline-flex items-center rounded-full px-2 py-0.5 text-[length:var(--fs-10)] font-bold border shrink-0",
       primary
         ? "bg-indigo-500/10 text-indigo-400 border-indigo-500/20"
         : "bg-zinc-500/10 text-zinc-400 border-zinc-500/20"
@@ -246,7 +246,7 @@ export function VatLookup() {
 
       {/* Search error */}
       {error && (
-        <div className="flex items-center gap-2.5 rounded-xl px-4 py-3 text-[13px] bg-red-500/10 border border-red-500/20">
+        <div className="flex items-center gap-2.5 rounded-xl px-4 py-3 text-[length:var(--fs-13)] bg-red-500/10 border border-red-500/20">
           <AlertCircle className="size-4 text-red-400 shrink-0" />
           <span className="text-red-400">{error}</span>
         </div>
@@ -264,11 +264,11 @@ export function VatLookup() {
                 <Building2 className="size-5 text-white" />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-[15px] font-bold leading-tight truncate" style={{ color: "var(--foreground)" }}>
+                <p className="text-[length:var(--fs-15)] font-bold leading-tight truncate" style={{ color: "var(--foreground)" }}>
                   {r.onomasia}
                 </p>
                 {r.commerTitle && r.commerTitle !== r.onomasia && (
-                  <p className="text-[12px] mt-0.5 truncate" style={{ color: "var(--muted-foreground)" }}>
+                  <p className="text-[length:var(--fs-12)] mt-0.5 truncate" style={{ color: "var(--muted-foreground)" }}>
                     {r.commerTitle}
                   </p>
                 )}
@@ -290,7 +290,7 @@ export function VatLookup() {
               <div className="mx-5 mb-4 space-y-2">
                 <div className="rounded-xl px-3.5 py-3 flex items-start gap-2.5" style={{ background: "var(--muted)" }}>
                   <MapPin className="size-3.5 mt-0.5 shrink-0" style={{ color: "var(--muted-foreground)" }} />
-                  <span className="text-[12px] flex-1" style={{ color: "var(--foreground)" }}>{fullAddress}</span>
+                  <span className="text-[length:var(--fs-12)] flex-1" style={{ color: "var(--foreground)" }}>{fullAddress}</span>
                 </div>
 
                 {/* Action buttons */}
@@ -325,7 +325,7 @@ export function VatLookup() {
 
                 {/* Geocode error */}
                 {geoError && (
-                  <div className="flex items-center gap-2 rounded-lg px-3 py-2 text-[12px] bg-red-500/10 border border-red-500/20">
+                  <div className="flex items-center gap-2 rounded-lg px-3 py-2 text-[length:var(--fs-12)] bg-red-500/10 border border-red-500/20">
                     <AlertCircle className="size-3.5 text-red-400 shrink-0" />
                     <span className="text-red-400">{geoError}</span>
                   </div>
@@ -333,7 +333,7 @@ export function VatLookup() {
 
                 {/* Web lookup error */}
                 {webError && (
-                  <div className="flex items-center gap-2 rounded-lg px-3 py-2 text-[12px] bg-red-500/10 border border-red-500/20">
+                  <div className="flex items-center gap-2 rounded-lg px-3 py-2 text-[length:var(--fs-12)] bg-red-500/10 border border-red-500/20">
                     <AlertCircle className="size-3.5 text-red-400 shrink-0" />
                     <span className="text-red-400">{webError}</span>
                   </div>
@@ -342,13 +342,13 @@ export function VatLookup() {
                 {/* Coordinates badge */}
                 {coords && (
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold border bg-emerald-500/10 text-emerald-400 border-emerald-500/20">
+                    <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[length:var(--fs-11)] font-semibold border bg-emerald-500/10 text-emerald-400 border-emerald-500/20">
                       <CheckCircle2 className="size-3" />
                       {coords.lat.toFixed(6)}, {coords.lon.toFixed(6)}
                     </span>
                     <button
                       onClick={() => { setCoords(null); setGeoError(null) }}
-                      className="text-[10px] underline underline-offset-2"
+                      className="text-[length:var(--fs-10)] underline underline-offset-2"
                       style={{ color: "var(--muted-foreground)" }}
                     >
                       Επαναφορά
@@ -366,7 +366,7 @@ export function VatLookup() {
             <div className="rounded-2xl border overflow-hidden" style={{ borderColor: "var(--border)", background: "var(--card)" }}>
               <div className="px-4 py-3 flex items-center gap-2" style={{ borderBottom: "1px solid var(--border)" }}>
                 <Calendar className="size-3.5" style={{ color: "var(--muted-foreground)" }} />
-                <span className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: "var(--muted-foreground)" }}>
+                <span className="text-[length:var(--fs-11)] font-semibold uppercase tracking-wide" style={{ color: "var(--muted-foreground)" }}>
                   ΔΟΥ & Ημερομηνίες
                 </span>
               </div>
@@ -384,10 +384,10 @@ export function VatLookup() {
                 <Tag className="size-4 text-white" />
               </div>
               <div>
-                <p className="text-[22px] font-bold tabular-nums leading-none" style={{ color: "var(--foreground)" }}>
+                <p className="text-[length:var(--fs-22)] font-bold tabular-nums leading-none" style={{ color: "var(--foreground)" }}>
                   {result.activities.length}
                 </p>
-                <p className="text-[11px] mt-0.5" style={{ color: "var(--muted-foreground)" }}>
+                <p className="text-[length:var(--fs-11)] mt-0.5" style={{ color: "var(--muted-foreground)" }}>
                   Κωδικοί ΚΑΔ ({result.activities.filter(a => a.firmActKind === "1").length} κύριοι)
                 </p>
               </div>
@@ -398,7 +398,7 @@ export function VatLookup() {
               <div className="rounded-2xl border overflow-hidden" style={{ borderColor: "var(--border)", background: "var(--card)" }}>
                 <div className="px-4 py-3 flex items-center gap-2" style={{ borderBottom: "1px solid var(--border)" }}>
                   <Globe className="size-3.5" style={{ color: "var(--muted-foreground)" }} />
-                  <span className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: "var(--muted-foreground)" }}>
+                  <span className="text-[length:var(--fs-11)] font-semibold uppercase tracking-wide" style={{ color: "var(--muted-foreground)" }}>
                     Διαδικτυακή Παρουσία
                   </span>
                 </div>
@@ -407,14 +407,14 @@ export function VatLookup() {
                     <div className="flex items-start gap-2.5">
                       <Globe className="size-3.5 mt-0.5 shrink-0 text-indigo-400" />
                       <div className="min-w-0 flex-1">
-                        <p className="text-[10px] font-semibold uppercase tracking-wider mb-0.5" style={{ color: "var(--muted-foreground)" }}>
+                        <p className="text-[length:var(--fs-10)] font-semibold uppercase tracking-wider mb-0.5" style={{ color: "var(--muted-foreground)" }}>
                           Ιστοσελίδα
                         </p>
                         <a
                           href={webInfo.website}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-[12px] text-indigo-400 hover:text-indigo-300 underline underline-offset-2 transition-colors break-all flex items-center gap-1"
+                          className="text-[length:var(--fs-12)] text-indigo-400 hover:text-indigo-300 underline underline-offset-2 transition-colors break-all flex items-center gap-1"
                         >
                           {webInfo.website.replace(/^https?:\/\//, "").replace(/\/$/, "")}
                           <ExternalLink className="size-3 shrink-0" />
@@ -426,12 +426,12 @@ export function VatLookup() {
                     <div className="flex items-start gap-2.5">
                       <Mail className="size-3.5 mt-0.5 shrink-0 text-emerald-400" />
                       <div className="min-w-0 flex-1">
-                        <p className="text-[10px] font-semibold uppercase tracking-wider mb-0.5" style={{ color: "var(--muted-foreground)" }}>
+                        <p className="text-[length:var(--fs-10)] font-semibold uppercase tracking-wider mb-0.5" style={{ color: "var(--muted-foreground)" }}>
                           Email
                         </p>
                         <a
                           href={`mailto:${webInfo.email}`}
-                          className="text-[12px] text-emerald-400 hover:text-emerald-300 underline underline-offset-2 transition-colors break-all"
+                          className="text-[length:var(--fs-12)] text-emerald-400 hover:text-emerald-300 underline underline-offset-2 transition-colors break-all"
                         >
                           {webInfo.email}
                         </a>
@@ -439,12 +439,12 @@ export function VatLookup() {
                     </div>
                   )}
                   {!webInfo.website && !webInfo.email && (
-                    <p className="text-[12px]" style={{ color: "var(--muted-foreground)" }}>
+                    <p className="text-[length:var(--fs-12)]" style={{ color: "var(--muted-foreground)" }}>
                       Δεν βρέθηκε ιστοσελίδα ή email.
                     </p>
                   )}
                   {webInfo.source && webInfo.email && (
-                    <p className="text-[10px] pt-1" style={{ color: "var(--muted-foreground)" }}>
+                    <p className="text-[length:var(--fs-10)] pt-1" style={{ color: "var(--muted-foreground)" }}>
                       Email από: {webInfo.source.replace(/^https?:\/\//, "").split("/")[0]}
                     </p>
                   )}
@@ -456,7 +456,7 @@ export function VatLookup() {
             {webInfo && !webInfo.website && !webInfo.email && (
               <div className="rounded-2xl border px-4 py-3.5 flex items-center gap-3" style={{ borderColor: "var(--border)", background: "var(--card)" }}>
                 <Globe className="size-4 shrink-0" style={{ color: "var(--muted-foreground)" }} />
-                <p className="text-[12px]" style={{ color: "var(--muted-foreground)" }}>
+                <p className="text-[length:var(--fs-12)]" style={{ color: "var(--muted-foreground)" }}>
                   Δεν βρέθηκε ιστοσελίδα ή email για αυτή την εταιρεία.
                 </p>
               </div>
@@ -468,7 +468,7 @@ export function VatLookup() {
             <div className="px-5 py-3 flex items-center justify-between gap-2" style={{ borderBottom: "1px solid var(--border)" }}>
               <div className="flex items-center gap-2">
                 <Building2 className="size-3.5" style={{ color: "var(--muted-foreground)" }} />
-                <span className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: "var(--muted-foreground)" }}>
+                <span className="text-[length:var(--fs-11)] font-semibold uppercase tracking-wide" style={{ color: "var(--muted-foreground)" }}>
                   Στοιχεία ΓΕΜΗ
                 </span>
               </div>
@@ -487,12 +487,12 @@ export function VatLookup() {
 
             <div className="px-5 py-4">
               {isGemiLookup && (
-                <div className="flex items-center gap-2 text-[12px]" style={{ color: "var(--muted-foreground)" }}>
+                <div className="flex items-center gap-2 text-[length:var(--fs-12)]" style={{ color: "var(--muted-foreground)" }}>
                   <Loader2 className="size-3.5 animate-spin" /> Αναζήτηση στο ΓΕΜΗ…
                 </div>
               )}
               {!isGemiLookup && gemiError && !gemi && (
-                <div className="flex items-center gap-2 text-[12px] text-amber-400">
+                <div className="flex items-center gap-2 text-[length:var(--fs-12)] text-amber-400">
                   <AlertCircle className="size-3.5 shrink-0" />
                   {gemiError}
                 </div>
@@ -524,20 +524,20 @@ export function VatLookup() {
 
                   {gemi.objective && (
                     <div className="md:col-span-2">
-                      <p className="text-[10px] font-semibold uppercase tracking-wider mb-1" style={{ color: "var(--muted-foreground)" }}>
+                      <p className="text-[length:var(--fs-10)] font-semibold uppercase tracking-wider mb-1" style={{ color: "var(--muted-foreground)" }}>
                         Σκοπός
                       </p>
-                      <p className="text-[12px]" style={{ color: "var(--foreground)" }}>{gemi.objective}</p>
+                      <p className="text-[length:var(--fs-12)]" style={{ color: "var(--foreground)" }}>{gemi.objective}</p>
                     </div>
                   )}
 
                   {gemi.capital && gemi.capital.length > 0 && (
                     <div className="md:col-span-2 rounded-lg border p-3" style={{ borderColor: "var(--border)", background: "var(--background)" }}>
-                      <p className="text-[10px] font-semibold uppercase tracking-wider mb-1.5 flex items-center gap-1.5" style={{ color: "var(--muted-foreground)" }}>
+                      <p className="text-[length:var(--fs-10)] font-semibold uppercase tracking-wider mb-1.5 flex items-center gap-1.5" style={{ color: "var(--muted-foreground)" }}>
                         <Coins className="size-3" /> Κεφάλαιο
                       </p>
                       {gemi.capital.map((c, i) => (
-                        <p key={i} className="text-[12px]" style={{ color: "var(--foreground)" }}>
+                        <p key={i} className="text-[length:var(--fs-12)]" style={{ color: "var(--foreground)" }}>
                           <span className="font-mono font-semibold">{c.capitalStock?.toLocaleString("el-GR")}</span>{" "}
                           <span className="text-[var(--muted-foreground)]">{c.currency}</span>
                         </p>
@@ -549,7 +549,7 @@ export function VatLookup() {
 
               {saveMsg && (
                 <div className={cn(
-                  "mt-4 flex items-center gap-2 rounded-lg px-3 py-2 text-[12px] border",
+                  "mt-4 flex items-center gap-2 rounded-lg px-3 py-2 text-[length:var(--fs-12)] border",
                   saveMsg.kind === "ok"
                     ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
                     : "bg-red-500/10 text-red-400 border-red-500/20",
@@ -566,7 +566,7 @@ export function VatLookup() {
             <div className="lg:col-span-2 rounded-2xl border overflow-hidden" style={{ borderColor: "var(--border)", background: "var(--card)" }}>
               <div className="px-5 py-3 flex items-center gap-2" style={{ borderBottom: "1px solid var(--border)" }}>
                 <FileText className="size-3.5" style={{ color: "var(--muted-foreground)" }} />
-                <span className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: "var(--muted-foreground)" }}>
+                <span className="text-[length:var(--fs-11)] font-semibold uppercase tracking-wide" style={{ color: "var(--muted-foreground)" }}>
                   Έγγραφα ΓΕΜΗ
                   {docs && (
                     <span className="ml-2 font-normal text-[var(--foreground)]">
@@ -578,23 +578,23 @@ export function VatLookup() {
 
               <div className="px-5 py-4">
                 {isDocsLookup && (
-                  <div className="flex items-center gap-2 text-[12px]" style={{ color: "var(--muted-foreground)" }}>
+                  <div className="flex items-center gap-2 text-[length:var(--fs-12)]" style={{ color: "var(--muted-foreground)" }}>
                     <Loader2 className="size-3.5 animate-spin" /> Φόρτωση εγγράφων…
                   </div>
                 )}
                 {!isDocsLookup && docsError && (
-                  <div className="flex items-center gap-2 text-[12px] text-amber-400">
+                  <div className="flex items-center gap-2 text-[length:var(--fs-12)] text-amber-400">
                     <AlertCircle className="size-3.5 shrink-0" /> {docsError}
                   </div>
                 )}
                 {!isDocsLookup && docs && docs.decision.length === 0 && docs.publication.length === 0 && (
-                  <p className="text-[12px]" style={{ color: "var(--muted-foreground)" }}>Δεν βρέθηκαν διαθέσιμα έγγραφα.</p>
+                  <p className="text-[length:var(--fs-12)]" style={{ color: "var(--muted-foreground)" }}>Δεν βρέθηκαν διαθέσιμα έγγραφα.</p>
                 )}
                 {docs && (docs.decision.length > 0 || docs.publication.length > 0) && (
                   <div className="space-y-3">
                     {docs.decision.length > 0 && (
                       <div className="rounded-lg border overflow-hidden" style={{ borderColor: "var(--border)" }}>
-                        <div className="px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider bg-[var(--muted)]/40" style={{ color: "var(--muted-foreground)" }}>
+                        <div className="px-3 py-1.5 text-[length:var(--fs-10)] font-semibold uppercase tracking-wider bg-[var(--muted)]/40" style={{ color: "var(--muted-foreground)" }}>
                           Αποφάσεις / Ανακοινώσεις ({docs.decision.length})
                         </div>
                         <div className="divide-y" style={{ borderColor: "var(--border)" }}>
@@ -602,13 +602,13 @@ export function VatLookup() {
                             <div key={`dec-${i}`} className="px-3 py-2.5 flex items-start gap-2">
                               <FileText className="size-3.5 mt-0.5 shrink-0 text-indigo-400" />
                               <div className="flex-1 min-w-0">
-                                <p className="text-[12px] font-semibold" style={{ color: "var(--foreground)" }}>
+                                <p className="text-[length:var(--fs-12)] font-semibold" style={{ color: "var(--foreground)" }}>
                                   {d.decisionSubject || d.assembly || "—"}
                                 </p>
                                 {d.summary && (
-                                  <p className="text-[11px] mt-0.5" style={{ color: "var(--muted-foreground)" }}>{d.summary}</p>
+                                  <p className="text-[length:var(--fs-11)] mt-0.5" style={{ color: "var(--muted-foreground)" }}>{d.summary}</p>
                                 )}
-                                <div className="flex items-center gap-3 flex-wrap text-[10px] mt-1" style={{ color: "var(--muted-foreground)" }}>
+                                <div className="flex items-center gap-3 flex-wrap text-[length:var(--fs-10)] mt-1" style={{ color: "var(--muted-foreground)" }}>
                                   {d.kak && <span className="font-mono">ΚΑΚ {d.kak}</span>}
                                   {d.dateAnnounced && <span>Αν: {d.dateAnnounced}</span>}
                                   {d.dateAssemblyDecided && <span>Απόφ: {d.dateAssemblyDecided}</span>}
@@ -620,7 +620,7 @@ export function VatLookup() {
                                   href={d.assemblyDecisionUrl}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] px-2 py-1 text-[11px] font-medium hover:bg-[var(--accent)] shrink-0"
+                                  className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] px-2 py-1 text-[length:var(--fs-11)] font-medium hover:bg-[var(--accent)] shrink-0"
                                   style={{ color: "var(--foreground)" }}
                                 >
                                   <Download className="size-3" /> Λήψη
@@ -634,14 +634,14 @@ export function VatLookup() {
 
                     {docs.publication.length > 0 && (
                       <div className="rounded-lg border overflow-hidden" style={{ borderColor: "var(--border)" }}>
-                        <div className="px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider bg-[var(--muted)]/40" style={{ color: "var(--muted-foreground)" }}>
+                        <div className="px-3 py-1.5 text-[length:var(--fs-10)] font-semibold uppercase tracking-wider bg-[var(--muted)]/40" style={{ color: "var(--muted-foreground)" }}>
                           ΥΜΣ Δημοσιεύσεις ({docs.publication.length})
                         </div>
                         <div className="divide-y" style={{ borderColor: "var(--border)" }}>
                           {docs.publication.map((p, i) => (
                             <div key={`pub-${i}`} className="px-3 py-2.5 flex items-center gap-2">
                               <FileText className="size-3.5 shrink-0 text-violet-400" />
-                              <p className="text-[12px] font-mono flex-1" style={{ color: "var(--foreground)" }}>
+                              <p className="text-[length:var(--fs-12)] font-mono flex-1" style={{ color: "var(--foreground)" }}>
                                 {p.kad || "—"}
                               </p>
                               {p.url && (
@@ -649,7 +649,7 @@ export function VatLookup() {
                                   href={p.url}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] px-2 py-1 text-[11px] font-medium hover:bg-[var(--accent)] shrink-0"
+                                  className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] px-2 py-1 text-[length:var(--fs-11)] font-medium hover:bg-[var(--accent)] shrink-0"
                                   style={{ color: "var(--foreground)" }}
                                 >
                                   <ExternalLink className="size-3" /> Άνοιγμα
@@ -682,7 +682,7 @@ export function VatLookup() {
             <div className="lg:col-span-2 rounded-2xl border overflow-hidden" style={{ borderColor: "var(--border)", background: "var(--card)" }}>
               <div className="px-5 py-3 flex items-center gap-2" style={{ borderBottom: "1px solid var(--border)", background: "var(--muted)/30" }}>
                 <Tag className="size-3.5" style={{ color: "var(--muted-foreground)" }} />
-                <span className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: "var(--muted-foreground)" }}>
+                <span className="text-[length:var(--fs-11)] font-semibold uppercase tracking-wide" style={{ color: "var(--muted-foreground)" }}>
                   Κωδικοί Αριθμοί Δραστηριότητας (ΚΑΔ)
                 </span>
               </div>
@@ -690,7 +690,7 @@ export function VatLookup() {
                 <thead>
                   <tr style={{ borderBottom: "1px solid var(--border)" }}>
                     {["Κωδικός", "Περιγραφή", "Είδος"].map((h) => (
-                      <th key={h} className="text-left px-5 py-2.5 text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>
+                      <th key={h} className="text-left px-5 py-2.5 text-[length:var(--fs-10)] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>
                         {h}
                       </th>
                     ))}
@@ -706,12 +706,12 @@ export function VatLookup() {
                         style={{ borderBottom: i < result.activities.length - 1 ? "1px solid var(--border)" : "none" }}
                       >
                         <td className="px-5 py-3">
-                          <span className="text-[12px] font-mono font-semibold" style={{ color: "var(--foreground)" }}>
+                          <span className="text-[length:var(--fs-12)] font-mono font-semibold" style={{ color: "var(--foreground)" }}>
                             {act.firmActCode}
                           </span>
                         </td>
                         <td className="px-5 py-3">
-                          <span className="text-[12px]" style={{ color: "var(--foreground)" }}>
+                          <span className="text-[length:var(--fs-12)]" style={{ color: "var(--foreground)" }}>
                             {act.firmActDescr}
                           </span>
                         </td>

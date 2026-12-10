@@ -170,7 +170,7 @@ export function ProjectDialog({ open, onClose, project, customerOptions, onSaved
                   return (
                     <button key={sec.key} type="button" onClick={() => toggleSection(sec.key)}
                       className={cn(
-                        "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-all",
+                        "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[length:var(--fs-11)] font-semibold border transition-all",
                         checked ? sec.color : "bg-transparent text-[var(--foreground-muted)] border-[var(--border-strong)] hover:border-[var(--primary)]/40"
                       )}>
                       {sec.icon}
@@ -186,7 +186,7 @@ export function ProjectDialog({ open, onClose, project, customerOptions, onSaved
               <SelectField value={status} onChange={setStatus} options={STATUSES} />
             </Field>
 
-            {error && <p className="text-[12px] text-[var(--danger)]">{error}</p>}
+            {error && <p className="text-[length:var(--fs-12)] text-[var(--danger)]">{error}</p>}
 
             {/* Footer */}
             <div className="flex justify-end gap-2.5 pt-1">

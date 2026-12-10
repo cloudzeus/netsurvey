@@ -47,7 +47,7 @@ export function AddressMap({ lat, lon, label }: AddressMapProps) {
       <FlyTo lat={lat} lon={lon} />
       <Marker position={[lat, lon]} icon={icon}>
         <Popup maxWidth={260}>
-          <span className="text-[12px] font-medium">{label}</span>
+          <span className="text-[length:var(--fs-12)] font-medium">{label}</span>
         </Popup>
       </Marker>
     </MapContainer>

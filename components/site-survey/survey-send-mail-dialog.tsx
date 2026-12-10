@@ -178,7 +178,7 @@ function RecipientSelector({
 function Group({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <div className="px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)] bg-[var(--muted)]/30">
+      <div className="px-3 py-1.5 text-[length:var(--fs-10)] font-semibold uppercase tracking-wider text-[var(--muted-foreground)] bg-[var(--muted)]/30">
         {label}
       </div>
       {children}
@@ -359,7 +359,7 @@ export function SurveySendMailDialog({ open, onClose, survey }: Props) {
                       className="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2.5 text-sm placeholder:text-[var(--muted-foreground)] focus:outline-none focus:ring-1 focus:ring-[var(--ring)] resize-none"
                       placeholder="Write your message…"
                     />
-                    <p className="text-[11px] text-[var(--muted-foreground)]">Line breaks will be preserved in the sent email.</p>
+                    <p className="text-[length:var(--fs-11)] text-[var(--muted-foreground)]">Line breaks will be preserved in the sent email.</p>
                   </div>
 
                   {/* Attach survey toggle */}

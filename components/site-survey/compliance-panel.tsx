@@ -62,7 +62,7 @@ export function CompliancePanel({ surveyId }: { surveyId: number }) {
           <div className="mb-2 flex items-center gap-2">
             <ShieldCheck className="size-4 text-primary" strokeWidth={1.5} />
             <span className="text-sm font-semibold">Συμμόρφωση — απαιτήσεις</span>
-            <span className="ml-auto text-[11px] text-muted-foreground">
+            <span className="ml-auto text-[length:var(--fs-11)] text-muted-foreground">
               {reqs.filter((r) => r.completedAt).length}/{reqs.length} ολοκληρωμένα
             </span>
           </div>
@@ -97,7 +97,7 @@ export function CompliancePanel({ surveyId }: { surveyId: number }) {
           <button
             onClick={analyze}
             disabled={analyzing}
-            className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[length:var(--fs-11)] font-semibold transition-colors disabled:opacity-50"
             style={{ background: "var(--primary)", color: "#fff" }}
           >
             {analyzing ? <Loader2 className="size-3.5 animate-spin" /> : <Sparkles className="size-3.5" />}
@@ -111,7 +111,7 @@ export function CompliancePanel({ surveyId }: { surveyId: number }) {
           </div>
         )}
         {!analysis && !aiErr && !analyzing && (
-          <p className="mt-1 text-[11px] text-muted-foreground">
+          <p className="mt-1 text-[length:var(--fs-11)] text-muted-foreground">
             Εξήγηση της εικόνας συμμόρφωσης + ιεραρχημένο πλάνο αποκατάστασης για τα κενά NIS2 & ISO 27001.
           </p>
         )}

@@ -75,15 +75,15 @@ function DetailRow({ label, value, badge, mono }: { label: string; value: string
   if (value === null || value === undefined || value === "") return null
   return (
     <div className="flex items-center justify-between gap-4 py-1.5 border-b border-dotted border-[var(--border)]/60 last:border-0">
-      <span className="text-[10px] font-semibold uppercase tracking-wider shrink-0" style={{ color: "var(--muted-foreground)", opacity: 0.7 }}>
+      <span className="text-[length:var(--fs-10)] font-semibold uppercase tracking-wider shrink-0" style={{ color: "var(--muted-foreground)", opacity: 0.7 }}>
         {label}
       </span>
       {badge ? (
-        <span className={cn("inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold border shrink-0", badgeColor(label))}>
+        <span className={cn("inline-flex items-center rounded-full px-2 py-0.5 text-[length:var(--fs-10)] font-bold border shrink-0", badgeColor(label))}>
           {String(value)}
         </span>
       ) : (
-        <span className={cn("text-[12px] text-right", mono ? "font-mono" : "font-medium")} style={{ color: "var(--foreground)" }}>
+        <span className={cn("text-[length:var(--fs-12)] text-right", mono ? "font-mono" : "font-medium")} style={{ color: "var(--foreground)" }}>
           {String(value)}
         </span>
       )}
@@ -104,7 +104,7 @@ function Section({ accent, title, children }: { accent: keyof typeof SECTION_STY
   const s = SECTION_STYLES[accent] ?? SECTION_STYLES.indigo!
   return (
     <div className={cn("rounded-xl border-l-2 px-3 py-2.5", s.border, s.bg)}>
-      <p className={cn("text-[9px] font-black uppercase tracking-widest mb-2", s.title)}>{title}</p>
+      <p className={cn("text-[length:var(--fs-9)] font-black uppercase tracking-widest mb-2", s.title)}>{title}</p>
       {children}
     </div>
   )
@@ -173,49 +173,49 @@ function ContactForm({ initial, onSave, onCancel, saving }: {
   const set = (k: keyof ContactFormData) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setForm((f) => ({ ...f, [k]: e.target.value }))
 
-  const fieldCls = "w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-[12px] outline-none focus:border-indigo-500/60 placeholder:text-[var(--muted-foreground)]/50"
+  const fieldCls = "w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-[length:var(--fs-12)] outline-none focus:border-indigo-500/60 placeholder:text-[var(--muted-foreground)]/50"
 
   return (
     <div className="rounded-xl border border-[var(--border)] bg-[var(--muted)]/20 p-4 space-y-3">
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
         <div className="space-y-1">
-          <label className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>Name</label>
+          <label className="text-[length:var(--fs-10)] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>Name</label>
           <input className={fieldCls} value={form.name ?? ""} onChange={set("name")} placeholder="Full name" />
         </div>
         <div className="space-y-1">
-          <label className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>Position</label>
+          <label className="text-[length:var(--fs-10)] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>Position</label>
           <input className={fieldCls} value={form.position ?? ""} onChange={set("position")} placeholder="Job title" />
         </div>
         <div className="space-y-1">
-          <label className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>Email</label>
+          <label className="text-[length:var(--fs-10)] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>Email</label>
           <input className={fieldCls} type="email" value={form.email ?? ""} onChange={set("email")} placeholder="email@example.com" />
         </div>
         <div className="space-y-1">
-          <label className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>Phone</label>
+          <label className="text-[length:var(--fs-10)] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>Phone</label>
           <input className={fieldCls} value={form.phone ?? ""} onChange={set("phone")} placeholder="+30 210..." />
         </div>
         <div className="space-y-1">
-          <label className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>Mobile</label>
+          <label className="text-[length:var(--fs-10)] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>Mobile</label>
           <input className={fieldCls} value={form.mobile ?? ""} onChange={set("mobile")} placeholder="+30 69..." />
         </div>
         <div className="space-y-1">
-          <label className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>Address</label>
+          <label className="text-[length:var(--fs-10)] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>Address</label>
           <input className={fieldCls} value={form.address ?? ""} onChange={set("address")} placeholder="Street" />
         </div>
         <div className="space-y-1">
-          <label className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>ZIP</label>
+          <label className="text-[length:var(--fs-10)] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>ZIP</label>
           <input className={fieldCls} value={form.zip ?? ""} onChange={set("zip")} placeholder="ZIP" />
         </div>
         <div className="space-y-1">
-          <label className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>City</label>
+          <label className="text-[length:var(--fs-10)] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>City</label>
           <input className={fieldCls} value={form.city ?? ""} onChange={set("city")} placeholder="City" />
         </div>
         <div className="space-y-1">
-          <label className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>Country</label>
+          <label className="text-[length:var(--fs-10)] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>Country</label>
           <input className={fieldCls} value={form.country ?? ""} onChange={set("country")} placeholder="Country" />
         </div>
         <div className="space-y-1 col-span-2 lg:col-span-3">
-          <label className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>Remarks</label>
+          <label className="text-[length:var(--fs-10)] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>Remarks</label>
           <textarea className={cn(fieldCls, "resize-none")} rows={2} value={form.remarks ?? ""} onChange={set("remarks")} placeholder="Notes…" />
         </div>
       </div>
@@ -223,14 +223,14 @@ function ContactForm({ initial, onSave, onCancel, saving }: {
         <button
           onClick={() => onSave(form)}
           disabled={saving}
-          className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-semibold bg-indigo-500/15 text-indigo-400 border border-indigo-500/30 hover:bg-indigo-500/25 transition-colors disabled:opacity-50"
+          className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[length:var(--fs-11)] font-semibold bg-indigo-500/15 text-indigo-400 border border-indigo-500/30 hover:bg-indigo-500/25 transition-colors disabled:opacity-50"
         >
           {saving ? <Loader2 className="size-3 animate-spin" /> : <Save className="size-3" />}
           Save
         </button>
         <button
           onClick={onCancel}
-          className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-semibold border border-[var(--border)] hover:bg-[var(--muted)]/50 transition-colors"
+          className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[length:var(--fs-11)] font-semibold border border-[var(--border)] hover:bg-[var(--muted)]/50 transition-colors"
           style={{ color: "var(--muted-foreground)" }}
         >
           <X className="size-3" />
@@ -393,7 +393,7 @@ function ExpandedRow({ c, countries, jobtypes, businesses, trdgroups, branchRefr
                 key={t}
                 onClick={(e) => { e.stopPropagation(); setTab(t) }}
                 className={cn(
-                  "relative px-3.5 py-2 text-[11px] font-semibold transition-colors select-none flex items-center gap-1.5",
+                  "relative px-3.5 py-2 text-[length:var(--fs-11)] font-semibold transition-colors select-none flex items-center gap-1.5",
                   tab === t ? "text-[var(--foreground)]" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]",
                   t === "map" && !hasMap && "opacity-40 cursor-not-allowed",
                 )}
@@ -472,7 +472,7 @@ function ExpandedRow({ c, countries, jobtypes, businesses, trdgroups, branchRefr
             {c.remark && (
               <div className="col-span-full">
                 <Section accent="rose" title="Σημείωση">
-                  <p className="text-[12px] whitespace-pre-wrap font-medium" style={{ color: "var(--foreground)" }}>{c.remark}</p>
+                  <p className="text-[length:var(--fs-12)] whitespace-pre-wrap font-medium" style={{ color: "var(--foreground)" }}>{c.remark}</p>
                 </Section>
               </div>
             )}
@@ -485,13 +485,13 @@ function ExpandedRow({ c, countries, jobtypes, businesses, trdgroups, branchRefr
           <div onClick={(e) => e.stopPropagation()} className="space-y-3">
 
             {contactsLoading && (
-              <div className="flex items-center gap-2 py-6 text-[12px]" style={{ color: "var(--muted-foreground)" }}>
+              <div className="flex items-center gap-2 py-6 text-[length:var(--fs-12)]" style={{ color: "var(--muted-foreground)" }}>
                 <Loader2 className="size-3.5 animate-spin" /> Loading contacts…
               </div>
             )}
 
             {!contactsLoading && contacts && contacts.length === 0 && !showAddForm && (
-              <div className="flex items-center gap-2.5 py-6 text-[12px]" style={{ color: "var(--muted-foreground)" }}>
+              <div className="flex items-center gap-2.5 py-6 text-[length:var(--fs-12)]" style={{ color: "var(--muted-foreground)" }}>
                 <Users className="size-3.5 shrink-0" />
                 No contacts yet.
               </div>
@@ -510,24 +510,24 @@ function ExpandedRow({ c, countries, jobtypes, businesses, trdgroups, branchRefr
                 <div key={ct.id} className="flex items-start gap-3 rounded-xl border border-[var(--border)] px-4 py-3 hover:bg-[var(--muted)]/20 transition-colors group">
                   {/* Avatar */}
                   <div className="size-8 rounded-full bg-indigo-500/15 border border-indigo-500/25 flex items-center justify-center shrink-0 mt-0.5">
-                    <span className="text-[11px] font-bold text-indigo-400">
+                    <span className="text-[length:var(--fs-11)] font-bold text-indigo-400">
                       {(ct.name ?? "?").charAt(0).toUpperCase()}
                     </span>
                   </div>
 
                   {/* Info */}
                   <div className="flex-1 min-w-0 grid grid-cols-2 gap-x-6 gap-y-0.5 sm:grid-cols-3 lg:grid-cols-4">
-                    {ct.name     && <span className="col-span-full text-[13px] font-semibold" style={{ color: "var(--foreground)" }}>{ct.name}</span>}
-                    {ct.position && <span className="col-span-full text-[11px] mb-1" style={{ color: "var(--muted-foreground)" }}>{ct.position}</span>}
-                    {ct.email    && <span className="text-[11px] font-mono truncate" style={{ color: "var(--foreground)" }}>{ct.email}</span>}
-                    {ct.phone    && <span className="text-[11px] font-mono" style={{ color: "var(--foreground)" }}>{ct.phone}</span>}
-                    {ct.mobile   && <span className="text-[11px] font-mono" style={{ color: "var(--foreground)" }}>{ct.mobile}</span>}
+                    {ct.name     && <span className="col-span-full text-[length:var(--fs-13)] font-semibold" style={{ color: "var(--foreground)" }}>{ct.name}</span>}
+                    {ct.position && <span className="col-span-full text-[length:var(--fs-11)] mb-1" style={{ color: "var(--muted-foreground)" }}>{ct.position}</span>}
+                    {ct.email    && <span className="text-[length:var(--fs-11)] font-mono truncate" style={{ color: "var(--foreground)" }}>{ct.email}</span>}
+                    {ct.phone    && <span className="text-[length:var(--fs-11)] font-mono" style={{ color: "var(--foreground)" }}>{ct.phone}</span>}
+                    {ct.mobile   && <span className="text-[length:var(--fs-11)] font-mono" style={{ color: "var(--foreground)" }}>{ct.mobile}</span>}
                     {(ct.address || ct.city || ct.zip) && (
-                      <span className="text-[11px] truncate" style={{ color: "var(--muted-foreground)" }}>
+                      <span className="text-[length:var(--fs-11)] truncate" style={{ color: "var(--muted-foreground)" }}>
                         {[ct.address, ct.zip, ct.city, ct.country].filter(Boolean).join(", ")}
                       </span>
                     )}
-                    {ct.remarks  && <span className="col-span-full text-[11px] mt-1 italic" style={{ color: "var(--muted-foreground)" }}>{ct.remarks}</span>}
+                    {ct.remarks  && <span className="col-span-full text-[length:var(--fs-11)] mt-1 italic" style={{ color: "var(--muted-foreground)" }}>{ct.remarks}</span>}
                   </div>
 
                   {/* Actions */}
@@ -564,7 +564,7 @@ function ExpandedRow({ c, countries, jobtypes, businesses, trdgroups, branchRefr
             {!contactsLoading && !showAddForm && editingId === null && (
               <button
                 onClick={() => setShowAddForm(true)}
-                className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-semibold border border-dashed border-[var(--border)] hover:border-indigo-500/40 hover:bg-indigo-500/5 transition-colors"
+                className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[length:var(--fs-11)] font-semibold border border-dashed border-[var(--border)] hover:border-indigo-500/40 hover:bg-indigo-500/5 transition-colors"
                 style={{ color: "var(--muted-foreground)" }}
               >
                 <Plus className="size-3" />
@@ -579,13 +579,13 @@ function ExpandedRow({ c, countries, jobtypes, businesses, trdgroups, branchRefr
         {tab === "kad" && (
           <div onClick={(e) => e.stopPropagation()}>
             {kadLoading && (
-              <div className="flex items-center gap-2 py-6 text-[12px]" style={{ color: "var(--muted-foreground)" }}>
+              <div className="flex items-center gap-2 py-6 text-[length:var(--fs-12)]" style={{ color: "var(--muted-foreground)" }}>
                 <Loader2 className="size-3.5 animate-spin" /> Φόρτωση ΚΑΔ…
               </div>
             )}
 
             {!kadLoading && kads && kads.length === 0 && (
-              <div className="flex items-center gap-2.5 py-6 text-[12px]" style={{ color: "var(--muted-foreground)" }}>
+              <div className="flex items-center gap-2.5 py-6 text-[length:var(--fs-12)]" style={{ color: "var(--muted-foreground)" }}>
                 <Tag className="size-3.5 shrink-0" />
                 Δεν υπάρχουν ΚΑΔ. Χρησιμοποιήστε &ldquo;Get KAD&rdquo; από τις ενέργειες.
               </div>
@@ -597,12 +597,12 @@ function ExpandedRow({ c, countries, jobtypes, businesses, trdgroups, branchRefr
                 {/* Primary */}
                 {primaryKads.length > 0 && (
                   <div>
-                    <p className="text-[9px] font-black uppercase tracking-widest mb-2 text-indigo-400/70">Κύρια Δραστηριότητα</p>
+                    <p className="text-[length:var(--fs-9)] font-black uppercase tracking-widest mb-2 text-indigo-400/70">Κύρια Δραστηριότητα</p>
                     <div className="space-y-px">
                       {primaryKads.map((kad) => (
                         <div key={kad.id} className="flex items-center gap-3 rounded-lg px-3 py-2.5 bg-indigo-500/5 border border-indigo-500/15">
-                          <span className="text-[11px] font-mono font-bold text-indigo-400 shrink-0 w-20">{kad.kadCode}</span>
-                          <span className="text-[12px] font-medium flex-1" style={{ color: "var(--foreground)" }}>{kad.kadDescription}</span>
+                          <span className="text-[length:var(--fs-11)] font-mono font-bold text-indigo-400 shrink-0 w-20">{kad.kadCode}</span>
+                          <span className="text-[length:var(--fs-12)] font-medium flex-1" style={{ color: "var(--foreground)" }}>{kad.kadDescription}</span>
                           <Badge variant="info" className="shrink-0">ΚΥΡΙΑ</Badge>
                         </div>
                       ))}
@@ -613,12 +613,12 @@ function ExpandedRow({ c, countries, jobtypes, businesses, trdgroups, branchRefr
                 {/* Secondary */}
                 {secondaryKads.length > 0 && (
                   <div>
-                    <p className="text-[9px] font-black uppercase tracking-widest mb-2 text-zinc-400/70">Δευτερεύουσες Δραστηριότητες ({secondaryKads.length})</p>
+                    <p className="text-[length:var(--fs-9)] font-black uppercase tracking-widest mb-2 text-zinc-400/70">Δευτερεύουσες Δραστηριότητες ({secondaryKads.length})</p>
                     <div className="space-y-px">
                       {secondaryKads.map((kad) => (
                         <div key={kad.id} className="flex items-center gap-3 rounded-lg px-3 py-2 border border-[var(--border)]/60 hover:bg-[var(--muted)]/30 transition-colors">
-                          <span className="text-[11px] font-mono font-semibold shrink-0 w-20" style={{ color: "var(--muted-foreground)" }}>{kad.kadCode}</span>
-                          <span className="text-[12px] flex-1" style={{ color: "var(--foreground)" }}>{kad.kadDescription}</span>
+                          <span className="text-[length:var(--fs-11)] font-mono font-semibold shrink-0 w-20" style={{ color: "var(--muted-foreground)" }}>{kad.kadCode}</span>
+                          <span className="text-[length:var(--fs-12)] flex-1" style={{ color: "var(--foreground)" }}>{kad.kadDescription}</span>
                           <Badge variant="neutral" className="shrink-0">ΔΕΥΤΕΡ.</Badge>
                         </div>
                       ))}
@@ -636,13 +636,13 @@ function ExpandedRow({ c, countries, jobtypes, businesses, trdgroups, branchRefr
           <div onClick={(e) => e.stopPropagation()} className="space-y-2">
 
             {branchesLoading && (
-              <div className="flex items-center gap-2 py-6 text-[12px]" style={{ color: "var(--muted-foreground)" }}>
+              <div className="flex items-center gap-2 py-6 text-[length:var(--fs-12)]" style={{ color: "var(--muted-foreground)" }}>
                 <Loader2 className="size-3.5 animate-spin" /> Loading branches…
               </div>
             )}
 
             {!branchesLoading && branches && branches.length === 0 && (
-              <div className="flex items-center gap-2.5 py-6 text-[12px]" style={{ color: "var(--muted-foreground)" }}>
+              <div className="flex items-center gap-2.5 py-6 text-[length:var(--fs-12)]" style={{ color: "var(--muted-foreground)" }}>
                 <Building2 className="size-3.5 shrink-0" />
                 No branches yet. Add one manually.
               </div>
@@ -657,14 +657,14 @@ function ExpandedRow({ c, countries, jobtypes, businesses, trdgroups, branchRefr
 
                 {/* Info */}
                 <div className="flex-1 min-w-0 grid grid-cols-2 gap-x-6 gap-y-0.5 sm:grid-cols-3 lg:grid-cols-4">
-                  {b.name    && <span className="col-span-full text-[13px] font-semibold" style={{ color: "var(--foreground)" }}>{b.name}</span>}
-                  {b.code    && <span className="text-[11px] font-mono" style={{ color: "var(--muted-foreground)" }}>#{b.code}</span>}
-                  {b.trdbranch != null && <span className="text-[11px] font-mono" style={{ color: "var(--muted-foreground)" }}>S1: {b.trdbranch}</span>}
-                  {b.address && <span className="col-span-full text-[11px] truncate" style={{ color: "var(--muted-foreground)" }}>{[b.address, b.zip, b.areas, b.district].filter(Boolean).join(", ")}</span>}
-                  {b.phone1  && <span className="text-[11px] font-mono" style={{ color: "var(--foreground)" }}>{b.phone1}</span>}
-                  {b.phone2  && <span className="text-[11px] font-mono" style={{ color: "var(--foreground)" }}>{b.phone2}</span>}
-                  {b.email   && <span className="text-[11px] font-mono truncate" style={{ color: "var(--foreground)" }}>{b.email}</span>}
-                  {b.remarks && <span className="col-span-full text-[11px] mt-1 italic" style={{ color: "var(--muted-foreground)" }}>{b.remarks}</span>}
+                  {b.name    && <span className="col-span-full text-[length:var(--fs-13)] font-semibold" style={{ color: "var(--foreground)" }}>{b.name}</span>}
+                  {b.code    && <span className="text-[length:var(--fs-11)] font-mono" style={{ color: "var(--muted-foreground)" }}>#{b.code}</span>}
+                  {b.trdbranch != null && <span className="text-[length:var(--fs-11)] font-mono" style={{ color: "var(--muted-foreground)" }}>S1: {b.trdbranch}</span>}
+                  {b.address && <span className="col-span-full text-[length:var(--fs-11)] truncate" style={{ color: "var(--muted-foreground)" }}>{[b.address, b.zip, b.areas, b.district].filter(Boolean).join(", ")}</span>}
+                  {b.phone1  && <span className="text-[length:var(--fs-11)] font-mono" style={{ color: "var(--foreground)" }}>{b.phone1}</span>}
+                  {b.phone2  && <span className="text-[length:var(--fs-11)] font-mono" style={{ color: "var(--foreground)" }}>{b.phone2}</span>}
+                  {b.email   && <span className="text-[length:var(--fs-11)] font-mono truncate" style={{ color: "var(--foreground)" }}>{b.email}</span>}
+                  {b.remarks && <span className="col-span-full text-[length:var(--fs-11)] mt-1 italic" style={{ color: "var(--muted-foreground)" }}>{b.remarks}</span>}
                 </div>
 
                 {/* Actions */}
@@ -691,7 +691,7 @@ function ExpandedRow({ c, countries, jobtypes, businesses, trdgroups, branchRefr
             {!branchesLoading && (
               <button
                 onClick={onAddBranch}
-                className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-semibold border border-dashed border-[var(--border)] hover:border-sky-500/40 hover:bg-sky-500/5 transition-colors"
+                className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[length:var(--fs-11)] font-semibold border border-dashed border-[var(--border)] hover:border-sky-500/40 hover:bg-sky-500/5 transition-colors"
                 style={{ color: "var(--muted-foreground)" }}
               >
                 <Plus className="size-3" />
@@ -707,13 +707,13 @@ function ExpandedRow({ c, countries, jobtypes, businesses, trdgroups, branchRefr
           <div onClick={(e) => e.stopPropagation()} className="space-y-2">
 
             {filesLoading && (
-              <div className="flex items-center gap-2 py-6 text-[12px]" style={{ color: "var(--muted-foreground)" }}>
+              <div className="flex items-center gap-2 py-6 text-[length:var(--fs-12)]" style={{ color: "var(--muted-foreground)" }}>
                 <Loader2 className="size-3.5 animate-spin" /> Loading files…
               </div>
             )}
 
             {!filesLoading && files && files.length === 0 && (
-              <div className="flex items-center gap-2.5 py-6 text-[12px]" style={{ color: "var(--muted-foreground)" }}>
+              <div className="flex items-center gap-2.5 py-6 text-[length:var(--fs-12)]" style={{ color: "var(--muted-foreground)" }}>
                 <Paperclip className="size-3.5 shrink-0" />
                 No files uploaded yet.
               </div>
@@ -728,20 +728,20 @@ function ExpandedRow({ c, countries, jobtypes, businesses, trdgroups, branchRefr
 
                 {/* Info */}
                 <div className="flex-1 min-w-0">
-                  <p className="text-[13px] font-semibold truncate" style={{ color: "var(--foreground)" }}>{f.name}</p>
+                  <p className="text-[length:var(--fs-13)] font-semibold truncate" style={{ color: "var(--foreground)" }}>{f.name}</p>
                   <div className="flex items-center gap-1.5 mt-0.5 flex-wrap">
                     {f.type && (
-                      <span className="px-1.5 py-0.5 rounded text-[9px] font-semibold uppercase tracking-wide bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                      <span className="px-1.5 py-0.5 rounded text-[length:var(--fs-9)] font-semibold uppercase tracking-wide bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
                         {f.type}
                       </span>
                     )}
                     {f.section && (
-                      <span className="px-1.5 py-0.5 rounded text-[9px] font-semibold uppercase tracking-wide bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                      <span className="px-1.5 py-0.5 rounded text-[length:var(--fs-9)] font-semibold uppercase tracking-wide bg-amber-500/10 text-amber-400 border border-amber-500/20">
                         {f.section}
                       </span>
                     )}
                   </div>
-                  <p className="text-[10px] font-mono mt-0.5" style={{ color: "var(--muted-foreground)" }}>
+                  <p className="text-[length:var(--fs-10)] font-mono mt-0.5" style={{ color: "var(--muted-foreground)" }}>
                     {formatBytes(f.size)} · {f.mimeType} · {new Date(f.createdAt).toLocaleDateString()}
                   </p>
                 </div>
@@ -773,7 +773,7 @@ function ExpandedRow({ c, countries, jobtypes, businesses, trdgroups, branchRefr
             {!filesLoading && (
               <button
                 onClick={onAddFile}
-                className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-semibold border border-dashed border-[var(--border)] hover:border-indigo-500/40 hover:bg-indigo-500/5 transition-colors"
+                className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[length:var(--fs-11)] font-semibold border border-dashed border-[var(--border)] hover:border-indigo-500/40 hover:bg-indigo-500/5 transition-colors"
                 style={{ color: "var(--muted-foreground)" }}
               >
                 <Plus className="size-3" />
@@ -794,7 +794,7 @@ function ExpandedRow({ c, countries, jobtypes, businesses, trdgroups, branchRefr
                 label={[c.name, c.address, c.city].filter(Boolean).join(" — ")}
               />
             </div>
-            <p className="mt-2 text-[11px] font-mono" style={{ color: "var(--muted-foreground)" }}>
+            <p className="mt-2 text-[length:var(--fs-11)] font-mono" style={{ color: "var(--muted-foreground)" }}>
               {c.latitude.toFixed(6)}, {c.longitude.toFixed(6)}
             </p>
           </div>
@@ -993,15 +993,15 @@ export function CustomersTable({ initialCustomers, total: initialTotal, users }:
   // ─── Cell renderer ───────────────────────────────────────────────────────────
 
   function cellContent(key: string, c: CustomerRow) {
-    const muted = "text-[12px] text-[var(--muted-foreground)] truncate"
-    const fg    = "text-[12px] text-[var(--foreground)] truncate"
+    const muted = "text-[length:var(--fs-12)] text-[var(--muted-foreground)] truncate"
+    const fg    = "text-[length:var(--fs-12)] text-[var(--foreground)] truncate"
     switch (key) {
       case "name":
         return (
           <div>
-            <p className="text-[12px] font-semibold text-[var(--foreground)] truncate">{c.name ?? "—"}</p>
+            <p className="text-[length:var(--fs-12)] font-semibold text-[var(--foreground)] truncate">{c.name ?? "—"}</p>
             {(c.code || c.trdr) && (
-              <p className="text-[11px] font-mono text-[var(--muted-foreground)] truncate mt-0.5">
+              <p className="text-[length:var(--fs-11)] font-mono text-[var(--muted-foreground)] truncate mt-0.5">
                 {[c.code, c.trdr != null ? `#${c.trdr}` : null].filter(Boolean).join(" · ")}
               </p>
             )}
@@ -1064,18 +1064,18 @@ export function CustomersTable({ initialCustomers, total: initialTotal, users }:
     <div className="flex flex-col gap-3">
 
       {kadResult && (
-        <div className={cn("flex items-center gap-2 rounded-xl px-3 py-2.5 text-[12px]", kadResult.ok ? "bg-emerald-500/10" : "bg-red-500/10")}>
+        <div className={cn("flex items-center gap-2 rounded-xl px-3 py-2.5 text-[length:var(--fs-12)]", kadResult.ok ? "bg-emerald-500/10" : "bg-red-500/10")}>
           {kadResult.ok ? <CheckCircle2 className="size-4 text-emerald-500 shrink-0" /> : <XCircle className="size-4 text-red-500 shrink-0" />}
           <span style={{ color: kadResult.ok ? "#16a34a" : "#dc2626" }}>{kadResult.msg}</span>
-          <button className="ml-auto text-[10px] underline text-[var(--muted-foreground)]" onClick={() => setKadResult(null)}>dismiss</button>
+          <button className="ml-auto text-[length:var(--fs-10)] underline text-[var(--muted-foreground)]" onClick={() => setKadResult(null)}>dismiss</button>
         </div>
       )}
 
       {geoResult && (
-        <div className={cn("flex items-center gap-2 rounded-xl px-3 py-2.5 text-[12px]", geoResult.ok ? "bg-emerald-500/10" : "bg-red-500/10")}>
+        <div className={cn("flex items-center gap-2 rounded-xl px-3 py-2.5 text-[length:var(--fs-12)]", geoResult.ok ? "bg-emerald-500/10" : "bg-red-500/10")}>
           {geoResult.ok ? <CheckCircle2 className="size-4 text-emerald-500 shrink-0" /> : <XCircle className="size-4 text-red-500 shrink-0" />}
           <span style={{ color: geoResult.ok ? "#16a34a" : "#dc2626" }}>{geoResult.msg}</span>
-          <button className="ml-auto text-[10px] underline text-[var(--muted-foreground)]" onClick={() => setGeoResult(null)}>dismiss</button>
+          <button className="ml-auto text-[length:var(--fs-10)] underline text-[var(--muted-foreground)]" onClick={() => setGeoResult(null)}>dismiss</button>
         </div>
       )}
 

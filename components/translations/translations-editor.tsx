@@ -127,11 +127,11 @@ export function TranslationsEditor({ initialEntries }: Props) {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={t("searchPlaceholder")}
-            className="w-full rounded-md border border-[var(--border)] bg-[var(--background)] pl-8 pr-3 py-2 text-[13px] outline-none focus:ring-2 focus:ring-indigo-500/30"
+            className="w-full rounded-md border border-[var(--border)] bg-[var(--background)] pl-8 pr-3 py-2 text-[length:var(--fs-13)] outline-none focus:ring-2 focus:ring-indigo-500/30"
           />
         </div>
 
-        <label className="flex items-center gap-1.5 text-[12px] text-[var(--muted-foreground)] select-none">
+        <label className="flex items-center gap-1.5 text-[length:var(--fs-12)] text-[var(--muted-foreground)] select-none">
           <input type="checkbox" checked={missingOnly} onChange={(e) => setMissingOnly(e.target.checked)} />
           {t("missingOnly")}
         </label>
@@ -140,7 +140,7 @@ export function TranslationsEditor({ initialEntries }: Props) {
           type="button"
           onClick={translateAllMissing}
           disabled={bulkPending || translatingKey !== null}
-          className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] px-2.5 py-1.5 text-[12px] font-medium hover:bg-[var(--accent)] hover:text-[var(--accent-foreground)] disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] px-2.5 py-1.5 text-[length:var(--fs-12)] font-medium hover:bg-[var(--accent)] hover:text-[var(--accent-foreground)] disabled:opacity-50"
         >
           {bulkPending ? <Loader2 className="size-3.5 animate-spin" /> : <Sparkles className="size-3.5 text-violet-400" />}
           {t("translateAllMissing")}
@@ -150,7 +150,7 @@ export function TranslationsEditor({ initialEntries }: Props) {
           type="button"
           onClick={save}
           disabled={dirtyCount === 0 || savePending}
-          className="inline-flex items-center gap-1.5 rounded-md bg-indigo-600 hover:bg-indigo-500 px-3 py-1.5 text-[12px] font-medium text-white disabled:opacity-50 disabled:cursor-not-allowed"
+          className="inline-flex items-center gap-1.5 rounded-md bg-indigo-600 hover:bg-indigo-500 px-3 py-1.5 text-[length:var(--fs-12)] font-medium text-white disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {savePending ? <Loader2 className="size-3.5 animate-spin" /> : <Save className="size-3.5" />}
           {t("saveChanges", { count: dirtyCount })}
@@ -161,7 +161,7 @@ export function TranslationsEditor({ initialEntries }: Props) {
       {feedback && (
         <div
           className={cn(
-            "flex items-start gap-2 rounded-md border px-3 py-2 text-[12px]",
+            "flex items-start gap-2 rounded-md border px-3 py-2 text-[length:var(--fs-12)]",
             feedback.kind === "ok"
               ? "border-emerald-500/30 bg-emerald-500/5 text-emerald-300"
               : "border-rose-500/30 bg-rose-500/5 text-rose-300",
@@ -173,13 +173,13 @@ export function TranslationsEditor({ initialEntries }: Props) {
       )}
 
       {/* Counts */}
-      <p className="text-[12px] text-[var(--muted-foreground)]">
+      <p className="text-[length:var(--fs-12)] text-[var(--muted-foreground)]">
         {t("showing", { filtered: filteredCount, total: entries.length })}
       </p>
 
       {/* Table */}
       <div className="rounded-lg border border-[var(--border)] overflow-hidden">
-        <table className="w-full text-[12px]">
+        <table className="w-full text-[length:var(--fs-12)]">
           <thead className="bg-[var(--muted)]/40 text-[var(--muted-foreground)]">
             <tr>
               <th className="text-left px-3 py-2 font-medium w-[28%]">{t("colKey")}</th>
@@ -201,7 +201,7 @@ export function TranslationsEditor({ initialEntries }: Props) {
                     isDirty && "bg-amber-500/5",
                   )}
                 >
-                  <td className="px-3 py-2 font-mono text-[11px] text-[var(--muted-foreground)] break-all">
+                  <td className="px-3 py-2 font-mono text-[length:var(--fs-11)] text-[var(--muted-foreground)] break-all">
                     {entry.path}
                   </td>
                   {locales.map((loc) => {
@@ -216,7 +216,7 @@ export function TranslationsEditor({ initialEntries }: Props) {
                             onChange={(e) => setValue(entry.path, loc, e.target.value)}
                             rows={1}
                             className={cn(
-                              "flex-1 resize-y min-h-[34px] rounded-md border bg-[var(--background)] px-2 py-1.5 text-[12px] outline-none focus:ring-2 focus:ring-indigo-500/30",
+                              "flex-1 resize-y min-h-[34px] rounded-md border bg-[var(--background)] px-2 py-1.5 text-[length:var(--fs-12)] outline-none focus:ring-2 focus:ring-indigo-500/30",
                               isEmpty ? "border-rose-500/40" : "border-[var(--border)]",
                             )}
                           />

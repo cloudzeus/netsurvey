@@ -152,7 +152,7 @@ function CompanyForm({ initial }: { initial: CompanySettings }) {
 
       {/* Logo upload */}
       <div>
-        <p className="block text-[11px] font-medium text-[var(--muted-foreground)] mb-2">Company Logo</p>
+        <p className="block text-[length:var(--fs-11)] font-medium text-[var(--muted-foreground)] mb-2">Company Logo</p>
         <div className="flex items-center gap-4">
           <div className="relative size-16 rounded-lg border border-[var(--border)] bg-[var(--muted)] flex items-center justify-center overflow-hidden flex-shrink-0">
             {logo ? (
@@ -182,8 +182,8 @@ function CompanyForm({ initial }: { initial: CompanySettings }) {
                 </button>
               )}
             </div>
-            <p className="text-[10px] text-[var(--muted-foreground)]">PNG, JPG, SVG or WebP — max 5 MB</p>
-            {logoError && <p className="text-[10px] text-[var(--destructive)]">{logoError}</p>}
+            <p className="text-[length:var(--fs-10)] text-[var(--muted-foreground)]">PNG, JPG, SVG or WebP — max 5 MB</p>
+            {logoError && <p className="text-[length:var(--fs-10)] text-[var(--destructive)]">{logoError}</p>}
           </div>
           <input
             ref={fileInputRef}

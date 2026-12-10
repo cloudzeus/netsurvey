@@ -161,7 +161,7 @@ export function RbacMatrix({
     <div className="space-y-5">
       {/* ADMIN notice */}
       <div
-        className="flex items-center gap-2.5 px-4 py-3 rounded-xl text-[12px]"
+        className="flex items-center gap-2.5 px-4 py-3 rounded-xl text-[length:var(--fs-12)]"
         style={{ background: "#ede9fe", border: "1px solid #c4b5fd" }}
       >
         <ShieldCheck className="size-4 flex-shrink-0" style={{ color: "#6d28d9" }} />
@@ -172,7 +172,7 @@ export function RbacMatrix({
 
       {error && (
         <div
-          className="flex items-center gap-2.5 px-4 py-3 rounded-xl text-[12px]"
+          className="flex items-center gap-2.5 px-4 py-3 rounded-xl text-[length:var(--fs-12)]"
           style={{ background: "var(--danger-light)", border: "1px solid #fca5a5" }}
         >
           <ShieldAlert className="size-4 flex-shrink-0" style={{ color: "var(--danger)" }} />
@@ -190,7 +190,7 @@ export function RbacMatrix({
             <button
               key={role}
               onClick={() => setActiveRole(role)}
-              className="flex items-center gap-2 px-4 py-2 rounded-lg text-[13px] font-medium transition-all duration-150"
+              className="flex items-center gap-2 px-4 py-2 rounded-lg text-[length:var(--fs-13)] font-medium transition-all duration-150"
               style={{
                 background: active ? meta.bg : "var(--surface)",
                 border: `1.5px solid ${active ? meta.color : "var(--border)"}`,
@@ -200,7 +200,7 @@ export function RbacMatrix({
             >
               <span>{meta.label}</span>
               <span
-                className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full"
+                className="text-[length:var(--fs-10)] font-semibold px-1.5 py-0.5 rounded-full"
                 style={{ background: active ? meta.color : "var(--border)", color: active ? "#fff" : "var(--foreground-muted)" }}
               >
                 {count}
@@ -215,18 +215,18 @@ export function RbacMatrix({
         className="rounded-xl overflow-hidden"
         style={{ background: "var(--surface)", border: "1px solid var(--border)", boxShadow: "var(--shadow-xs)" }}
       >
-        <table className="w-full text-[13px]" style={{ borderCollapse: "collapse" }}>
+        <table className="w-full text-[length:var(--fs-13)]" style={{ borderCollapse: "collapse" }}>
           <thead>
             <tr style={{ borderBottom: "1px solid var(--border)", background: "var(--background)" }}>
-              <th className="px-5 py-3 text-left text-[11px] font-semibold uppercase tracking-wider w-56" style={{ color: "var(--foreground-muted)" }}>
+              <th className="px-5 py-3 text-left text-[length:var(--fs-11)] font-semibold uppercase tracking-wider w-56" style={{ color: "var(--foreground-muted)" }}>
                 Resource
               </th>
               {ACTIONS.map(a => (
-                <th key={a.key} className="px-4 py-3 text-center text-[11px] font-semibold uppercase tracking-wider w-24" style={{ color: "var(--foreground-muted)" }}>
+                <th key={a.key} className="px-4 py-3 text-center text-[length:var(--fs-11)] font-semibold uppercase tracking-wider w-24" style={{ color: "var(--foreground-muted)" }}>
                   {a.label}
                 </th>
               ))}
-              <th className="px-5 py-3 text-center text-[11px] font-semibold uppercase tracking-wider w-28" style={{ color: "var(--foreground-muted)" }}>
+              <th className="px-5 py-3 text-center text-[length:var(--fs-11)] font-semibold uppercase tracking-wider w-28" style={{ color: "var(--foreground-muted)" }}>
                 All
               </th>
             </tr>
@@ -267,7 +267,7 @@ export function RbacMatrix({
                           }
                         }
                       }}
-                      className="mx-auto flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-medium transition-colors"
+                      className="mx-auto flex items-center gap-1 px-2.5 py-1 rounded-md text-[length:var(--fs-11)] font-medium transition-colors"
                       style={{
                         background: allGranted ? "#dcfce7" : "var(--background)",
                         border: `1px solid ${allGranted ? "#16a34a" : "var(--border-strong)"}`,
@@ -284,7 +284,7 @@ export function RbacMatrix({
         </table>
       </div>
 
-      <p className="text-[11px]" style={{ color: "var(--foreground-subtle)" }}>
+      <p className="text-[length:var(--fs-11)]" style={{ color: "var(--foreground-subtle)" }}>
         Changes are saved immediately per toggle. Permissions take effect on next page load for active sessions.
       </p>
     </div>

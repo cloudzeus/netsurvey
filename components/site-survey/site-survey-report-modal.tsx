@@ -142,8 +142,8 @@ function formatAnswer(
 function ReportDeviceField({ label, value, mono = false }: { label: string; value: string; mono?: boolean }) {
   return (
     <div>
-      <p className="text-[9px] font-bold uppercase tracking-wider mb-0.5" style={{ color: "var(--muted-foreground)" }}>{label}</p>
-      <p className={cn("text-[12px]", mono && "font-mono")} style={{ color: value === "—" ? "var(--muted-foreground)" : "var(--foreground)" }}>
+      <p className="text-[length:var(--fs-9)] font-bold uppercase tracking-wider mb-0.5" style={{ color: "var(--muted-foreground)" }}>{label}</p>
+      <p className={cn("text-[length:var(--fs-12)]", mono && "font-mono")} style={{ color: value === "—" ? "var(--muted-foreground)" : "var(--foreground)" }}>
         {value}
       </p>
     </div>
@@ -178,8 +178,8 @@ function SectionBlock({
         <div className={cn("size-7 rounded-lg flex items-center justify-center", colors.badge, "border")}>
           {icon}
         </div>
-        <p className="text-[14px] font-bold flex-1" style={{ color: "var(--foreground)" }}>{label}</p>
-        <span className={cn("text-[11px] font-semibold px-2.5 py-1 rounded-full border tabular-nums",
+        <p className="text-[length:var(--fs-14)] font-bold flex-1" style={{ color: "var(--foreground)" }}>{label}</p>
+        <span className={cn("text-[length:var(--fs-11)] font-semibold px-2.5 py-1 rounded-full border tabular-nums",
           answered === questions.length && questions.length > 0
             ? "bg-emerald-950/70 text-emerald-300 border-emerald-800/50"
             : "bg-zinc-800/80 text-zinc-400 border-zinc-700/60"
@@ -199,22 +199,22 @@ function SectionBlock({
               <div key={q.id} className="px-5 py-4 hover:bg-[var(--muted)]/20 transition-colors">
                 <div className="flex items-center gap-3 mb-3">
                   <span className={cn(
-                    "size-6 rounded-full flex items-center justify-center text-[10px] font-black tabular-nums border shrink-0",
+                    "size-6 rounded-full flex items-center justify-center text-[length:var(--fs-10)] font-black tabular-nums border shrink-0",
                     devices.length > 0
                       ? "bg-emerald-950/70 text-emerald-300 border-emerald-800/50"
                       : "bg-zinc-800/80 text-zinc-400 border-zinc-700/60",
                   )}>
                     {devices.length > 0 ? <CheckCircle2 className="size-3.5 text-emerald-400" /> : idx + 1}
                   </span>
-                  <p className="text-[13px] font-semibold" style={{ color: "var(--foreground)" }}>{q.label}</p>
+                  <p className="text-[length:var(--fs-13)] font-semibold" style={{ color: "var(--foreground)" }}>{q.label}</p>
                   {devices.length > 0 && (
-                    <span className="text-[11px] font-semibold text-emerald-400 tabular-nums">
+                    <span className="text-[length:var(--fs-11)] font-semibold text-emerald-400 tabular-nums">
                       {devices.length} device{devices.length !== 1 ? "s" : ""}
                     </span>
                   )}
                 </div>
                 {devices.length === 0 ? (
-                  <p className="ml-9 text-[12px] italic" style={{ color: "var(--muted-foreground)" }}>No devices recorded</p>
+                  <p className="ml-9 text-[length:var(--fs-12)] italic" style={{ color: "var(--muted-foreground)" }}>No devices recorded</p>
                 ) : (
                   <div className="ml-9 space-y-1.5">
                     {devices.map((d, di) => (
@@ -236,7 +236,7 @@ function SectionBlock({
             <div key={q.id} className="flex gap-4 px-5 py-4 hover:bg-[var(--muted)]/20 transition-colors">
               <div className="flex flex-col items-center gap-1 pt-0.5 shrink-0">
                 <span className={cn(
-                  "size-6 rounded-full flex items-center justify-center text-[10px] font-black tabular-nums border",
+                  "size-6 rounded-full flex items-center justify-center text-[length:var(--fs-10)] font-black tabular-nums border",
                   isAnswered
                     ? "bg-emerald-950/70 text-emerald-300 border-emerald-800/50"
                     : "bg-zinc-800/80 text-zinc-400 border-zinc-700/60",
@@ -245,11 +245,11 @@ function SectionBlock({
                 </span>
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-[13px] font-semibold leading-snug mb-2" style={{ color: "var(--foreground)" }}>
+                <p className="text-[length:var(--fs-13)] font-semibold leading-snug mb-2" style={{ color: "var(--foreground)" }}>
                   {q.label}
                 </p>
                 <div className={cn(
-                  "rounded-lg px-3 py-2 text-[13px] border whitespace-pre-wrap",
+                  "rounded-lg px-3 py-2 text-[length:var(--fs-13)] border whitespace-pre-wrap",
                   isAnswered
                     ? "bg-[var(--muted)]/30 border-[var(--border)] text-[var(--foreground)]"
                     : "bg-[var(--muted)]/10 border-dashed border-[var(--border)] text-[var(--muted-foreground)] italic",
@@ -341,20 +341,20 @@ export function SiteSurveyReportModal({ open, onClose, survey }: Props) {
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 flex-wrap mb-1">
                   <span className={cn(
-                    "inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold border",
+                    "inline-flex items-center rounded-full px-2.5 py-0.5 text-[length:var(--fs-11)] font-semibold border",
                     STATUS_STYLES[survey.status] ?? STATUS_STYLES.DRAFT
                   )}>
                     {STATUS_LABELS[survey.status] ?? survey.status}
                   </span>
-                  <span className="text-[11px] text-[var(--muted-foreground)]">
+                  <span className="text-[length:var(--fs-11)] text-[var(--muted-foreground)]">
                     {new Date(survey.date).toLocaleDateString("el-GR")}
                   </span>
                 </div>
-                <Dialog.Title className="text-[18px] font-bold leading-tight truncate" style={{ color: "var(--foreground)" }}>
+                <Dialog.Title className="text-[length:var(--fs-18)] font-bold leading-tight truncate" style={{ color: "var(--foreground)" }}>
                   {survey.name}
                 </Dialog.Title>
                 {survey.description && (
-                  <p className="text-[12px] mt-1 leading-relaxed line-clamp-2" style={{ color: "var(--muted-foreground)" }}>
+                  <p className="text-[length:var(--fs-12)] mt-1 leading-relaxed line-clamp-2" style={{ color: "var(--muted-foreground)" }}>
                     {survey.description}
                   </p>
                 )}
@@ -364,7 +364,7 @@ export function SiteSurveyReportModal({ open, onClose, survey }: Props) {
                 <button
                   onClick={handleExport}
                   disabled={loading || exporting}
-                  className="flex items-center gap-2 rounded-xl px-4 py-2 text-[12px] font-semibold bg-indigo-500 hover:bg-indigo-600 text-white transition-colors disabled:opacity-60 disabled:pointer-events-none shadow-sm"
+                  className="flex items-center gap-2 rounded-xl px-4 py-2 text-[length:var(--fs-12)] font-semibold bg-indigo-500 hover:bg-indigo-600 text-white transition-colors disabled:opacity-60 disabled:pointer-events-none shadow-sm"
                 >
                   {exporting
                     ? <><Loader2 className="size-3.5 animate-spin" /> Exporting…</>
@@ -380,7 +380,7 @@ export function SiteSurveyReportModal({ open, onClose, survey }: Props) {
             </div>
 
             {/* ── Meta strip ── */}
-            <div className="flex items-center gap-6 px-6 py-3 border-b border-[var(--border)] bg-[var(--muted)]/10 text-[12px] shrink-0 flex-wrap">
+            <div className="flex items-center gap-6 px-6 py-3 border-b border-[var(--border)] bg-[var(--muted)]/10 text-[length:var(--fs-12)] shrink-0 flex-wrap">
               <span className="flex items-center gap-1.5" style={{ color: "var(--muted-foreground)" }}>
                 <Building2 className="size-3.5 shrink-0 text-indigo-400" />
                 <span className="font-medium" style={{ color: "var(--foreground)" }}>
@@ -412,7 +412,7 @@ export function SiteSurveyReportModal({ open, onClose, survey }: Props) {
                       }}
                     />
                   </div>
-                  <span className="text-[11px] tabular-nums font-semibold">
+                  <span className="text-[length:var(--fs-11)] tabular-nums font-semibold">
                     {totalAnswered}/{totalQuestions}
                   </span>
                 </span>
@@ -422,14 +422,14 @@ export function SiteSurveyReportModal({ open, onClose, survey }: Props) {
             {/* ── Body ── */}
             <div className="flex-1 overflow-y-auto px-6 py-5">
               {loading && (
-                <div className="flex items-center justify-center gap-3 py-16 text-[13px]" style={{ color: "var(--muted-foreground)" }}>
+                <div className="flex items-center justify-center gap-3 py-16 text-[length:var(--fs-13)]" style={{ color: "var(--muted-foreground)" }}>
                   <Loader2 className="size-5 animate-spin text-indigo-400" />
                   Loading survey data…
                 </div>
               )}
 
               {!loading && error && (
-                <div className="flex items-center gap-2 rounded-xl border border-rose-500/20 bg-rose-500/8 px-4 py-3 text-[13px] text-rose-400">
+                <div className="flex items-center gap-2 rounded-xl border border-rose-500/20 bg-rose-500/8 px-4 py-3 text-[length:var(--fs-13)] text-rose-400">
                   {error}
                 </div>
               )}
@@ -449,7 +449,7 @@ export function SiteSurveyReportModal({ open, onClose, survey }: Props) {
                   })}
 
                   {survey.sections.length === 0 && (
-                    <p className="text-center py-12 text-[13px]" style={{ color: "var(--muted-foreground)" }}>
+                    <p className="text-center py-12 text-[length:var(--fs-13)]" style={{ color: "var(--muted-foreground)" }}>
                       No sections configured for this survey.
                     </p>
                   )}

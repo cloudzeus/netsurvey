@@ -92,7 +92,7 @@ type SortDir = "asc" | "desc"
 function SectionBadge({ section }: { section: SurveySection }) {
   const c = SECTION_COLORS[section]
   return (
-    <span className="inline-flex items-center gap-1 rounded-sm px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide whitespace-nowrap"
+    <span className="inline-flex items-center gap-1 rounded-sm px-1.5 py-0.5 text-[length:var(--fs-11)] font-semibold uppercase tracking-wide whitespace-nowrap"
       style={{ background: c.bg, color: c.fg }}>
       <span className="size-1.5 rounded-full" style={{ background: c.fg }} />
       {SECTION_LABELS[section]}
@@ -103,7 +103,7 @@ function SectionBadge({ section }: { section: SurveySection }) {
 function TypeBadge({ type }: { type: QuestionType }) {
   const c = TYPE_COLORS[type]
   return (
-    <span className="inline-flex items-center gap-1 rounded-sm px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide whitespace-nowrap"
+    <span className="inline-flex items-center gap-1 rounded-sm px-1.5 py-0.5 text-[length:var(--fs-11)] font-semibold uppercase tracking-wide whitespace-nowrap"
       style={{ background: c.bg, color: c.fg }}>
       <span className="size-1.5 rounded-full" style={{ background: c.fg }} />
       {TYPE_LABELS[type]}
@@ -151,7 +151,7 @@ function OptionsEditor({ options, onChange }: {
     <div className="space-y-2">
       <div className="flex flex-wrap gap-1.5 min-h-8">
         {options.map((opt, i) => (
-          <span key={i} className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[12px] font-medium border"
+          <span key={i} className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[length:var(--fs-12)] font-medium border"
             style={{ background: "var(--muted)", border: "1px solid var(--border)", color: "var(--foreground)" }}>
             {opt}
             <button type="button" onClick={() => onChange(options.filter((_, j) => j !== i))}
@@ -161,7 +161,7 @@ function OptionsEditor({ options, onChange }: {
           </span>
         ))}
         {options.length === 0 && (
-          <span className="text-[12px]" style={{ color: "var(--foreground-muted)" }}>No options yet</span>
+          <span className="text-[length:var(--fs-12)]" style={{ color: "var(--foreground-muted)" }}>No options yet</span>
         )}
       </div>
       <div className="flex gap-2">
@@ -170,7 +170,7 @@ function OptionsEditor({ options, onChange }: {
           onChange={e => setDraft(e.target.value)}
           onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); add() } }}
           placeholder="Type option and press Enter…"
-          className="input-field flex-1 text-[12px]"
+          className="input-field flex-1 text-[length:var(--fs-12)]"
         />
         <Btn variant="secondary" size="sm" onClick={add} type="button">Add</Btn>
       </div>
@@ -231,14 +231,14 @@ function QuestionForm({
   return (
     <div className="space-y-4">
       {error && (
-        <p className="text-[12px] px-3 py-2 rounded-lg"
+        <p className="text-[length:var(--fs-12)] px-3 py-2 rounded-lg"
           style={{ background: "var(--danger-light)", color: "var(--danger-fg)" }}>{error}</p>
       )}
 
       {/* Section + Type row */}
       <div className="grid grid-cols-2 gap-3">
         <div className="space-y-1.5">
-          <label className="text-[11px] font-semibold uppercase tracking-wide"
+          <label className="text-[length:var(--fs-11)] font-semibold uppercase tracking-wide"
             style={{ color: "var(--foreground-muted)" }}>Section *</label>
           <select value={form.section} onChange={e => onChange({ section: e.target.value as SurveySection })}
             className="input-field">
@@ -246,7 +246,7 @@ function QuestionForm({
           </select>
         </div>
         <div className="space-y-1.5">
-          <label className="text-[11px] font-semibold uppercase tracking-wide"
+          <label className="text-[length:var(--fs-11)] font-semibold uppercase tracking-wide"
             style={{ color: "var(--foreground-muted)" }}>Answer Type *</label>
           <select value={form.type} onChange={e => {
             const t = e.target.value as QuestionType
@@ -259,7 +259,7 @@ function QuestionForm({
 
       {/* Label */}
       <div className="space-y-1.5">
-        <label className="text-[11px] font-semibold uppercase tracking-wide"
+        <label className="text-[length:var(--fs-11)] font-semibold uppercase tracking-wide"
           style={{ color: "var(--foreground-muted)" }}>Question Label *</label>
         <textarea
           value={form.label}
@@ -273,17 +273,17 @@ function QuestionForm({
       {/* Key + Order row */}
       <div className="grid grid-cols-[1fr_100px] gap-3">
         <div className="space-y-1.5">
-          <label className="text-[11px] font-semibold uppercase tracking-wide"
+          <label className="text-[length:var(--fs-11)] font-semibold uppercase tracking-wide"
             style={{ color: "var(--foreground-muted)" }}>Key * <span className="normal-case font-normal opacity-70">(unique, snake_case)</span></label>
           <input
             value={form.key}
             onChange={e => onChange({ key: e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, "_") })}
             placeholder="e.g. hw_internet_failover"
-            className="input-field font-mono text-[12px]"
+            className="input-field font-mono text-[length:var(--fs-12)]"
           />
         </div>
         <div className="space-y-1.5">
-          <label className="text-[11px] font-semibold uppercase tracking-wide"
+          <label className="text-[length:var(--fs-11)] font-semibold uppercase tracking-wide"
             style={{ color: "var(--foreground-muted)" }}>Order</label>
           <input
             type="number"
@@ -300,14 +300,14 @@ function QuestionForm({
         <div className="space-y-3 rounded-xl border border-[var(--border)] p-4"
           style={{ background: "var(--muted)" }}>
           <div className="flex items-center justify-between">
-            <p className="text-[11px] font-bold uppercase tracking-wide"
+            <p className="text-[length:var(--fs-11)] font-bold uppercase tracking-wide"
               style={{ color: "var(--foreground-muted)" }}>Options source</p>
             <div className="flex gap-1 p-0.5 rounded-lg border border-[var(--border)]"
               style={{ background: "var(--surface)" }}>
               {(["source", "static"] as const).map(mode => (
                 <button key={mode} type="button"
                   onClick={() => onChange({ optionsMode: mode })}
-                  className="px-2.5 py-1 rounded-md text-[11px] font-semibold transition-colors"
+                  className="px-2.5 py-1 rounded-md text-[length:var(--fs-11)] font-semibold transition-colors"
                   style={{
                     background: form.optionsMode === mode ? "var(--primary)" : "transparent",
                     color: form.optionsMode === mode ? "white" : "var(--foreground-muted)",
@@ -324,15 +324,15 @@ function QuestionForm({
                 value={form.optionsSource}
                 onChange={e => onChange({ optionsSource: e.target.value })}
                 placeholder="e.g. brand:SECURITY or software_product:ERP"
-                className="input-field font-mono text-[12px]"
+                className="input-field font-mono text-[length:var(--fs-12)]"
               />
-              <details className="text-[11px]" style={{ color: "var(--foreground-muted)" }}>
+              <details className="text-[length:var(--fs-11)]" style={{ color: "var(--foreground-muted)" }}>
                 <summary className="cursor-pointer select-none">Available sources</summary>
                 <div className="mt-1.5 flex flex-wrap gap-1">
                   {OPTIONS_SOURCE_HINTS.map(h => (
                     <button key={h} type="button"
                       onClick={() => onChange({ optionsSource: h })}
-                      className="font-mono px-1.5 py-0.5 rounded text-[10px] border hover:border-indigo-400 transition-colors"
+                      className="font-mono px-1.5 py-0.5 rounded text-[length:var(--fs-10)] border hover:border-indigo-400 transition-colors"
                       style={{ border: "1px solid var(--border)", background: "var(--surface)", color: "var(--foreground-muted)" }}>
                       {h}
                     </button>
@@ -355,7 +355,7 @@ function QuestionForm({
       <label className="flex items-center gap-2.5 cursor-pointer">
         <input type="checkbox" checked={form.isActive} onChange={e => onChange({ isActive: e.target.checked })}
           className="rounded" />
-        <span className="text-[13px]" style={{ color: "var(--foreground)" }}>Active (shown in wizard)</span>
+        <span className="text-[length:var(--fs-13)]" style={{ color: "var(--foreground)" }}>Active (shown in wizard)</span>
       </label>
     </div>
   )
@@ -417,8 +417,8 @@ function AddDialog({ onSuccess }: { onSuccess: (q: SurveyQuestionRow) => void })
             {/* Header */}
             <div className="flex items-center justify-between pb-4 flex-shrink-0">
               <div>
-                <h2 className="text-[15px] font-semibold" style={{ color: "var(--foreground)" }}>Add question</h2>
-                <p className="text-[12px] mt-0.5" style={{ color: "var(--foreground-muted)" }}>Fill in the details below and click Create.</p>
+                <h2 className="text-[length:var(--fs-15)] font-semibold" style={{ color: "var(--foreground)" }}>Add question</h2>
+                <p className="text-[length:var(--fs-12)] mt-0.5" style={{ color: "var(--foreground-muted)" }}>Fill in the details below and click Create.</p>
               </div>
               <button onClick={close}
                 className="p-1.5 rounded-lg transition-colors"
@@ -498,8 +498,8 @@ function EditDialog({ question, onSuccess, onClose }: {
         {/* Header */}
         <div className="flex items-center justify-between pb-4 flex-shrink-0">
           <div>
-            <h2 className="text-[15px] font-semibold" style={{ color: "var(--foreground)" }}>Edit question</h2>
-            <p className="text-[12px] mt-0.5" style={{ color: "var(--foreground-muted)" }}>
+            <h2 className="text-[length:var(--fs-15)] font-semibold" style={{ color: "var(--foreground)" }}>Edit question</h2>
+            <p className="text-[length:var(--fs-12)] mt-0.5" style={{ color: "var(--foreground-muted)" }}>
               Editing <span className="font-mono" style={{ color: "var(--primary)" }}>{question.key}</span>
             </p>
           </div>
@@ -536,7 +536,7 @@ function ColumnPicker({ visibleCols, onToggle }: {
   return (
     <DropdownMenu.Root>
       <DropdownMenu.Trigger asChild>
-        <button className="flex items-center gap-1.5 px-2.5 h-[30px] rounded-lg text-[12px] font-medium"
+        <button className="flex items-center gap-1.5 px-2.5 h-[30px] rounded-lg text-[length:var(--fs-12)] font-medium"
           style={{ background: "#fff", border: "1px solid var(--border)", color: "var(--foreground-muted)",
             boxShadow: "0 1px 2px rgba(0,0,0,0.04)" }}>
           <Columns3 className="size-3.5" />Columns
@@ -549,7 +549,7 @@ function ColumnPicker({ visibleCols, onToggle }: {
           {COLUMNS.filter(c => !c.alwaysVisible).map(col => (
             <DropdownMenu.Item key={col.key}
               onSelect={e => { e.preventDefault(); onToggle(col.key) }}
-              className="flex items-center gap-2 px-2.5 py-1.5 rounded-md text-[13px] cursor-pointer select-none outline-none"
+              className="flex items-center gap-2 px-2.5 py-1.5 rounded-md text-[length:var(--fs-13)] cursor-pointer select-none outline-none"
               style={{ color: "var(--foreground)" }}
               onMouseEnter={e => ((e.currentTarget as HTMLElement).style.background = "var(--muted)")}
               onMouseLeave={e => ((e.currentTarget as HTMLElement).style.background = "transparent")}>
@@ -574,7 +574,7 @@ function SectionFilter({ value, onChange }: {
       {(["ALL", ...SECTIONS] as const).map(s => (
         <button key={s} type="button"
           onClick={() => onChange(s)}
-          className="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors"
+          className="px-2.5 py-1 rounded-lg text-[length:var(--fs-11)] font-semibold transition-colors"
           style={{
             background: value === s ? "var(--primary)" : "var(--muted)",
             color: value === s ? "white" : "var(--foreground-muted)",
@@ -675,15 +675,15 @@ export function SurveyQuestionsTable({ initialQuestions }: { initialQuestions: S
           <div className="flex items-center gap-3 flex-1">
             {selected.size > 0 ? (
               <>
-                <span className="text-[13px] font-medium" style={{ color: "var(--foreground)" }}>
+                <span className="text-[length:var(--fs-13)] font-medium" style={{ color: "var(--foreground)" }}>
                   {selected.size} selected
                 </span>
                 <button onClick={handleBulkDelete}
-                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[12px] font-medium"
+                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[length:var(--fs-12)] font-medium"
                   style={{ background: "var(--danger-light)", color: "var(--danger-fg)", border: "1px solid #fca5a5" }}>
                   <Trash2 className="size-3.5" />Delete selected
                 </button>
-                <button onClick={() => setSelected(new Set())} className="text-[12px]"
+                <button onClick={() => setSelected(new Set())} className="text-[length:var(--fs-12)]"
                   style={{ color: "var(--foreground-muted)" }}>Clear</button>
               </>
             ) : (
@@ -704,7 +704,7 @@ export function SurveyQuestionsTable({ initialQuestions }: { initialQuestions: S
 
         {/* Table */}
         <div className="overflow-x-auto">
-          <table className="text-[13px]"
+          <table className="text-[length:var(--fs-13)]"
             style={{ borderCollapse: "collapse", tableLayout: "fixed", width: "100%" }}>
             <colgroup>
               <col style={{ width: 44 }} />
@@ -727,7 +727,7 @@ export function SurveyQuestionsTable({ initialQuestions }: { initialQuestions: S
                   <th key={col.key} className="px-4 py-3 text-left">
                     {col.sortable ? (
                       <button onClick={() => toggleSort(col.key)}
-                        className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider select-none"
+                        className="flex items-center gap-1 text-[length:var(--fs-11)] font-semibold uppercase tracking-wider select-none"
                         style={{ color: sortKey === col.key ? "var(--foreground)" : "var(--foreground-muted)" }}>
                         {col.label}
                         {sortKey === col.key
@@ -735,7 +735,7 @@ export function SurveyQuestionsTable({ initialQuestions }: { initialQuestions: S
                           : <ChevronsUpDown className="size-3 opacity-30" />}
                       </button>
                     ) : (
-                      <span className="text-[11px] font-semibold uppercase tracking-wider"
+                      <span className="text-[length:var(--fs-11)] font-semibold uppercase tracking-wider"
                         style={{ color: "var(--foreground-muted)" }}>{col.label}</span>
                     )}
                   </th>
@@ -747,7 +747,7 @@ export function SurveyQuestionsTable({ initialQuestions }: { initialQuestions: S
               {filtered.length === 0 ? (
                 <tr>
                   <td colSpan={visibleColDefs.length + 2}
-                    className="px-4 py-14 text-center text-[13px]"
+                    className="px-4 py-14 text-center text-[length:var(--fs-13)]"
                     style={{ color: "var(--foreground-muted)" }}>
                     {search ? "No questions match your search" : "No questions yet — add one above"}
                   </td>
@@ -787,7 +787,7 @@ export function SurveyQuestionsTable({ initialQuestions }: { initialQuestions: S
                       <td className="px-4 py-3.5"><TypeBadge type={q.type} /></td>
                     )}
                     {visibleCols.has("key") && (
-                      <td className="px-4 py-3.5 font-mono text-[11px] truncate"
+                      <td className="px-4 py-3.5 font-mono text-[length:var(--fs-11)] truncate"
                         style={{ color: "var(--foreground-muted)" }}>{q.key}</td>
                     )}
                     {visibleCols.has("order") && (
@@ -795,11 +795,11 @@ export function SurveyQuestionsTable({ initialQuestions }: { initialQuestions: S
                         style={{ color: "var(--foreground-muted)" }}>{q.order}</td>
                     )}
                     {visibleCols.has("options") && (
-                      <td className="px-4 py-3.5 truncate font-mono text-[11px]"
+                      <td className="px-4 py-3.5 truncate font-mono text-[length:var(--fs-11)]"
                         style={{ color: "var(--foreground-muted)" }}
                         title={q.optionsSource ?? q.options?.join(", ")}>
                         {q.optionsSource
-                          ? <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wide"
+                          ? <span className="px-1.5 py-0.5 rounded text-[length:var(--fs-10)] font-semibold uppercase tracking-wide"
                               style={{ background: "#0e1a2e", color: "#93c5fd" }}>{q.optionsSource}</span>
                           : q.options?.length
                             ? optionsLabel
@@ -808,7 +808,7 @@ export function SurveyQuestionsTable({ initialQuestions }: { initialQuestions: S
                     )}
                     {visibleCols.has("isActive") && (
                       <td className="px-4 py-3.5">
-                        <span className="inline-flex items-center gap-1 rounded-sm px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide"
+                        <span className="inline-flex items-center gap-1 rounded-sm px-1.5 py-0.5 text-[length:var(--fs-11)] font-semibold uppercase tracking-wide"
                           style={q.isActive
                             ? { background: "#d1fae5", color: "#065f46" }
                             : { background: "var(--muted)", color: "var(--foreground-subtle)" }}>
@@ -835,7 +835,7 @@ export function SurveyQuestionsTable({ initialQuestions }: { initialQuestions: S
                               padding: 6, minWidth: 140, zIndex: 400 }}>
                             <DropdownMenu.Item
                               onSelect={() => setEditing(q)}
-                              className="flex items-center gap-2 px-2.5 py-1.5 rounded-md text-[13px] cursor-pointer select-none outline-none"
+                              className="flex items-center gap-2 px-2.5 py-1.5 rounded-md text-[length:var(--fs-13)] cursor-pointer select-none outline-none"
                               style={{ color: "var(--foreground)" }}
                               onMouseEnter={e => ((e.currentTarget as HTMLElement).style.background = "var(--muted)")}
                               onMouseLeave={e => ((e.currentTarget as HTMLElement).style.background = "transparent")}>
@@ -844,7 +844,7 @@ export function SurveyQuestionsTable({ initialQuestions }: { initialQuestions: S
                             <DropdownMenu.Separator style={{ height: 1, background: "var(--border)", margin: "4px 0" }} />
                             <DropdownMenu.Item
                               onSelect={() => handleDelete(q.id)}
-                              className="flex items-center gap-2 px-2.5 py-1.5 rounded-md text-[13px] cursor-pointer select-none outline-none"
+                              className="flex items-center gap-2 px-2.5 py-1.5 rounded-md text-[length:var(--fs-13)] cursor-pointer select-none outline-none"
                               style={{ color: "var(--danger)" }}
                               onMouseEnter={e => ((e.currentTarget as HTMLElement).style.background = "var(--danger-light)")}
                               onMouseLeave={e => ((e.currentTarget as HTMLElement).style.background = "transparent")}>
@@ -864,10 +864,10 @@ export function SurveyQuestionsTable({ initialQuestions }: { initialQuestions: S
         {/* Pagination */}
         <div className="flex items-center justify-between px-4 py-3"
           style={{ borderTop: "1px solid var(--border)" }}>
-          <div className="flex items-center gap-2 text-[12px]" style={{ color: "var(--foreground-muted)" }}>
+          <div className="flex items-center gap-2 text-[length:var(--fs-12)]" style={{ color: "var(--foreground-muted)" }}>
             Rows:
             <select value={pageSize} onChange={e => { setPageSize(Number(e.target.value) as PageSize); setPage(1) }}
-              className="input-field py-0.5 px-1.5 text-[12px] w-auto">
+              className="input-field py-0.5 px-1.5 text-[length:var(--fs-12)] w-auto">
               {PAGE_SIZES.map(n => <option key={n} value={n}>{n}</option>)}
             </select>
             <span>{filtered.length} total</span>
@@ -878,7 +878,7 @@ export function SurveyQuestionsTable({ initialQuestions }: { initialQuestions: S
               style={{ border: "1px solid var(--border)", background: "var(--surface)" }}>
               <ChevronLeft className="size-3.5" style={{ color: "var(--foreground-muted)" }} />
             </button>
-            <span className="px-2 text-[12px]" style={{ color: "var(--foreground-muted)" }}>
+            <span className="px-2 text-[length:var(--fs-12)]" style={{ color: "var(--foreground-muted)" }}>
               {safePage} / {totalPages}
             </span>
             <button onClick={() => setPage(p => Math.min(totalPages, p + 1))} disabled={safePage >= totalPages}

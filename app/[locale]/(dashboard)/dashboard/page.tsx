@@ -376,7 +376,7 @@ export default async function DashboardPage() {
                 return (
                   <Link key={c.id} href="/customers" className="flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-[var(--muted)]">
                     <span className="w-4 text-xs font-semibold tabular-nums" style={{ color: "var(--foreground-subtle)" }}>{i + 1}</span>
-                    <span className="flex size-7 shrink-0 items-center justify-center rounded-full text-[10px] font-semibold"
+                    <span className="flex size-7 shrink-0 items-center justify-center rounded-full text-[length:var(--fs-10)] font-semibold"
                       style={{ background: "var(--primary-light)", color: "var(--primary)" }}>{initials(c.name)}</span>
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-medium" style={{ color: "var(--foreground)" }}>{c.name ?? "—"}</p>

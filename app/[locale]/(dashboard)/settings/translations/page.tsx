@@ -14,10 +14,10 @@ export default async function TranslationsPage() {
   return (
     <div className="p-6 space-y-6">
       <div>
-        <h1 className="text-[20px] font-semibold tracking-tight" style={{ color: "var(--foreground)" }}>
+        <h1 className="text-[length:var(--fs-20)] font-semibold tracking-tight" style={{ color: "var(--foreground)" }}>
           {t("title")}
         </h1>
-        <p className="text-[13px] mt-1" style={{ color: "var(--muted-foreground)" }}>
+        <p className="text-[length:var(--fs-13)] mt-1" style={{ color: "var(--muted-foreground)" }}>
           {t("subtitle")}
         </p>
       </div>

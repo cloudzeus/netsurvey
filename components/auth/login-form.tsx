@@ -44,7 +44,7 @@ export function LoginForm({
           role="alert"
         >
           <AlertCircle className="size-4 shrink-0" style={{ color: "#ef4444" }} />
-          <p className="text-[13px] font-medium" style={{ color: "#b91c1c" }}>
+          <p className="text-[length:var(--fs-13)] font-medium" style={{ color: "#b91c1c" }}>
             Invalid email or password. Please try again.
           </p>
         </div>
@@ -53,7 +53,7 @@ export function LoginForm({
       {/* Email */}
       <div className="space-y-1.5">
         <label
-          className="block text-[13px] font-semibold"
+          className="block text-[length:var(--fs-13)] font-semibold"
           style={{ color: "#374151" }}
         >
           Email address
@@ -70,7 +70,7 @@ export function LoginForm({
             autoComplete="email"
             autoFocus
             placeholder="you@company.com"
-            className="w-full rounded-xl pl-10 pr-4 py-3 text-[14px] outline-none transition-all"
+            className="w-full rounded-xl pl-10 pr-4 py-3 text-[length:var(--fs-14)] outline-none transition-all"
             style={{
               background: "#f9fafb",
               border: "1px solid #e5e7eb",
@@ -85,7 +85,7 @@ export function LoginForm({
       {/* Password */}
       <div className="space-y-1.5">
         <label
-          className="block text-[13px] font-semibold"
+          className="block text-[length:var(--fs-13)] font-semibold"
           style={{ color: "#374151" }}
         >
           Password
@@ -101,7 +101,7 @@ export function LoginForm({
             required
             autoComplete="current-password"
             placeholder="••••••••"
-            className="w-full rounded-xl pl-10 pr-11 py-3 text-[14px] outline-none transition-all"
+            className="w-full rounded-xl pl-10 pr-11 py-3 text-[length:var(--fs-14)] outline-none transition-all"
             style={{
               background: "#f9fafb",
               border: "1px solid #e5e7eb",
@@ -131,7 +131,7 @@ export function LoginForm({
       <button
         type="submit"
         disabled={loading}
-        className="w-full rounded-xl py-3 text-[14px] font-bold text-white transition-all hover:opacity-90 active:scale-[0.99] disabled:opacity-60 flex items-center justify-center gap-2 mt-2"
+        className="w-full rounded-xl py-3 text-[length:var(--fs-14)] font-bold text-white transition-all hover:opacity-90 active:scale-[0.99] disabled:opacity-60 flex items-center justify-center gap-2 mt-2"
         style={{
           background: "linear-gradient(135deg, #22306f 0%, #2b3a86 60%, #6b78c4 100%)",
           boxShadow: loading

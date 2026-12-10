@@ -71,7 +71,7 @@ function TextAnswer({ value, onChange }: { value: string; onChange: (v: string) 
       value={value}
       onChange={e => onChange(e.target.value)}
       rows={2}
-      className="w-full rounded-lg border border-[var(--input)] bg-[var(--background)] px-3 py-2 text-[13px] resize-none focus:outline-none focus:ring-2 focus:ring-[var(--ring)] transition-colors"
+      className="w-full rounded-lg border border-[var(--input)] bg-[var(--background)] px-3 py-2 text-[length:var(--fs-13)] resize-none focus:outline-none focus:ring-2 focus:ring-[var(--ring)] transition-colors"
       style={{ color: "var(--foreground)" }}
     />
   )
@@ -83,7 +83,7 @@ function NumberAnswer({ value, onChange }: { value: string; onChange: (v: string
       type="number"
       value={value}
       onChange={e => onChange(e.target.value)}
-      className="w-36 rounded-lg border border-[var(--input)] bg-[var(--background)] px-3 py-2 text-[13px] focus:outline-none focus:ring-2 focus:ring-[var(--ring)] transition-colors"
+      className="w-36 rounded-lg border border-[var(--input)] bg-[var(--background)] px-3 py-2 text-[length:var(--fs-13)] focus:outline-none focus:ring-2 focus:ring-[var(--ring)] transition-colors"
       style={{ color: "var(--foreground)" }}
     />
   )
@@ -104,7 +104,7 @@ function BooleanAnswer({ value, onChange }: { value: string; onChange: (v: strin
             type="button"
             onClick={() => onChange(opt.value)}
             className={cn(
-              "px-5 py-1.5 rounded-lg border text-[12px] font-semibold transition-all",
+              "px-5 py-1.5 rounded-lg border text-[length:var(--fs-12)] font-semibold transition-all",
               active
                 ? "bg-indigo-500 border-indigo-500 text-white shadow-sm shadow-indigo-500/20"
                 : "border-[var(--border)] hover:bg-[var(--muted)] text-[var(--muted-foreground)]",
@@ -118,7 +118,7 @@ function BooleanAnswer({ value, onChange }: { value: string; onChange: (v: strin
         <button
           type="button"
           onClick={() => onChange("")}
-          className="px-3 py-1.5 rounded-lg border border-dashed border-[var(--border)] text-[11px] text-[var(--muted-foreground)] hover:bg-[var(--muted)] transition-colors"
+          className="px-3 py-1.5 rounded-lg border border-dashed border-[var(--border)] text-[length:var(--fs-11)] text-[var(--muted-foreground)] hover:bg-[var(--muted)] transition-colors"
         >
           {t("boolean.clear")}
         </button>
@@ -139,7 +139,7 @@ function DropdownAnswer({
     <select
       value={value}
       onChange={e => onChange(e.target.value)}
-      className="rounded-lg border border-[var(--input)] bg-[var(--background)] px-3 py-2 text-[13px] focus:outline-none focus:ring-2 focus:ring-[var(--ring)] min-w-52 transition-colors"
+      className="rounded-lg border border-[var(--input)] bg-[var(--background)] px-3 py-2 text-[length:var(--fs-13)] focus:outline-none focus:ring-2 focus:ring-[var(--ring)] min-w-52 transition-colors"
       style={{ color: value ? "var(--foreground)" : "var(--muted-foreground)" }}
     >
       <option value="">{t("dropdown.placeholder")}</option>
@@ -183,7 +183,7 @@ function MultiSelectAnswer({
             type="button"
             onClick={() => toggle(id)}
             className={cn(
-              "inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-[12px] font-medium transition-all",
+              "inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-[length:var(--fs-12)] font-medium transition-all",
               isOn
                 ? "bg-indigo-950/70 border-indigo-700/60 text-indigo-300 shadow-sm"
                 : "border-[var(--border)] text-[var(--muted-foreground)] hover:bg-[var(--muted)]",
@@ -261,7 +261,7 @@ function BrandCombobox({ value, onChange }: { value: string; onChange: (v: strin
 
   return (
     <div ref={containerRef} className="flex-1 min-w-[130px] relative">
-      <label className="block text-[10px] font-bold uppercase tracking-wider mb-1" style={{ color: "var(--muted-foreground)" }}>
+      <label className="block text-[length:var(--fs-10)] font-bold uppercase tracking-wider mb-1" style={{ color: "var(--muted-foreground)" }}>
         {t("device.brand")}
       </label>
       <input
@@ -269,30 +269,30 @@ function BrandCombobox({ value, onChange }: { value: string; onChange: (v: strin
         onFocus={handleFocus}
         onChange={e => handleInput(e.target.value)}
         placeholder={t("device.brandPlaceholder")}
-        className="w-full rounded-lg border border-[var(--input)] bg-[var(--background)] px-2.5 py-1.5 text-[12px] focus:outline-none focus:ring-2 focus:ring-[var(--ring)] transition-colors"
+        className="w-full rounded-lg border border-[var(--input)] bg-[var(--background)] px-2.5 py-1.5 text-[length:var(--fs-12)] focus:outline-none focus:ring-2 focus:ring-[var(--ring)] transition-colors"
         style={{ color: "var(--foreground)" }}
       />
       {open && (
         <div className="absolute left-0 right-0 top-full mt-1 z-[70] rounded-lg border border-[var(--border)] shadow-xl overflow-y-auto"
           style={{ background: "var(--card)", maxHeight: 180 }}>
           {loading && (
-            <div className="flex items-center gap-2 px-3 py-2 text-[11px]" style={{ color: "var(--muted-foreground)" }}>
+            <div className="flex items-center gap-2 px-3 py-2 text-[length:var(--fs-11)]" style={{ color: "var(--muted-foreground)" }}>
               <Loader2 className="size-3 animate-spin" /> {t("device.searching")}
             </div>
           )}
           {!loading && results.map(r => (
             <button key={r.id} type="button" onClick={() => handleSelect(r.name)}
-              className="w-full text-left px-3 py-2 text-[12px] hover:bg-[var(--muted)] transition-colors"
+              className="w-full text-left px-3 py-2 text-[length:var(--fs-12)] hover:bg-[var(--muted)] transition-colors"
               style={{ color: "var(--foreground)" }}>
               {r.name}
             </button>
           ))}
           {!loading && results.length === 0 && !showAdd && (
-            <p className="px-3 py-2 text-[11px]" style={{ color: "var(--muted-foreground)" }}>{t("device.noBrands")}</p>
+            <p className="px-3 py-2 text-[length:var(--fs-11)]" style={{ color: "var(--muted-foreground)" }}>{t("device.noBrands")}</p>
           )}
           {showAdd && (
             <button type="button" onClick={() => handleCreate(trimmed)} disabled={creating}
-              className="w-full text-left px-3 py-2 text-[12px] flex items-center gap-1.5 hover:bg-indigo-500/10 transition-colors"
+              className="w-full text-left px-3 py-2 text-[length:var(--fs-12)] flex items-center gap-1.5 hover:bg-indigo-500/10 transition-colors"
               style={{ color: "var(--primary)", borderTop: "1px solid var(--border)" }}>
               {creating ? <Loader2 className="size-3 animate-spin" /> : <Plus className="size-3" />}
               {t("device.addBrand", { name: trimmed })}
@@ -373,7 +373,7 @@ function ModelCombobox({
 
   return (
     <div ref={containerRef} className="flex-1 min-w-[130px] relative">
-      <label className="block text-[10px] font-bold uppercase tracking-wider mb-1" style={{ color: "var(--muted-foreground)" }}>
+      <label className="block text-[length:var(--fs-10)] font-bold uppercase tracking-wider mb-1" style={{ color: "var(--muted-foreground)" }}>
         {t("device.model")}
       </label>
       <input
@@ -382,35 +382,35 @@ function ModelCombobox({
         onChange={e => handleInput(e.target.value)}
         placeholder={brandName ? t("device.modelPlaceholder") : t("device.modelDisabledPlaceholder")}
         disabled={!brandName}
-        className="w-full rounded-lg border border-[var(--input)] bg-[var(--background)] px-2.5 py-1.5 text-[12px] focus:outline-none focus:ring-2 focus:ring-[var(--ring)] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+        className="w-full rounded-lg border border-[var(--input)] bg-[var(--background)] px-2.5 py-1.5 text-[length:var(--fs-12)] focus:outline-none focus:ring-2 focus:ring-[var(--ring)] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
         style={{ color: "var(--foreground)" }}
       />
       {open && brandName && (
         <div className="absolute left-0 right-0 top-full mt-1 z-[70] rounded-lg border border-[var(--border)] shadow-xl overflow-y-auto"
           style={{ background: "var(--card)", maxHeight: 180 }}>
           {loading && (
-            <div className="flex items-center gap-2 px-3 py-2 text-[11px]" style={{ color: "var(--muted-foreground)" }}>
+            <div className="flex items-center gap-2 px-3 py-2 text-[length:var(--fs-11)]" style={{ color: "var(--muted-foreground)" }}>
               <Loader2 className="size-3 animate-spin" /> {t("device.searching")}
             </div>
           )}
           {!loading && results.map(r => (
             <button key={r.id} type="button" onClick={() => handleSelect(r.modelName)}
-              className="w-full text-left px-3 py-2 text-[12px] hover:bg-[var(--muted)] transition-colors flex items-center justify-between"
+              className="w-full text-left px-3 py-2 text-[length:var(--fs-12)] hover:bg-[var(--muted)] transition-colors flex items-center justify-between"
               style={{ color: "var(--foreground)" }}>
               <span>{r.modelName}</span>
               {r.category && (
-                <span className="text-[10px] ml-2 shrink-0" style={{ color: "var(--muted-foreground)" }}>{r.category}</span>
+                <span className="text-[length:var(--fs-10)] ml-2 shrink-0" style={{ color: "var(--muted-foreground)" }}>{r.category}</span>
               )}
             </button>
           ))}
           {!loading && results.length === 0 && !showAdd && (
-            <p className="px-3 py-2 text-[11px]" style={{ color: "var(--muted-foreground)" }}>
+            <p className="px-3 py-2 text-[length:var(--fs-11)]" style={{ color: "var(--muted-foreground)" }}>
               {t("device.noModelsForBrand", { brand: brandName })}
             </p>
           )}
           {showAdd && (
             <button type="button" onClick={() => handleCreate(trimmed)} disabled={creating}
-              className="w-full text-left px-3 py-2 text-[12px] flex items-center gap-1.5 hover:bg-indigo-500/10 transition-colors"
+              className="w-full text-left px-3 py-2 text-[length:var(--fs-12)] flex items-center gap-1.5 hover:bg-indigo-500/10 transition-colors"
               style={{ color: "var(--primary)", borderTop: results.length ? "1px solid var(--border)" : "none" }}>
               {creating ? <Loader2 className="size-3 animate-spin" /> : <Plus className="size-3" />}
               {t("device.addModel", { name: trimmed, brand: brandName })}
@@ -441,7 +441,7 @@ function DeviceForm({
   function field(label: string, key: keyof DeviceEntry, placeholder?: string, mono = false) {
     return (
       <div className="flex-1 min-w-[130px]">
-        <label className="block text-[10px] font-bold uppercase tracking-wider mb-1" style={{ color: "var(--muted-foreground)" }}>
+        <label className="block text-[length:var(--fs-10)] font-bold uppercase tracking-wider mb-1" style={{ color: "var(--muted-foreground)" }}>
           {label}
         </label>
         <input
@@ -449,7 +449,7 @@ function DeviceForm({
           onChange={e => setD(prev => ({ ...prev, [key]: e.target.value }))}
           placeholder={placeholder ?? label}
           className={cn(
-            "w-full rounded-lg border border-[var(--input)] bg-[var(--background)] px-2.5 py-1.5 text-[12px] focus:outline-none focus:ring-2 focus:ring-[var(--ring)] transition-colors",
+            "w-full rounded-lg border border-[var(--input)] bg-[var(--background)] px-2.5 py-1.5 text-[length:var(--fs-12)] focus:outline-none focus:ring-2 focus:ring-[var(--ring)] transition-colors",
             mono && "font-mono",
           )}
           style={{ color: "var(--foreground)" }}
@@ -478,7 +478,7 @@ function DeviceForm({
         <button
           type="button"
           onClick={onCancel}
-          className="px-3 py-1.5 rounded-lg border border-[var(--border)] text-[11px] font-semibold hover:bg-[var(--muted)] transition-colors"
+          className="px-3 py-1.5 rounded-lg border border-[var(--border)] text-[length:var(--fs-11)] font-semibold hover:bg-[var(--muted)] transition-colors"
           style={{ color: "var(--muted-foreground)" }}
         >
           {t("device.cancel")}
@@ -486,7 +486,7 @@ function DeviceForm({
         <button
           type="button"
           onClick={() => onSave(d)}
-          className="px-4 py-1.5 rounded-lg bg-indigo-500 hover:bg-indigo-600 text-white text-[11px] font-semibold transition-colors"
+          className="px-4 py-1.5 rounded-lg bg-indigo-500 hover:bg-indigo-600 text-white text-[length:var(--fs-11)] font-semibold transition-colors"
         >
           {t("device.saveDevice")}
         </button>
@@ -549,7 +549,7 @@ function DeviceListAnswer({
           ) : (
             <div className="flex items-start gap-3 rounded-xl border border-[var(--border)] bg-[var(--muted)]/10 px-3.5 py-2.5 group hover:border-indigo-500/20 hover:bg-indigo-500/[2%] transition-colors">
               {/* Index badge */}
-              <span className="size-5 rounded-full bg-indigo-950/70 border border-indigo-800/50 text-indigo-300 text-[9px] font-black flex items-center justify-center shrink-0 mt-0.5 tabular-nums">
+              <span className="size-5 rounded-full bg-indigo-950/70 border border-indigo-800/50 text-indigo-300 text-[length:var(--fs-9)] font-black flex items-center justify-center shrink-0 mt-0.5 tabular-nums">
                 {idx + 1}
               </span>
 
@@ -606,7 +606,7 @@ function DeviceListAnswer({
         <button
           type="button"
           onClick={() => { setAdding(true); setEditingIdx(null) }}
-          className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-semibold border border-dashed border-[var(--border)] hover:border-indigo-500/40 hover:bg-indigo-500/5 transition-colors"
+          className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[length:var(--fs-11)] font-semibold border border-dashed border-[var(--border)] hover:border-indigo-500/40 hover:bg-indigo-500/5 transition-colors"
           style={{ color: "var(--muted-foreground)" }}
         >
           <Plus className="size-3" />
@@ -627,11 +627,11 @@ function DeviceField({
 }) {
   return (
     <div>
-      <p className="flex items-center gap-1 text-[9px] font-bold uppercase tracking-wider mb-0.5" style={{ color: "var(--muted-foreground)" }}>
+      <p className="flex items-center gap-1 text-[length:var(--fs-9)] font-bold uppercase tracking-wider mb-0.5" style={{ color: "var(--muted-foreground)" }}>
         {icon}{label}
       </p>
       <p
-        className={cn("text-[12px] truncate", mono && "font-mono")}
+        className={cn("text-[length:var(--fs-12)] truncate", mono && "font-mono")}
         style={{ color: value === "—" ? "var(--muted-foreground)" : "var(--foreground)" }}
       >
         {value}
@@ -748,10 +748,10 @@ export function SurveyQuestionsWizard({
           {/* Header */}
           <div className="flex items-start justify-between px-6 py-5 border-b border-[var(--border)] shrink-0">
             <div>
-              <Dialog.Title className="text-[15px] font-bold" style={{ color: "var(--foreground)" }}>
+              <Dialog.Title className="text-[length:var(--fs-15)] font-bold" style={{ color: "var(--foreground)" }}>
                 {sectionLabel}
               </Dialog.Title>
-              <Dialog.Description className="text-[12px] mt-0.5" style={{ color: "var(--muted-foreground)" }}>
+              <Dialog.Description className="text-[length:var(--fs-12)] mt-0.5" style={{ color: "var(--muted-foreground)" }}>
                 {surveyName}
               </Dialog.Description>
             </div>
@@ -770,8 +770,8 @@ export function SurveyQuestionsWizard({
             <div className="shrink-0 mx-6 mt-4 flex items-start gap-3 rounded-xl border border-amber-500/30 bg-amber-500/8 px-4 py-3">
               <AlertTriangle className="size-4 text-amber-400 shrink-0 mt-0.5" />
               <div>
-                <p className="text-[12px] font-semibold text-amber-400">{t("customerSubmittedTitle")}</p>
-                <p className="text-[11px] mt-0.5" style={{ color: "var(--muted-foreground)" }}>
+                <p className="text-[length:var(--fs-12)] font-semibold text-amber-400">{t("customerSubmittedTitle")}</p>
+                <p className="text-[length:var(--fs-11)] mt-0.5" style={{ color: "var(--muted-foreground)" }}>
                   <span className="font-medium" style={{ color: "var(--foreground)" }}>{customerCompletedBy}</span>{" "}
                   {t("customerSubmittedBody")}
                 </p>
@@ -783,11 +783,11 @@ export function SurveyQuestionsWizard({
           {!loading && questions.length > 0 && (
             <div className="shrink-0 px-6 py-3 border-b border-[var(--border)]" style={{ background: "var(--muted)/30" }}>
               <div className="flex items-center justify-between mb-2">
-                <span className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>
+                <span className="text-[length:var(--fs-11)] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>
                   {t("progress")}
                 </span>
                 <span
-                  className="text-[11px] font-bold tabular-nums transition-colors"
+                  className="text-[length:var(--fs-11)] font-bold tabular-nums transition-colors"
                   style={{ color: allDone ? "rgb(52 211 153)" : "var(--foreground)" }}
                 >
                   {t("answered", { answered: answeredCount, total: questions.length })}
@@ -812,21 +812,21 @@ export function SurveyQuestionsWizard({
             {loading && (
               <div className="flex items-center justify-center py-16 gap-2" style={{ color: "var(--muted-foreground)" }}>
                 <Loader2 className="size-5 animate-spin" />
-                <span className="text-[13px]">{t("loading")}</span>
+                <span className="text-[length:var(--fs-13)]">{t("loading")}</span>
               </div>
             )}
 
             {!loading && saveError && (
               <div className="rounded-xl border border-rose-500/30 bg-rose-500/8 px-4 py-3">
-                <p className="text-[12px] font-semibold text-rose-400 mb-0.5">{t("loadError")}</p>
-                <p className="text-[11px] font-mono" style={{ color: "var(--muted-foreground)" }}>{saveError}</p>
+                <p className="text-[length:var(--fs-12)] font-semibold text-rose-400 mb-0.5">{t("loadError")}</p>
+                <p className="text-[length:var(--fs-11)] font-mono" style={{ color: "var(--muted-foreground)" }}>{saveError}</p>
               </div>
             )}
 
             {!loading && !saveError && questions.length === 0 && (
               <div className="flex flex-col items-center justify-center py-16 gap-2" style={{ color: "var(--muted-foreground)" }}>
-                <p className="text-[13px]">{t("noQuestions")}</p>
-                <p className="text-[11px]">{t("noQuestionsHint")}</p>
+                <p className="text-[length:var(--fs-13)]">{t("noQuestions")}</p>
+                <p className="text-[length:var(--fs-11)]">{t("noQuestionsHint")}</p>
               </div>
             )}
 
@@ -858,17 +858,17 @@ export function SurveyQuestionsWizard({
                     >
                       {isAnswered
                         ? <Check className="size-2.5" strokeWidth={3} />
-                        : <span className="text-[9px] font-black leading-none">{idx + 1}</span>
+                        : <span className="text-[length:var(--fs-9)] font-black leading-none">{idx + 1}</span>
                       }
                     </div>
                     <div className="flex-1">
-                      <p className="text-[13px] font-semibold leading-snug" style={{ color: "var(--foreground)" }}>
+                      <p className="text-[length:var(--fs-13)] font-semibold leading-snug" style={{ color: "var(--foreground)" }}>
                         {q.label}
                       </p>
                       {q.type === "DEVICE_LIST" && (() => {
                         const count = parseDevices(val).length
                         return count > 0 ? (
-                          <p className="text-[11px] mt-0.5 text-emerald-400 font-medium">
+                          <p className="text-[length:var(--fs-11)] mt-0.5 text-emerald-400 font-medium">
                             {count === 1
                               ? t("devicesRecordedSingular", { count })
                               : t("devicesRecorded", { count })}
@@ -920,9 +920,9 @@ export function SurveyQuestionsWizard({
           {!loading && questions.length > 0 && (
             <div className="px-6 py-4 border-t border-[var(--border)] shrink-0 flex items-center justify-between gap-3">
               {saveError && !loading ? (
-                <p className="text-[11px] text-rose-400 font-semibold truncate">{saveError}</p>
+                <p className="text-[length:var(--fs-11)] text-rose-400 font-semibold truncate">{saveError}</p>
               ) : saved && !isPending ? (
-                <span className="inline-flex items-center gap-1.5 text-[12px] text-emerald-400 font-semibold">
+                <span className="inline-flex items-center gap-1.5 text-[length:var(--fs-12)] text-emerald-400 font-semibold">
                   <Check className="size-3.5" strokeWidth={3} /> {t("savedSuccessfully")}
                 </span>
               ) : (

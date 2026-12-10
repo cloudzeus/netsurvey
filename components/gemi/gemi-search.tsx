@@ -95,7 +95,7 @@ function hasAnyCriterion(form: FormState): boolean {
 
 function FieldLabel({ children }: { children: React.ReactNode }) {
   return (
-    <label className="text-[10px] font-semibold uppercase tracking-wider mb-1 block" style={{ color: "var(--muted-foreground)" }}>
+    <label className="text-[length:var(--fs-10)] font-semibold uppercase tracking-wider mb-1 block" style={{ color: "var(--muted-foreground)" }}>
       {children}
     </label>
   )
@@ -106,7 +106,7 @@ function TextInput(props: React.InputHTMLAttributes<HTMLInputElement>) {
     <input
       {...props}
       className={cn(
-        "w-full rounded-md border px-2.5 py-1.5 text-[12px] outline-none focus:ring-2 focus:ring-indigo-500/30",
+        "w-full rounded-md border px-2.5 py-1.5 text-[length:var(--fs-12)] outline-none focus:ring-2 focus:ring-indigo-500/30",
         props.className,
       )}
       style={{ borderColor: "var(--input)", background: "var(--background)", color: "var(--foreground)", ...(props.style ?? {}) }}
@@ -118,7 +118,7 @@ function StatusBadge({ active }: { active: boolean | undefined }) {
   if (active === undefined) return null
   return (
     <span className={cn(
-      "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold border shrink-0",
+      "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[length:var(--fs-10)] font-semibold border shrink-0",
       active
         ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
         : "bg-rose-500/10 text-rose-400 border-rose-500/20",
@@ -136,7 +136,7 @@ type DocsState =
 function DocumentsPanel({ state }: { state: DocsState | undefined }) {
   if (!state || state.status === "loading") {
     return (
-      <div className="rounded-lg border p-3 flex items-center gap-2 text-[12px]" style={{ borderColor: "var(--border)", background: "var(--card)", color: "var(--muted-foreground)" }}>
+      <div className="rounded-lg border p-3 flex items-center gap-2 text-[length:var(--fs-12)]" style={{ borderColor: "var(--border)", background: "var(--card)", color: "var(--muted-foreground)" }}>
         <Loader2 className="size-3.5 animate-spin" />
         Φόρτωση εγγράφων…
       </div>
@@ -144,7 +144,7 @@ function DocumentsPanel({ state }: { state: DocsState | undefined }) {
   }
   if (state.status === "error") {
     return (
-      <div className="rounded-lg border px-3 py-2 flex items-center gap-2 text-[12px] bg-red-500/5 border-red-500/20 text-red-400">
+      <div className="rounded-lg border px-3 py-2 flex items-center gap-2 text-[length:var(--fs-12)] bg-red-500/5 border-red-500/20 text-red-400">
         <AlertCircle className="size-3.5 shrink-0" />
         {state.error}
       </div>
@@ -154,7 +154,7 @@ function DocumentsPanel({ state }: { state: DocsState | undefined }) {
   const total = decision.length + publication.length
   if (total === 0) {
     return (
-      <div className="rounded-lg border p-3 text-[12px]" style={{ borderColor: "var(--border)", background: "var(--card)", color: "var(--muted-foreground)" }}>
+      <div className="rounded-lg border p-3 text-[length:var(--fs-12)]" style={{ borderColor: "var(--border)", background: "var(--card)", color: "var(--muted-foreground)" }}>
         Δεν βρέθηκαν διαθέσιμα έγγραφα.
       </div>
     )
@@ -163,7 +163,7 @@ function DocumentsPanel({ state }: { state: DocsState | undefined }) {
     <div className="rounded-lg border overflow-hidden" style={{ borderColor: "var(--border)", background: "var(--card)" }}>
       <div className="px-3 py-2 flex items-center gap-1.5" style={{ borderBottom: "1px solid var(--border)" }}>
         <FileIcon className="size-3" style={{ color: "var(--muted-foreground)" }} />
-        <span className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>
+        <span className="text-[length:var(--fs-10)] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>
           Έγγραφα ΓΕΜΗ — {total}
         </span>
       </div>
@@ -171,7 +171,7 @@ function DocumentsPanel({ state }: { state: DocsState | undefined }) {
       {/* Decisions */}
       {decision.length > 0 && (
         <div>
-          <div className="px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider bg-[var(--muted)]/40" style={{ color: "var(--muted-foreground)" }}>
+          <div className="px-3 py-1.5 text-[length:var(--fs-10)] font-semibold uppercase tracking-wider bg-[var(--muted)]/40" style={{ color: "var(--muted-foreground)" }}>
             Αποφάσεις / Ανακοινώσεις ({decision.length})
           </div>
           <div className="divide-y" style={{ borderColor: "var(--border)" }}>
@@ -180,15 +180,15 @@ function DocumentsPanel({ state }: { state: DocsState | undefined }) {
                 <div className="flex items-start gap-2">
                   <FileIcon className="size-3.5 mt-0.5 shrink-0 text-indigo-400" />
                   <div className="flex-1 min-w-0">
-                    <p className="text-[12px] font-semibold" style={{ color: "var(--foreground)" }}>
+                    <p className="text-[length:var(--fs-12)] font-semibold" style={{ color: "var(--foreground)" }}>
                       {d.decisionSubject || d.assembly || "—"}
                     </p>
                     {d.summary && (
-                      <p className="text-[11px] mt-0.5" style={{ color: "var(--muted-foreground)" }}>
+                      <p className="text-[length:var(--fs-11)] mt-0.5" style={{ color: "var(--muted-foreground)" }}>
                         {d.summary}
                       </p>
                     )}
-                    <div className="flex items-center gap-3 flex-wrap text-[10px] mt-1" style={{ color: "var(--muted-foreground)" }}>
+                    <div className="flex items-center gap-3 flex-wrap text-[length:var(--fs-10)] mt-1" style={{ color: "var(--muted-foreground)" }}>
                       {d.kak && <span className="font-mono">ΚΑΚ {d.kak}</span>}
                       {d.dateAnnounced && <span>Αν: {d.dateAnnounced}</span>}
                       {d.dateAssemblyDecided && <span>Απόφ: {d.dateAssemblyDecided}</span>}
@@ -201,7 +201,7 @@ function DocumentsPanel({ state }: { state: DocsState | undefined }) {
                       href={d.assemblyDecisionUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] px-2 py-1 text-[11px] font-medium hover:bg-[var(--accent)] shrink-0"
+                      className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] px-2 py-1 text-[length:var(--fs-11)] font-medium hover:bg-[var(--accent)] shrink-0"
                       style={{ color: "var(--foreground)" }}
                     >
                       <Download className="size-3" /> Λήψη
@@ -217,7 +217,7 @@ function DocumentsPanel({ state }: { state: DocsState | undefined }) {
       {/* Publications */}
       {publication.length > 0 && (
         <div>
-          <div className="px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider bg-[var(--muted)]/40" style={{ color: "var(--muted-foreground)", borderTop: decision.length > 0 ? "1px solid var(--border)" : undefined }}>
+          <div className="px-3 py-1.5 text-[length:var(--fs-10)] font-semibold uppercase tracking-wider bg-[var(--muted)]/40" style={{ color: "var(--muted-foreground)", borderTop: decision.length > 0 ? "1px solid var(--border)" : undefined }}>
             ΥΜΣ Δημοσιεύσεις ({publication.length})
           </div>
           <div className="divide-y" style={{ borderColor: "var(--border)" }}>
@@ -225,7 +225,7 @@ function DocumentsPanel({ state }: { state: DocsState | undefined }) {
               <div key={`pub-${i}`} className="px-3 py-2.5 flex items-center gap-2">
                 <FileIcon className="size-3.5 shrink-0 text-violet-400" />
                 <div className="flex-1 min-w-0">
-                  <p className="text-[12px] font-mono" style={{ color: "var(--foreground)" }}>
+                  <p className="text-[length:var(--fs-12)] font-mono" style={{ color: "var(--foreground)" }}>
                     {p.kad || "—"}
                   </p>
                 </div>
@@ -234,7 +234,7 @@ function DocumentsPanel({ state }: { state: DocsState | undefined }) {
                     href={p.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] px-2 py-1 text-[11px] font-medium hover:bg-[var(--accent)] shrink-0"
+                    className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] px-2 py-1 text-[length:var(--fs-11)] font-medium hover:bg-[var(--accent)] shrink-0"
                     style={{ color: "var(--foreground)" }}
                   >
                     <ExternalLink className="size-3" /> Άνοιγμα
@@ -256,12 +256,12 @@ function CompanyDetail({ c, docs }: { c: GemiCompany; docs: DocsState | undefine
       {/* Trading titles */}
       {(c.coTitlesEl?.length || c.coTitlesEn?.length) ? (
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-wider mb-1.5" style={{ color: "var(--muted-foreground)" }}>
+          <p className="text-[length:var(--fs-10)] font-semibold uppercase tracking-wider mb-1.5" style={{ color: "var(--muted-foreground)" }}>
             Διακριτικός Τίτλος
           </p>
           <div className="flex flex-wrap gap-1.5">
             {[...(c.coTitlesEl ?? []), ...(c.coTitlesEn ?? [])].map((t, i) => (
-              <span key={i} className="inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-medium border" style={{ borderColor: "var(--border)", background: "var(--card)" }}>
+              <span key={i} className="inline-flex items-center rounded-md px-2 py-0.5 text-[length:var(--fs-11)] font-medium border" style={{ borderColor: "var(--border)", background: "var(--card)" }}>
                 {t}
               </span>
             ))}
@@ -272,7 +272,7 @@ function CompanyDetail({ c, docs }: { c: GemiCompany; docs: DocsState | undefine
       <div className="grid gap-3 md:grid-cols-2">
         {/* Identity */}
         <div className="rounded-lg border p-3" style={{ borderColor: "var(--border)", background: "var(--card)" }}>
-          <p className="text-[10px] font-semibold uppercase tracking-wider mb-2" style={{ color: "var(--muted-foreground)" }}>Στοιχεία</p>
+          <p className="text-[length:var(--fs-10)] font-semibold uppercase tracking-wider mb-2" style={{ color: "var(--muted-foreground)" }}>Στοιχεία</p>
           <DetailRow icon={<Hash className="size-3" />} label="Αρ. ΓΕΜΗ" value={String(c.arGemi)} />
           <DetailRow icon={<Hash className="size-3" />} label="ΑΦΜ" value={c.afm ?? "—"} />
           <DetailRow icon={<Briefcase className="size-3" />} label="Νομική Μορφή" value={c.legalType?.descr} />
@@ -283,7 +283,7 @@ function CompanyDetail({ c, docs }: { c: GemiCompany; docs: DocsState | undefine
 
         {/* Address */}
         <div className="rounded-lg border p-3" style={{ borderColor: "var(--border)", background: "var(--card)" }}>
-          <p className="text-[10px] font-semibold uppercase tracking-wider mb-2" style={{ color: "var(--muted-foreground)" }}>Διεύθυνση & Επικοινωνία</p>
+          <p className="text-[length:var(--fs-10)] font-semibold uppercase tracking-wider mb-2" style={{ color: "var(--muted-foreground)" }}>Διεύθυνση & Επικοινωνία</p>
           <DetailRow icon={<MapPin className="size-3" />} label="Διεύθυνση" value={address || "—"} />
           <DetailRow icon={<MapPin className="size-3" />} label="Νομός" value={c.prefecture?.descr} />
           <DetailRow icon={<MapPin className="size-3" />} label="Δήμος" value={c.municipality?.descr} />
@@ -296,12 +296,12 @@ function CompanyDetail({ c, docs }: { c: GemiCompany; docs: DocsState | undefine
       {/* Capital */}
       {c.capital && c.capital.length > 0 && (
         <div className="rounded-lg border p-3" style={{ borderColor: "var(--border)", background: "var(--card)" }}>
-          <p className="text-[10px] font-semibold uppercase tracking-wider mb-2 flex items-center gap-1.5" style={{ color: "var(--muted-foreground)" }}>
+          <p className="text-[length:var(--fs-10)] font-semibold uppercase tracking-wider mb-2 flex items-center gap-1.5" style={{ color: "var(--muted-foreground)" }}>
             <Coins className="size-3" /> Κεφάλαιο
           </p>
           <div className="space-y-1.5">
             {c.capital.map((cap, i) => (
-              <p key={i} className="text-[12px]" style={{ color: "var(--foreground)" }}>
+              <p key={i} className="text-[length:var(--fs-12)]" style={{ color: "var(--foreground)" }}>
                 <span className="font-mono font-semibold">{cap.capitalStock?.toLocaleString("el-GR")}</span>{" "}
                 <span className="text-[var(--muted-foreground)]">{cap.currency}</span>
               </p>
@@ -315,7 +315,7 @@ function CompanyDetail({ c, docs }: { c: GemiCompany; docs: DocsState | undefine
         <div className="rounded-lg border overflow-hidden" style={{ borderColor: "var(--border)", background: "var(--card)" }}>
           <div className="px-3 py-2 flex items-center gap-1.5" style={{ borderBottom: "1px solid var(--border)" }}>
             <Tag className="size-3" style={{ color: "var(--muted-foreground)" }} />
-            <span className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>
+            <span className="text-[length:var(--fs-10)] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>
               Δραστηριότητες (ΚΑΔ) — {c.activities.length}
             </span>
           </div>
@@ -326,12 +326,12 @@ function CompanyDetail({ c, docs }: { c: GemiCompany; docs: DocsState | undefine
               return (
                 <div key={i} className="px-3 py-2 flex items-start gap-2">
                   {isPrimary && (
-                    <span className="inline-flex items-center rounded-full px-1.5 py-0.5 text-[9px] font-bold border bg-indigo-500/10 text-indigo-400 border-indigo-500/20 shrink-0">
+                    <span className="inline-flex items-center rounded-full px-1.5 py-0.5 text-[length:var(--fs-9)] font-bold border bg-indigo-500/10 text-indigo-400 border-indigo-500/20 shrink-0">
                       ΚΥΡΙΑ
                     </span>
                   )}
-                  <span className="text-[11px] font-mono shrink-0 text-[var(--muted-foreground)]">{act?.id}</span>
-                  <span className="text-[12px] flex-1" style={{ color: "var(--foreground)" }}>{act?.descr}</span>
+                  <span className="text-[length:var(--fs-11)] font-mono shrink-0 text-[var(--muted-foreground)]">{act?.id}</span>
+                  <span className="text-[length:var(--fs-12)] flex-1" style={{ color: "var(--foreground)" }}>{act?.descr}</span>
                 </div>
               )
             })}
@@ -342,10 +342,10 @@ function CompanyDetail({ c, docs }: { c: GemiCompany; docs: DocsState | undefine
       {/* Persons */}
       {c.persons && c.persons.length > 0 && (
         <div className="rounded-lg border p-3" style={{ borderColor: "var(--border)", background: "var(--card)" }}>
-          <p className="text-[10px] font-semibold uppercase tracking-wider mb-2 flex items-center gap-1.5" style={{ color: "var(--muted-foreground)" }}>
+          <p className="text-[length:var(--fs-10)] font-semibold uppercase tracking-wider mb-2 flex items-center gap-1.5" style={{ color: "var(--muted-foreground)" }}>
             <Users className="size-3" /> Πρόσωπα — {c.persons.length}
           </p>
-          <pre className="text-[10px] font-mono overflow-x-auto p-2 rounded bg-[var(--background)]" style={{ color: "var(--muted-foreground)" }}>
+          <pre className="text-[length:var(--fs-10)] font-mono overflow-x-auto p-2 rounded bg-[var(--background)]" style={{ color: "var(--muted-foreground)" }}>
 {JSON.stringify(c.persons, null, 2)}
           </pre>
         </div>
@@ -362,13 +362,13 @@ function DetailRow({ icon, label, value, link }: { icon: React.ReactNode; label:
   return (
     <div className="flex items-start gap-2 py-1">
       <span className="mt-0.5 text-[var(--muted-foreground)]">{icon}</span>
-      <span className="text-[10px] font-medium w-28 shrink-0 pt-px" style={{ color: "var(--muted-foreground)" }}>{label}</span>
+      <span className="text-[length:var(--fs-10)] font-medium w-28 shrink-0 pt-px" style={{ color: "var(--muted-foreground)" }}>{label}</span>
       {link ? (
-        <a href={link} target="_blank" rel="noopener noreferrer" className="text-[12px] flex-1 text-indigo-400 hover:text-indigo-300 underline underline-offset-2 break-all">
+        <a href={link} target="_blank" rel="noopener noreferrer" className="text-[length:var(--fs-12)] flex-1 text-indigo-400 hover:text-indigo-300 underline underline-offset-2 break-all">
           {value}
         </a>
       ) : (
-        <span className="text-[12px] font-medium flex-1 break-words" style={{ color: "var(--foreground)" }}>{value}</span>
+        <span className="text-[length:var(--fs-12)] font-medium flex-1 break-words" style={{ color: "var(--foreground)" }}>{value}</span>
       )}
     </div>
   )
@@ -495,7 +495,7 @@ export function GemiSearch() {
             <select
               value={form.active}
               onChange={(e) => update("active", e.target.value as ActiveFilter)}
-              className="w-full rounded-md border px-2.5 py-1.5 text-[12px] outline-none focus:ring-2 focus:ring-indigo-500/30"
+              className="w-full rounded-md border px-2.5 py-1.5 text-[length:var(--fs-12)] outline-none focus:ring-2 focus:ring-indigo-500/30"
               style={{ borderColor: "var(--input)", background: "var(--background)", color: "var(--foreground)" }}
             >
               <option value="any">Όλες</option>
@@ -546,7 +546,7 @@ export function GemiSearch() {
             <select
               value={form.sortBy}
               onChange={(e) => update("sortBy", e.target.value as GemiSortBy)}
-              className="rounded-md border px-2.5 py-1.5 text-[12px] outline-none focus:ring-2 focus:ring-indigo-500/30"
+              className="rounded-md border px-2.5 py-1.5 text-[length:var(--fs-12)] outline-none focus:ring-2 focus:ring-indigo-500/30"
               style={{ borderColor: "var(--input)", background: "var(--background)", color: "var(--foreground)" }}
             >
               {SORT_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
@@ -557,7 +557,7 @@ export function GemiSearch() {
             <select
               value={form.pageSize}
               onChange={(e) => update("pageSize", parseInt(e.target.value, 10))}
-              className="rounded-md border px-2.5 py-1.5 text-[12px] outline-none focus:ring-2 focus:ring-indigo-500/30"
+              className="rounded-md border px-2.5 py-1.5 text-[length:var(--fs-12)] outline-none focus:ring-2 focus:ring-indigo-500/30"
               style={{ borderColor: "var(--input)", background: "var(--background)", color: "var(--foreground)" }}
             >
               {PAGE_SIZES.map((s) => <option key={s} value={s}>{s}</option>)}
@@ -575,7 +575,7 @@ export function GemiSearch() {
 
       {/* ── Error ── */}
       {error && (
-        <div className="flex items-center gap-2.5 rounded-xl px-4 py-3 text-[13px] bg-red-500/10 border border-red-500/20">
+        <div className="flex items-center gap-2.5 rounded-xl px-4 py-3 text-[length:var(--fs-13)] bg-red-500/10 border border-red-500/20">
           <AlertCircle className="size-4 text-red-400 shrink-0" />
           <span className="text-red-400">{error}</span>
         </div>
@@ -585,7 +585,7 @@ export function GemiSearch() {
       {searched && !error && (
         <>
           {meta && (
-            <div className="flex items-center justify-between text-[12px] text-[var(--muted-foreground)]">
+            <div className="flex items-center justify-between text-[length:var(--fs-12)] text-[var(--muted-foreground)]">
               <span>
                 {meta.totalCount === 0
                   ? "Δεν βρέθηκαν αποτελέσματα"
@@ -595,7 +595,7 @@ export function GemiSearch() {
                 <div className="flex items-center gap-1">
                   <button onClick={() => goToPage(1)} disabled={currentPage <= 1 || isSearching} className="size-7 inline-flex items-center justify-center rounded border border-[var(--border)] disabled:opacity-30 hover:bg-[var(--accent)]"><ChevronsLeft className="size-3.5" /></button>
                   <button onClick={() => goToPage(currentPage - 1)} disabled={currentPage <= 1 || isSearching} className="size-7 inline-flex items-center justify-center rounded border border-[var(--border)] disabled:opacity-30 hover:bg-[var(--accent)]"><ChevronLeft className="size-3.5" /></button>
-                  <span className="px-2 text-[12px] tabular-nums">{currentPage} / {totalPages}</span>
+                  <span className="px-2 text-[length:var(--fs-12)] tabular-nums">{currentPage} / {totalPages}</span>
                   <button onClick={() => goToPage(currentPage + 1)} disabled={currentPage >= totalPages || isSearching} className="size-7 inline-flex items-center justify-center rounded border border-[var(--border)] disabled:opacity-30 hover:bg-[var(--accent)]"><ChevronRightIcon className="size-3.5" /></button>
                   <button onClick={() => goToPage(totalPages)} disabled={currentPage >= totalPages || isSearching} className="size-7 inline-flex items-center justify-center rounded border border-[var(--border)] disabled:opacity-30 hover:bg-[var(--accent)]"><ChevronsRight className="size-3.5" /></button>
                 </div>
@@ -624,12 +624,12 @@ export function GemiSearch() {
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <p className="text-[13px] font-semibold truncate" style={{ color: "var(--foreground)" }}>
+                          <p className="text-[length:var(--fs-13)] font-semibold truncate" style={{ color: "var(--foreground)" }}>
                             {c.coNameEl ?? "—"}
                           </p>
                           <StatusBadge active={c.status?.descr ? !c.status.descr.toLowerCase().includes("διαγρ") && !c.status.descr.toLowerCase().includes("ανεν") : undefined} />
                         </div>
-                        <div className="flex items-center gap-3 mt-1 text-[11px] flex-wrap" style={{ color: "var(--muted-foreground)" }}>
+                        <div className="flex items-center gap-3 mt-1 text-[length:var(--fs-11)] flex-wrap" style={{ color: "var(--muted-foreground)" }}>
                           <span className="font-mono">ΓΕΜΗ {c.arGemi}</span>
                           {c.afm && <span className="font-mono">ΑΦΜ {c.afm}</span>}
                           {c.legalType?.descr && <span>{c.legalType.descr}</span>}

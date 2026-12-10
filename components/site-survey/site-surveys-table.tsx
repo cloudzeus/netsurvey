@@ -319,7 +319,7 @@ function RequirementsTab({ surveyId }: { surveyId: number }) {
 
       {/* ── Loading ── */}
       {loading && (
-        <div className="flex items-center gap-2 py-6 text-[12px]" style={{ color: "var(--muted-foreground)" }}>
+        <div className="flex items-center gap-2 py-6 text-[length:var(--fs-12)]" style={{ color: "var(--muted-foreground)" }}>
           <Loader2 className="size-3.5 animate-spin" /> {t("requirementsTab.loading")}
         </div>
       )}
@@ -331,12 +331,12 @@ function RequirementsTab({ surveyId }: { surveyId: number }) {
             <ListChecks className="size-5" />
           </div>
           <div className="text-center">
-            <p className="text-[13px] font-semibold" style={{ color: "var(--foreground)" }}>{t("requirementsTab.emptyTitle")}</p>
-            <p className="text-[11px] mt-0.5" style={{ color: "var(--muted-foreground)" }}>{t("requirementsTab.emptyHint")}</p>
+            <p className="text-[length:var(--fs-13)] font-semibold" style={{ color: "var(--foreground)" }}>{t("requirementsTab.emptyTitle")}</p>
+            <p className="text-[length:var(--fs-11)] mt-0.5" style={{ color: "var(--muted-foreground)" }}>{t("requirementsTab.emptyHint")}</p>
           </div>
           <button
             onClick={e => { e.stopPropagation(); openAdd() }}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 px-3.5 py-1.5 text-[12px] font-semibold text-white transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 px-3.5 py-1.5 text-[length:var(--fs-12)] font-semibold text-white transition-colors"
           >
             <Plus className="size-3.5" /> {t("requirementsTab.add")}
           </button>
@@ -355,10 +355,10 @@ function RequirementsTab({ surveyId }: { surveyId: number }) {
                   <div className={cn("size-5 rounded-md border flex items-center justify-center shrink-0", meta.iconBg)}>
                     {meta.icon}
                   </div>
-                  <span className="text-[10px] font-black uppercase tracking-widest" style={{ color: "var(--muted-foreground)" }}>
+                  <span className="text-[length:var(--fs-10)] font-black uppercase tracking-widest" style={{ color: "var(--muted-foreground)" }}>
                     {reqSectionLabel(sec)}
                   </span>
-                  <span className={cn("ml-1 px-1.5 py-0.5 rounded-full text-[9px] font-bold border tabular-nums", meta.badge)}>
+                  <span className={cn("ml-1 px-1.5 py-0.5 rounded-full text-[length:var(--fs-9)] font-bold border tabular-nums", meta.badge)}>
                     {grouped[sec].length}
                   </span>
                 </div>
@@ -374,16 +374,16 @@ function RequirementsTab({ surveyId }: { surveyId: number }) {
                       )}
                     >
                       {/* Index badge */}
-                      <div className={cn("size-5 rounded-full border flex items-center justify-center shrink-0 mt-0.5 text-[9px] font-black tabular-nums", meta.badge)}>
+                      <div className={cn("size-5 rounded-full border flex items-center justify-center shrink-0 mt-0.5 text-[length:var(--fs-9)] font-black tabular-nums", meta.badge)}>
                         {idx + 1}
                       </div>
 
                       <div className="flex-1 min-w-0">
-                        <p className="text-[13px] font-semibold leading-snug" style={{ color: "var(--foreground)" }}>
+                        <p className="text-[length:var(--fs-13)] font-semibold leading-snug" style={{ color: "var(--foreground)" }}>
                           {r.title}
                         </p>
                         {r.description && (
-                          <p className="text-[12px] mt-1 leading-relaxed" style={{ color: "var(--muted-foreground)" }}>
+                          <p className="text-[length:var(--fs-12)] mt-1 leading-relaxed" style={{ color: "var(--muted-foreground)" }}>
                             {r.description}
                           </p>
                         )}
@@ -393,13 +393,13 @@ function RequirementsTab({ surveyId }: { surveyId: number }) {
                             target="_blank"
                             rel="noopener noreferrer"
                             onClick={e => e.stopPropagation()}
-                            className="inline-flex items-center gap-1.5 mt-2 px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--muted)]/30 text-[11px] font-medium hover:bg-[var(--muted)]/60 transition-colors"
+                            className="inline-flex items-center gap-1.5 mt-2 px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--muted)]/30 text-[length:var(--fs-11)] font-medium hover:bg-[var(--muted)]/60 transition-colors"
                             style={{ color: "var(--muted-foreground)" }}
                           >
                             <Paperclip className="size-3 shrink-0" />
                             <span className="truncate max-w-[200px]">{r.fileName}</span>
                             {r.fileSize != null && (
-                              <span className="text-[10px] opacity-60 shrink-0">
+                              <span className="text-[length:var(--fs-10)] opacity-60 shrink-0">
                                 {r.fileSize < 1024 * 1024
                                   ? `${(r.fileSize / 1024).toFixed(0)} KB`
                                   : `${(r.fileSize / (1024 * 1024)).toFixed(1)} MB`}
@@ -453,7 +453,7 @@ function RequirementsTab({ surveyId }: { surveyId: number }) {
               <div className={cn("size-6 rounded-lg border flex items-center justify-center", activeMeta.iconBg)}>
                 {activeMeta.icon}
               </div>
-              <span className="text-[11px] font-bold uppercase tracking-wider" style={{ color: "var(--foreground)" }}>
+              <span className="text-[length:var(--fs-11)] font-bold uppercase tracking-wider" style={{ color: "var(--foreground)" }}>
                 {editTarget ? t("requirementsTab.editTitle") : t("requirementsTab.newTitle")}
               </span>
             </div>
@@ -470,7 +470,7 @@ function RequirementsTab({ surveyId }: { surveyId: number }) {
           <div className="px-4 py-4 space-y-4">
             {/* Section picker — visual pills */}
             <div className="flex flex-col gap-1.5">
-              <label className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>{t("requirementsTab.sectionLabel")}</label>
+              <label className="text-[length:var(--fs-10)] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>{t("requirementsTab.sectionLabel")}</label>
               <div className="flex flex-wrap gap-1.5">
                 {REQ_SECTION_VALUES.map(s => {
                   const m = REQ_SECTION_META[s]
@@ -481,7 +481,7 @@ function RequirementsTab({ surveyId }: { surveyId: number }) {
                       type="button"
                       onClick={e => { e.stopPropagation(); setFSection(s) }}
                       className={cn(
-                        "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-all",
+                        "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[length:var(--fs-11)] font-semibold border transition-all",
                         active ? m.badge + " shadow-sm scale-[1.03]" : "border-[var(--border)] hover:border-[var(--muted-foreground)]/30",
                       )}
                       style={active ? {} : { color: "var(--muted-foreground)" }}
@@ -495,7 +495,7 @@ function RequirementsTab({ surveyId }: { surveyId: number }) {
 
             {/* Title */}
             <div className="flex flex-col gap-1.5">
-              <label className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>
+              <label className="text-[length:var(--fs-10)] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>
                 {t("requirementsTab.titleLabel")} <span className="text-rose-400">*</span>
               </label>
               <input
@@ -503,7 +503,7 @@ function RequirementsTab({ surveyId }: { surveyId: number }) {
                 value={fTitle}
                 onChange={e => setFTitle(e.target.value)}
                 placeholder={t("requirementsTab.titlePlaceholder")}
-                className="rounded-lg border border-[var(--border)] bg-[var(--muted)]/20 px-3 py-2 text-[13px] focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500/50 transition-all"
+                className="rounded-lg border border-[var(--border)] bg-[var(--muted)]/20 px-3 py-2 text-[length:var(--fs-13)] focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500/50 transition-all"
                 style={{ color: "var(--foreground)" }}
               />
             </div>
@@ -511,13 +511,13 @@ function RequirementsTab({ surveyId }: { surveyId: number }) {
             {/* Description + AI */}
             <div className="flex flex-col gap-1.5">
               <div className="flex items-center justify-between">
-                <label className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>{t("requirementsTab.descriptionLabel")}</label>
+                <label className="text-[length:var(--fs-10)] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>{t("requirementsTab.descriptionLabel")}</label>
                 <button
                   type="button"
                   disabled={generating || !fTitle.trim()}
                   onClick={e => { e.stopPropagation(); generateDescription() }}
                   title={!fTitle.trim() ? t("requirementsTab.enterTitleFirst") : t("requirementsTab.generateWithAi")}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-semibold border border-violet-200 bg-violet-50 text-violet-700 hover:bg-violet-100 hover:border-violet-300 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[length:var(--fs-10)] font-semibold border border-violet-200 bg-violet-50 text-violet-700 hover:bg-violet-100 hover:border-violet-300 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   {generating ? <Loader2 className="size-3 animate-spin" /> : <Sparkles className="size-3" />}
                   {generating ? t("requirementsTab.generating") : t("requirementsTab.generateWithAi")}
@@ -529,11 +529,11 @@ function RequirementsTab({ surveyId }: { surveyId: number }) {
                   onChange={e => setFDesc(e.target.value)}
                   placeholder={t("requirementsTab.descriptionPlaceholder")}
                   rows={4}
-                  className="w-full rounded-lg border border-[var(--border)] bg-[var(--muted)]/20 px-3 py-2 text-[12px] leading-relaxed resize-none focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500/50 transition-all"
+                  className="w-full rounded-lg border border-[var(--border)] bg-[var(--muted)]/20 px-3 py-2 text-[length:var(--fs-12)] leading-relaxed resize-none focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500/50 transition-all"
                   style={{ color: "var(--foreground)" }}
                 />
                 {generating && (
-                  <div className="absolute inset-0 rounded-lg bg-[var(--background)]/60 flex items-center justify-center gap-2 text-[11px] text-violet-400 font-semibold backdrop-blur-[1px]">
+                  <div className="absolute inset-0 rounded-lg bg-[var(--background)]/60 flex items-center justify-center gap-2 text-[length:var(--fs-11)] text-violet-400 font-semibold backdrop-blur-[1px]">
                     <Loader2 className="size-3.5 animate-spin" /> {t("requirementsTab.generatingDescription")}
                   </div>
                 )}
@@ -542,17 +542,17 @@ function RequirementsTab({ surveyId }: { surveyId: number }) {
 
             {/* Attachment */}
             <div className="flex flex-col gap-1.5">
-              <label className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>{t("requirementsTab.attachment")}</label>
+              <label className="text-[length:var(--fs-10)] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>{t("requirementsTab.attachment")}</label>
 
               {editTarget?.fileUrl && !fFile && (
                 <div className="flex items-center gap-2 px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--muted)]/20">
                   <Paperclip className="size-3.5 shrink-0 text-indigo-400" />
                   <a href={editTarget.fileUrl} target="_blank" rel="noopener noreferrer"
                     onClick={e => e.stopPropagation()}
-                    className="flex-1 text-[11px] font-medium text-indigo-400 hover:text-indigo-700 truncate">
+                    className="flex-1 text-[length:var(--fs-11)] font-medium text-indigo-400 hover:text-indigo-700 truncate">
                     {editTarget.fileName}
                   </a>
-                  <span className="text-[10px] shrink-0" style={{ color: "var(--muted-foreground)" }}>{t("requirementsTab.replaceBelow")}</span>
+                  <span className="text-[length:var(--fs-10)] shrink-0" style={{ color: "var(--muted-foreground)" }}>{t("requirementsTab.replaceBelow")}</span>
                 </div>
               )}
 
@@ -561,7 +561,7 @@ function RequirementsTab({ surveyId }: { surveyId: number }) {
                   type="button"
                   onClick={e => { e.stopPropagation(); fileInputRef.current?.click() }}
                   className={cn(
-                    "inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-[11px] font-semibold transition-colors",
+                    "inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-[length:var(--fs-11)] font-semibold transition-colors",
                     fFile
                       ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
                       : "border-dashed border-[var(--border)] hover:border-indigo-500/40 hover:bg-indigo-500/5",
@@ -591,7 +591,7 @@ function RequirementsTab({ surveyId }: { surveyId: number }) {
             <button
               type="button"
               onClick={e => { e.stopPropagation(); cancelForm() }}
-              className="text-[12px] font-semibold transition-colors hover:opacity-70"
+              className="text-[length:var(--fs-12)] font-semibold transition-colors hover:opacity-70"
               style={{ color: "var(--muted-foreground)" }}
             >
               {t("requirementsTab.cancel")}
@@ -599,7 +599,7 @@ function RequirementsTab({ surveyId }: { surveyId: number }) {
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 px-4 py-1.5 text-[12px] font-semibold text-white transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 px-4 py-1.5 text-[length:var(--fs-12)] font-semibold text-white transition-colors"
             >
               {saving && <Loader2 className="size-3 animate-spin" />}
               {editTarget ? t("requirementsTab.saving") : t("requirementsTab.adding")}
@@ -612,7 +612,7 @@ function RequirementsTab({ surveyId }: { surveyId: number }) {
       {!adding && totalCount > 0 && (
         <button
           onClick={e => { e.stopPropagation(); openAdd() }}
-          className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-semibold border border-dashed border-[var(--border)] hover:border-indigo-500/40 hover:bg-indigo-500/5 transition-colors"
+          className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[length:var(--fs-11)] font-semibold border border-dashed border-[var(--border)] hover:border-indigo-500/40 hover:bg-indigo-500/5 transition-colors"
           style={{ color: "var(--muted-foreground)" }}
         >
           <Plus className="size-3" /> {t("requirementsTab.add")}
@@ -871,7 +871,7 @@ function ExpandedRow({
                 key={tk}
                 onClick={e => { e.stopPropagation(); handleTabChange(tk) }}
                 className={cn(
-                  "relative px-3.5 py-2.5 text-[12px] font-medium transition-colors select-none flex items-center gap-1.5 -mb-px border-b-2",
+                  "relative px-3.5 py-2.5 text-[length:var(--fs-12)] font-medium transition-colors select-none flex items-center gap-1.5 -mb-px border-b-2",
                   active
                     ? "text-[var(--foreground)] border-indigo-500 font-semibold"
                     : "text-[var(--muted-foreground)] border-transparent hover:text-[var(--foreground)] hover:border-[var(--border)]",
@@ -895,25 +895,25 @@ function ExpandedRow({
           <>
           <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
             <DetailBlock label={t("detailsTab.description")} icon={<ClipboardList className="size-3" />}>
-              <p className="text-[13px] leading-relaxed" style={{ color: "var(--foreground)" }}>
+              <p className="text-[length:var(--fs-13)] leading-relaxed" style={{ color: "var(--foreground)" }}>
                 {survey.description || <span style={{ color: "var(--muted-foreground)" }}>—</span>}
               </p>
             </DetailBlock>
             <DetailBlock label={t("detailsTab.customer")} icon={<Building2 className="size-3" />}>
-              <p className="text-[13px] font-semibold" style={{ color: "var(--foreground)" }}>
+              <p className="text-[length:var(--fs-13)] font-semibold" style={{ color: "var(--foreground)" }}>
                 {survey.customer.name ?? `#${survey.customer.id}`}
               </p>
             </DetailBlock>
             <DetailBlock label={t("detailsTab.surveyor")} icon={<User className="size-3" />}>
-              <p className="text-[13px] font-semibold" style={{ color: "var(--foreground)" }}>
+              <p className="text-[length:var(--fs-13)] font-semibold" style={{ color: "var(--foreground)" }}>
                 {survey.surveyor.name ?? survey.surveyor.email}
               </p>
               {survey.surveyor.name && (
-                <p className="text-[12px] mt-0.5" style={{ color: "var(--muted-foreground)" }}>{survey.surveyor.email}</p>
+                <p className="text-[length:var(--fs-12)] mt-0.5" style={{ color: "var(--muted-foreground)" }}>{survey.surveyor.email}</p>
               )}
             </DetailBlock>
             <DetailBlock label={t("detailsTab.date")} icon={<Calendar className="size-3" />}>
-              <p className="text-[13px] font-semibold" style={{ color: "var(--foreground)" }}>
+              <p className="text-[length:var(--fs-13)] font-semibold" style={{ color: "var(--foreground)" }}>
                 {new Date(survey.date).toLocaleDateString("el-GR")}
               </p>
             </DetailBlock>
@@ -921,7 +921,7 @@ function ExpandedRow({
               <Badge variant={STATUS_VARIANT[survey.status] ?? "neutral"}>{statusLabel(survey.status)}</Badge>
             </DetailBlock>
             <DetailBlock label={t("detailsTab.lastUpdated")}>
-              <p className="text-[13px] font-semibold" style={{ color: "var(--foreground)" }}>
+              <p className="text-[length:var(--fs-13)] font-semibold" style={{ color: "var(--foreground)" }}>
                 {new Date(survey.updatedAt).toLocaleDateString("el-GR")}
               </p>
             </DetailBlock>
@@ -934,7 +934,7 @@ function ExpandedRow({
         {tab === "sections" && (
           <div className="space-y-2">
             {survey.sections.length === 0 ? (
-              <p className="text-[13px] py-4" style={{ color: "var(--muted-foreground)" }}>{t("sectionsTab.empty")}</p>
+              <p className="text-[length:var(--fs-13)] py-4" style={{ color: "var(--muted-foreground)" }}>{t("sectionsTab.empty")}</p>
             ) : survey.sections.map(s => {
               const stats = sectionStats[s]
               const hasStats = stats && stats.total > 0
@@ -970,7 +970,7 @@ function ExpandedRow({
                       {(completed || allDone) ? <Check className="size-3.5" strokeWidth={2.5} /> : SECTION_ICONS[s]}
                     </div>
 
-                    <p className="text-[13px] font-semibold flex-1" style={{ color: "var(--foreground)" }}>
+                    <p className="text-[length:var(--fs-13)] font-semibold flex-1" style={{ color: "var(--foreground)" }}>
                       {sectionLabel(s)}
                     </p>
 
@@ -994,7 +994,7 @@ function ExpandedRow({
                       <button
                         type="button"
                         onClick={e => { e.stopPropagation(); setWizardSection(s) }}
-                        className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] px-2.5 py-1.5 text-[12px] font-medium transition-colors hover:bg-[var(--accent)] hover:text-[var(--accent-foreground)]"
+                        className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] px-2.5 py-1.5 text-[length:var(--fs-12)] font-medium transition-colors hover:bg-[var(--accent)] hover:text-[var(--accent-foreground)]"
                         style={{ color: "var(--foreground)" }}
                       >
                         <PlayCircle className="size-3.5 text-indigo-400" /> {t("sectionsTab.fillOut")}
@@ -1002,7 +1002,7 @@ function ExpandedRow({
                       <button
                         type="button"
                         onClick={e => { e.stopPropagation(); setInviteSection(s) }}
-                        className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] px-2.5 py-1.5 text-[12px] font-medium transition-colors hover:bg-[var(--accent)] hover:text-[var(--accent-foreground)]"
+                        className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] px-2.5 py-1.5 text-[length:var(--fs-12)] font-medium transition-colors hover:bg-[var(--accent)] hover:text-[var(--accent-foreground)]"
                         style={{ color: "var(--foreground)" }}
                       >
                         <Mail className="size-3.5 text-violet-400" /> {t("sectionsTab.sendToCustomer")}
@@ -1026,7 +1026,7 @@ function ExpandedRow({
                   {completed && (
                     <div className="flex items-center gap-2 px-4 pb-2.5 pt-1 border-t border-emerald-500/10">
                       <UserCheck className="size-3.5 text-emerald-500 shrink-0" />
-                      <p className="text-[12px]" style={{ color: "var(--muted-foreground)" }}>
+                      <p className="text-[length:var(--fs-12)]" style={{ color: "var(--muted-foreground)" }}>
                         {t("invitation.submittedBy")}{" "}
                         <span className="font-semibold text-emerald-400">{completed.email}</span>
                         {" · "}
@@ -1042,7 +1042,7 @@ function ExpandedRow({
                   {pending && !completed && (
                     <div className="flex items-center gap-2 px-4 pb-2.5 pt-1 border-t border-amber-500/10">
                       <Clock className="size-3.5 text-amber-500 shrink-0" />
-                      <p className="text-[12px]" style={{ color: "var(--muted-foreground)" }}>
+                      <p className="text-[length:var(--fs-12)]" style={{ color: "var(--muted-foreground)" }}>
                         {t("invitation.linkSentTo")}{" "}
                         <span className="font-semibold text-amber-400">{pending.email}</span>
                         {` · ${t("invitation.expires")} `}
@@ -1089,20 +1089,20 @@ function ExpandedRow({
         {tab === "branches" && (
           <div>
             {survey.branchIds.length === 0 ? (
-              <div className="flex items-center gap-2.5 py-6 text-[13px]" style={{ color: "var(--muted-foreground)" }}>
+              <div className="flex items-center gap-2.5 py-6 text-[length:var(--fs-13)]" style={{ color: "var(--muted-foreground)" }}>
                 <Building2 className="size-4 shrink-0" />
                 {t("branchesTab.empty")}
               </div>
             ) : (
               <div className="space-y-2">
-                <p className="text-[12px] font-medium mb-3" style={{ color: "var(--muted-foreground)" }}>
+                <p className="text-[length:var(--fs-12)] font-medium mb-3" style={{ color: "var(--muted-foreground)" }}>
                   {survey.branchIds.length === 1
                     ? t("branchesTab.selectedSingular", { count: survey.branchIds.length })
                     : t("branchesTab.selected", { count: survey.branchIds.length })}
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {survey.branchIds.map(id => (
-                    <span key={id} className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)]/60 px-3 py-1.5 text-[13px] font-semibold" style={{ color: "var(--foreground)" }}>
+                    <span key={id} className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)]/60 px-3 py-1.5 text-[length:var(--fs-13)] font-semibold" style={{ color: "var(--foreground)" }}>
                       <Building2 className="size-3.5 text-indigo-400" />
                       {t("branchesTab.branchPrefix")} #{id}
                     </span>
@@ -1118,13 +1118,13 @@ function ExpandedRow({
           <div onClick={e => e.stopPropagation()} className="space-y-2">
 
             {filesLoading && (
-              <div className="flex items-center gap-2 py-8 text-[13px]" style={{ color: "var(--muted-foreground)" }}>
+              <div className="flex items-center gap-2 py-8 text-[length:var(--fs-13)]" style={{ color: "var(--muted-foreground)" }}>
                 <Loader2 className="size-4 animate-spin" /> {t("filesTab.loading")}
               </div>
             )}
 
             {!filesLoading && files && files.length === 0 && (
-              <div className="flex items-center gap-2.5 py-8 text-[13px]" style={{ color: "var(--muted-foreground)" }}>
+              <div className="flex items-center gap-2.5 py-8 text-[length:var(--fs-13)]" style={{ color: "var(--muted-foreground)" }}>
                 <Paperclip className="size-4 shrink-0" />
                 {t("filesTab.empty")}
               </div>
@@ -1136,19 +1136,19 @@ function ExpandedRow({
                   <SurveyFileTypeIcon mimeType={f.mimeType} />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-[14px] font-semibold truncate" style={{ color: "var(--foreground)" }}>{f.name}</p>
+                  <p className="text-[length:var(--fs-14)] font-semibold truncate" style={{ color: "var(--foreground)" }}>{f.name}</p>
                   <div className="flex items-center gap-1.5 mt-1 flex-wrap">
                     {f.type && (
-                      <span className="px-2 py-0.5 rounded text-[11px] font-medium uppercase tracking-wide ring-1 ring-inset bg-indigo-50 text-indigo-700 ring-indigo-200">
+                      <span className="px-2 py-0.5 rounded text-[length:var(--fs-11)] font-medium uppercase tracking-wide ring-1 ring-inset bg-indigo-50 text-indigo-700 ring-indigo-200">
                         {f.type}
                       </span>
                     )}
                     {f.section && (
-                      <span className="px-2 py-0.5 rounded text-[11px] font-medium uppercase tracking-wide ring-1 ring-inset bg-amber-50 text-amber-700 ring-amber-200">
+                      <span className="px-2 py-0.5 rounded text-[length:var(--fs-11)] font-medium uppercase tracking-wide ring-1 ring-inset bg-amber-50 text-amber-700 ring-amber-200">
                         {sectionLabel(f.section)}
                       </span>
                     )}
-                    <span className="text-[12px]" style={{ color: "var(--muted-foreground)" }}>
+                    <span className="text-[length:var(--fs-12)]" style={{ color: "var(--muted-foreground)" }}>
                       {formatBytes(f.size)} · {new Date(f.createdAt).toLocaleDateString("el-GR")}
                     </span>
                   </div>
@@ -1181,7 +1181,7 @@ function ExpandedRow({
             {!filesLoading && (
               <button
                 onClick={onUploadFiles}
-                className="flex items-center gap-2 rounded-lg px-4 py-2.5 text-[13px] font-semibold border border-dashed border-[var(--border)] hover:border-indigo-500/40 hover:bg-indigo-500/5 hover:text-indigo-700 transition-colors mt-1"
+                className="flex items-center gap-2 rounded-lg px-4 py-2.5 text-[length:var(--fs-13)] font-semibold border border-dashed border-[var(--border)] hover:border-indigo-500/40 hover:bg-indigo-500/5 hover:text-indigo-700 transition-colors mt-1"
                 style={{ color: "var(--muted-foreground)" }}
               >
                 <Plus className="size-4" />
@@ -1205,12 +1205,12 @@ function ExpandedRow({
               <FileText className="size-6" />
             </div>
             <div className="text-center">
-              <p className="text-[15px] font-semibold" style={{ color: "var(--foreground)" }}>{t("proposalTab.title")}</p>
-              <p className="text-[13px] mt-1" style={{ color: "var(--muted-foreground)" }}>{t("proposalTab.subtitle")}</p>
+              <p className="text-[length:var(--fs-15)] font-semibold" style={{ color: "var(--foreground)" }}>{t("proposalTab.title")}</p>
+              <p className="text-[length:var(--fs-13)] mt-1" style={{ color: "var(--muted-foreground)" }}>{t("proposalTab.subtitle")}</p>
             </div>
             <button
               onClick={e => { e.stopPropagation(); onOpenProposal() }}
-              className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 px-4 py-2 text-[13px] font-semibold text-white transition-colors"
+              className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 px-4 py-2 text-[length:var(--fs-13)] font-semibold text-white transition-colors"
             >
               <FileText className="size-4" /> {t("proposalTab.open")}
             </button>
@@ -1221,7 +1221,7 @@ function ExpandedRow({
         {tab === "results" && (
           <div onClick={e => e.stopPropagation()}>
             {resultsLoading && (
-              <div className="flex items-center gap-2 py-8 text-[13px]" style={{ color: "var(--muted-foreground)" }}>
+              <div className="flex items-center gap-2 py-8 text-[length:var(--fs-13)]" style={{ color: "var(--muted-foreground)" }}>
                 <Loader2 className="size-4 animate-spin" /> {t("resultsTab.loading")}
               </div>
             )}
@@ -1232,8 +1232,8 @@ function ExpandedRow({
                   <FileBarChart2 className="size-6" />
                 </div>
                 <div className="text-center">
-                  <p className="text-[15px] font-semibold" style={{ color: "var(--foreground)" }}>{t("resultsTab.noneTitle")}</p>
-                  <p className="text-[13px] mt-1" style={{ color: "var(--muted-foreground)" }}>{t("resultsTab.noneSubtitle")}</p>
+                  <p className="text-[length:var(--fs-15)] font-semibold" style={{ color: "var(--foreground)" }}>{t("resultsTab.noneTitle")}</p>
+                  <p className="text-[length:var(--fs-13)] mt-1" style={{ color: "var(--muted-foreground)" }}>{t("resultsTab.noneSubtitle")}</p>
                 </div>
               </div>
             )}
@@ -1301,10 +1301,10 @@ function ExpandedRow({
                         {resultsMetadata.filledByType === "CUSTOMER" ? <UserCheck className="size-4" /> : <User className="size-4" />}
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-[12px] font-semibold" style={{ color: "var(--foreground)" }}>
+                        <p className="text-[length:var(--fs-12)] font-semibold" style={{ color: "var(--foreground)" }}>
                           {resultsMetadata.filledByType === "CUSTOMER" ? t("resultsTab.filledByCustomer") : t("resultsTab.filledByAdmin")}
                         </p>
-                        <p className="text-[11px]" style={{ color: "var(--muted-foreground)" }}>
+                        <p className="text-[length:var(--fs-11)]" style={{ color: "var(--muted-foreground)" }}>
                           {resultsMetadata.filledBy} • {new Date(resultsMetadata.filledAt).toLocaleDateString("el-GR")} {new Date(resultsMetadata.filledAt).toLocaleTimeString("el-GR", { hour: "2-digit", minute: "2-digit" })}
                         </p>
                       </div>
@@ -1337,10 +1337,10 @@ function ExpandedRow({
                           <div className={cn("size-7 rounded-lg flex items-center justify-center border shrink-0", SECTION_COLORS[sec]?.badge ?? "bg-indigo-50 border-indigo-200 text-indigo-700")}>
                             {SECTION_ICONS[sec]}
                           </div>
-                          <p className="text-[14px] font-bold flex-1 text-left" style={{ color: "var(--foreground)" }}>
+                          <p className="text-[length:var(--fs-14)] font-bold flex-1 text-left" style={{ color: "var(--foreground)" }}>
                             {sectionLabel(sec)}
                           </p>
-                          <span className={cn("text-[11px] font-semibold px-2.5 py-1 rounded-full border tabular-nums shrink-0",
+                          <span className={cn("text-[length:var(--fs-11)] font-semibold px-2.5 py-1 rounded-full border tabular-nums shrink-0",
                             answered === questions.length && questions.length > 0
                               ? "bg-emerald-50 text-emerald-700 border-emerald-200"
                               : "bg-zinc-100 text-zinc-600 border-zinc-200"
@@ -1365,16 +1365,16 @@ function ExpandedRow({
                                   <div key={q.id} className="px-5 py-4 hover:bg-[var(--muted)]/20 transition-colors">
                                     <div className="flex items-center gap-3 mb-3">
                                       <span className={cn(
-                                        "size-6 rounded-full flex items-center justify-center text-[10px] font-black tabular-nums border shrink-0",
+                                        "size-6 rounded-full flex items-center justify-center text-[length:var(--fs-10)] font-black tabular-nums border shrink-0",
                                         devices.length > 0
                                           ? "bg-emerald-50 text-emerald-700 border-emerald-200"
                                           : "bg-zinc-100 text-zinc-600 border-zinc-200",
                                       )}>
                                         {devices.length > 0 ? <CheckCircle2 className="size-3.5 text-emerald-400" /> : idx + 1}
                                       </span>
-                                      <p className="text-[13px] font-semibold" style={{ color: "var(--foreground)" }}>{q.label}</p>
+                                      <p className="text-[length:var(--fs-13)] font-semibold" style={{ color: "var(--foreground)" }}>{q.label}</p>
                                       {devices.length > 0 && (
-                                        <span className="text-[11px] font-semibold text-emerald-400 tabular-nums">
+                                        <span className="text-[length:var(--fs-11)] font-semibold text-emerald-400 tabular-nums">
                                           {devices.length === 1
                                             ? t("resultsTab.devicesSingular", { count: devices.length })
                                             : t("resultsTab.devices", { count: devices.length })}
@@ -1382,33 +1382,33 @@ function ExpandedRow({
                                       )}
                                     </div>
                                     {devices.length === 0 ? (
-                                      <p className="ml-9 text-[12px] italic" style={{ color: "var(--muted-foreground)" }}>{t("resultsTab.noDevicesRecorded")}</p>
+                                      <p className="ml-9 text-[length:var(--fs-12)] italic" style={{ color: "var(--muted-foreground)" }}>{t("resultsTab.noDevicesRecorded")}</p>
                                     ) : (
                                       <div className="ml-9 space-y-1.5">
                                         {devices.map((d: any, di: number) => (
                                           <div key={di} className="rounded-lg border border-[var(--border)] bg-[var(--muted)]/10 px-3 py-2.5 grid grid-cols-2 gap-x-4 gap-y-1 sm:grid-cols-4">
                                             <div>
-                                              <p className="text-[9px] font-bold uppercase tracking-wider mb-0.5" style={{ color: "var(--muted-foreground)" }}>{t("resultsTab.brandModel")}</p>
-                                              <p className="text-[12px]" style={{ color: d.brand || d.model ? "var(--foreground)" : "var(--muted-foreground)" }}>
+                                              <p className="text-[length:var(--fs-9)] font-bold uppercase tracking-wider mb-0.5" style={{ color: "var(--muted-foreground)" }}>{t("resultsTab.brandModel")}</p>
+                                              <p className="text-[length:var(--fs-12)]" style={{ color: d.brand || d.model ? "var(--foreground)" : "var(--muted-foreground)" }}>
                                                 {[d.brand, d.model].filter(Boolean).join(" — ") || "—"}
                                               </p>
                                             </div>
                                             <div>
-                                              <p className="text-[9px] font-bold uppercase tracking-wider mb-0.5" style={{ color: "var(--muted-foreground)" }}>{t("resultsTab.serial")}</p>
-                                              <p className="text-[12px] font-mono" style={{ color: d.serial ? "var(--foreground)" : "var(--muted-foreground)" }}>
+                                              <p className="text-[length:var(--fs-9)] font-bold uppercase tracking-wider mb-0.5" style={{ color: "var(--muted-foreground)" }}>{t("resultsTab.serial")}</p>
+                                              <p className="text-[length:var(--fs-12)] font-mono" style={{ color: d.serial ? "var(--foreground)" : "var(--muted-foreground)" }}>
                                                 {d.serial || "—"}
                                               </p>
                                             </div>
                                             <div>
-                                              <p className="text-[9px] font-bold uppercase tracking-wider mb-0.5" style={{ color: "var(--muted-foreground)" }}>{t("resultsTab.location")}</p>
-                                              <p className="text-[12px]" style={{ color: d.location ? "var(--foreground)" : "var(--muted-foreground)" }}>
+                                              <p className="text-[length:var(--fs-9)] font-bold uppercase tracking-wider mb-0.5" style={{ color: "var(--muted-foreground)" }}>{t("resultsTab.location")}</p>
+                                              <p className="text-[length:var(--fs-12)]" style={{ color: d.location ? "var(--foreground)" : "var(--muted-foreground)" }}>
                                                 {d.location || "—"}
                                               </p>
                                             </div>
                                             {d.ip && (
                                               <div>
-                                                <p className="text-[9px] font-bold uppercase tracking-wider mb-0.5" style={{ color: "var(--muted-foreground)" }}>{t("resultsTab.ip")}</p>
-                                                <p className="text-[12px] font-mono" style={{ color: "var(--foreground)" }}>
+                                                <p className="text-[length:var(--fs-9)] font-bold uppercase tracking-wider mb-0.5" style={{ color: "var(--muted-foreground)" }}>{t("resultsTab.ip")}</p>
+                                                <p className="text-[length:var(--fs-12)] font-mono" style={{ color: "var(--foreground)" }}>
                                                   {d.ip}
                                                 </p>
                                               </div>
@@ -1425,7 +1425,7 @@ function ExpandedRow({
                                 <div key={q.id} className="flex gap-4 px-5 py-4 hover:bg-[var(--muted)]/20 transition-colors">
                                   <div className="flex flex-col items-center gap-1 pt-0.5 shrink-0">
                                     <span className={cn(
-                                      "size-6 rounded-full flex items-center justify-center text-[10px] font-black tabular-nums border",
+                                      "size-6 rounded-full flex items-center justify-center text-[length:var(--fs-10)] font-black tabular-nums border",
                                       isAnswered
                                         ? "bg-emerald-50 text-emerald-700 border-emerald-200"
                                         : "bg-zinc-100 text-zinc-600 border-zinc-200",
@@ -1434,11 +1434,11 @@ function ExpandedRow({
                                     </span>
                                   </div>
                                   <div className="flex-1 min-w-0">
-                                    <p className="text-[13px] font-semibold leading-snug mb-2" style={{ color: "var(--foreground)" }}>
+                                    <p className="text-[length:var(--fs-13)] font-semibold leading-snug mb-2" style={{ color: "var(--foreground)" }}>
                                       {q.label}
                                     </p>
                                     <div className={cn(
-                                      "rounded-lg px-3 py-2 text-[13px] border whitespace-pre-wrap",
+                                      "rounded-lg px-3 py-2 text-[length:var(--fs-13)] border whitespace-pre-wrap",
                                       isAnswered
                                         ? "bg-[var(--muted)]/30 border-[var(--border)] text-[var(--foreground)]"
                                         : "bg-[var(--muted)]/10 border-dashed border-[var(--border)] text-[var(--muted-foreground)] italic",
@@ -1464,13 +1464,13 @@ function ExpandedRow({
         {tab === "history" && (
           <div onClick={e => e.stopPropagation()}>
             {historyLoading && (
-              <div className="flex items-center gap-2 py-8 text-[13px]" style={{ color: "var(--muted-foreground)" }}>
+              <div className="flex items-center gap-2 py-8 text-[length:var(--fs-13)]" style={{ color: "var(--muted-foreground)" }}>
                 <Loader2 className="size-4 animate-spin" /> {t("historyTab.loading")}
               </div>
             )}
 
             {!historyLoading && historyRows !== null && historyRows.length === 0 && (
-              <div className="flex items-center gap-2.5 py-8 text-[13px]" style={{ color: "var(--muted-foreground)" }}>
+              <div className="flex items-center gap-2.5 py-8 text-[length:var(--fs-13)]" style={{ color: "var(--muted-foreground)" }}>
                 <History className="size-4 shrink-0" />
                 {t("historyTab.empty")}
               </div>
@@ -1492,7 +1492,7 @@ function ExpandedRow({
                         <span className={cn("shrink-0", SECTION_BADGE_STYLES[sec]?.split(" ").find(c => c.startsWith("text-")) ?? "text-indigo-400")}>
                           {SECTION_ICONS[sec]}
                         </span>
-                        <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>
+                        <p className="text-[length:var(--fs-11)] font-semibold uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>
                           {sectionLabel(sec)}
                         </p>
                       </div>
@@ -1503,7 +1503,7 @@ function ExpandedRow({
                           <div key={h.id} className="flex items-start gap-3 py-2 rounded-r px-2 hover:bg-[var(--muted)]/30 transition-colors">
                             {/* Who badge */}
                             <span className={cn(
-                              "shrink-0 mt-0.5 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium ring-1 ring-inset",
+                              "shrink-0 mt-0.5 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[length:var(--fs-11)] font-medium ring-1 ring-inset",
                               h.changedByType === "CUSTOMER"
                                 ? "bg-emerald-50 text-emerald-700 ring-emerald-200"
                                 : "bg-indigo-50 text-indigo-700 ring-indigo-200",
@@ -1514,10 +1514,10 @@ function ExpandedRow({
 
                             {/* Detail */}
                             <div className="flex-1 min-w-0">
-                              <p className="text-[13px] font-semibold truncate" style={{ color: "var(--foreground)" }}>
+                              <p className="text-[length:var(--fs-13)] font-semibold truncate" style={{ color: "var(--foreground)" }}>
                                 {h.question.label}
                               </p>
-                              <p className="text-[12px] truncate mt-0.5" style={{ color: "var(--muted-foreground)" }}>
+                              <p className="text-[length:var(--fs-12)] truncate mt-0.5" style={{ color: "var(--muted-foreground)" }}>
                                 {h.changedBy}
                                 {h.answerValue
                                   ? <> · <span style={{ color: "var(--foreground)" }}>
@@ -1529,7 +1529,7 @@ function ExpandedRow({
                             </div>
 
                             {/* Time */}
-                            <span className="shrink-0 text-[12px] tabular-nums font-medium" style={{ color: "var(--muted-foreground)" }}>
+                            <span className="shrink-0 text-[length:var(--fs-12)] tabular-nums font-medium" style={{ color: "var(--muted-foreground)" }}>
                               {new Date(h.createdAt).toLocaleString("el-GR", {
                                 day: "2-digit", month: "short",
                                 hour: "2-digit", minute: "2-digit",
@@ -1553,7 +1553,7 @@ function ExpandedRow({
 function DetailBlock({ label, icon, children }: { label: string; icon?: React.ReactNode; children: React.ReactNode }) {
   return (
     <div className="rounded-lg border border-[var(--border)] bg-[var(--muted)]/30 px-4 py-3">
-      <p className="text-[10px] font-semibold uppercase tracking-widest mb-1.5 flex items-center gap-1.5" style={{ color: "var(--muted-foreground)" }}>
+      <p className="text-[length:var(--fs-10)] font-semibold uppercase tracking-widest mb-1.5 flex items-center gap-1.5" style={{ color: "var(--muted-foreground)" }}>
         {icon}{label}
       </p>
       {children}
@@ -1755,16 +1755,16 @@ export function SiteSurveysTable({ surveys: initialSurveys, total: initialTotal,
       case "name":
         return (
           <td key="name" className="px-3 py-3 overflow-hidden">
-            <p className="text-[12px] font-semibold truncate" style={{ color: "var(--foreground)" }}>{s.name}</p>
-            {s.description && <p className="text-[11px] truncate mt-0.5" style={{ color: "var(--muted-foreground)" }}>{s.description}</p>}
+            <p className="text-[length:var(--fs-12)] font-semibold truncate" style={{ color: "var(--foreground)" }}>{s.name}</p>
+            {s.description && <p className="text-[length:var(--fs-11)] truncate mt-0.5" style={{ color: "var(--muted-foreground)" }}>{s.description}</p>}
           </td>
         )
       case "customer":
-        return <td key="customer" className="px-3 py-3 text-[12px] truncate" style={{ color: "var(--foreground)" }}>{s.customer.name ?? `#${s.customer.id}`}</td>
+        return <td key="customer" className="px-3 py-3 text-[length:var(--fs-12)] truncate" style={{ color: "var(--foreground)" }}>{s.customer.name ?? `#${s.customer.id}`}</td>
       case "date":
-        return <td key="date" className="px-3 py-3 text-[12px] whitespace-nowrap" style={{ color: "var(--foreground)" }}>{new Date(s.date).toLocaleDateString("el-GR")}</td>
+        return <td key="date" className="px-3 py-3 text-[length:var(--fs-12)] whitespace-nowrap" style={{ color: "var(--foreground)" }}>{new Date(s.date).toLocaleDateString("el-GR")}</td>
       case "surveyor":
-        return <td key="surveyor" className="px-3 py-3 text-[12px] truncate" style={{ color: "var(--foreground)" }}>{s.surveyor.name ?? s.surveyor.email}</td>
+        return <td key="surveyor" className="px-3 py-3 text-[length:var(--fs-12)] truncate" style={{ color: "var(--foreground)" }}>{s.surveyor.name ?? s.surveyor.email}</td>
       case "sections":
         return (
           <td key="sections" className="px-3 py-3">
@@ -1776,7 +1776,7 @@ export function SiteSurveysTable({ surveys: initialSurveys, total: initialTotal,
                     key={sec}
                     title={customerDone ? t("invitation.customerSubmittedTitle") : undefined}
                     className={cn(
-                      "inline-flex items-center gap-1 rounded-sm px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide border",
+                      "inline-flex items-center gap-1 rounded-sm px-1.5 py-0.5 text-[length:var(--fs-11)] font-semibold uppercase tracking-wide border",
                       customerDone
                         ? "bg-emerald-50 text-emerald-700 border-emerald-200"
                         : SECTION_BADGE_STYLES[sec] ?? "bg-[var(--muted)] border-[var(--border)] text-[var(--muted-foreground)]",
@@ -1797,7 +1797,7 @@ export function SiteSurveysTable({ surveys: initialSurveys, total: initialTotal,
           </td>
         )
       case "createdAt":
-        return <td key="createdAt" className="px-3 py-3 text-[12px]" style={{ color: "var(--muted-foreground)" }}>{new Date(s.createdAt).toLocaleDateString("el-GR")}</td>
+        return <td key="createdAt" className="px-3 py-3 text-[length:var(--fs-12)]" style={{ color: "var(--muted-foreground)" }}>{new Date(s.createdAt).toLocaleDateString("el-GR")}</td>
       default:
         return <td key={col.key} />
     }
@@ -1853,7 +1853,7 @@ export function SiteSurveysTable({ surveys: initialSurveys, total: initialTotal,
                         {isVisible && <Check className="size-2.5 text-white" strokeWidth={3} />}
                       </div>
                       <span style={{ color: "var(--foreground)" }}>{columnLabel(col.key)}</span>
-                      {locked && <span className="text-[10px] ml-auto" style={{ color: "var(--muted-foreground)" }}>{t("actions.locked")}</span>}
+                      {locked && <span className="text-[length:var(--fs-10)] ml-auto" style={{ color: "var(--muted-foreground)" }}>{t("actions.locked")}</span>}
                     </DropdownMenu.Item>
                   )
                 })}
@@ -1897,7 +1897,7 @@ export function SiteSurveysTable({ surveys: initialSurveys, total: initialTotal,
                     key={col.key}
                     onClick={() => handleSort(col)}
                     className={cn(
-                      "px-3 py-3 text-left text-[11px] font-bold uppercase tracking-wider whitespace-nowrap select-none relative",
+                      "px-3 py-3 text-left text-[length:var(--fs-11)] font-bold uppercase tracking-wider whitespace-nowrap select-none relative",
                       col.sortable ? "cursor-pointer" : "cursor-default",
                       sortField === col.key ? "text-[var(--foreground)]" : "text-[var(--muted-foreground)]",
                     )}

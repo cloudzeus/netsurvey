@@ -139,7 +139,7 @@ function NavLink({
       href={localizedHref}
       title={collapsed ? label : undefined}
       className={cn(
-        "group relative flex items-center text-[13px] font-medium select-none",
+        "group relative flex items-center text-[length:var(--fs-13)] font-medium select-none",
         "transition-[background,color] duration-[80ms]",
         collapsed ? "justify-center rounded-lg p-2.5" : "gap-2.5 rounded-[4px] px-2.5 py-[7px]",
       )}
@@ -242,7 +242,7 @@ function NavGroup({
         onMouseEnter={(e) => (e.currentTarget.style.color = GROUP_LABEL_HOVER)}
         onMouseLeave={(e) => (e.currentTarget.style.color = S.groupLabel)}
       >
-        <span className="flex-1 text-left text-[10px] font-semibold uppercase tracking-[0.08em] whitespace-nowrap">
+        <span className="flex-1 text-left text-[length:var(--fs-10)] font-semibold uppercase tracking-[0.08em] whitespace-nowrap">
           {label}
         </span>
         <ChevronRight
@@ -292,7 +292,7 @@ function Avatar({ name, email }: { name?: string | null; email: string }) {
   const initials = ((name ?? email).trim().slice(0, 2)).toUpperCase()
   return (
     <div
-      className="size-7 rounded-full flex items-center justify-center text-[10px] font-bold text-white flex-shrink-0"
+      className="size-7 rounded-full flex items-center justify-center text-[length:var(--fs-10)] font-bold text-white flex-shrink-0"
       style={{
         background: "linear-gradient(135deg, #2b3a86 0%, #1b2559 100%)",
         boxShadow: "0 1px 3px rgba(27,37,89,0.25)",
@@ -435,7 +435,7 @@ export function Sidebar({
       >
         {!collapsed && (
           <p
-            className="text-[10px] font-semibold uppercase tracking-[0.08em] mb-1 px-2.5"
+            className="text-[length:var(--fs-10)] font-semibold uppercase tracking-[0.08em] mb-1 px-2.5"
             style={{ color: S.groupLabel }}
           >
             {tGroups("settings")}
@@ -466,7 +466,7 @@ export function Sidebar({
               onClick={() => setLicenseOpen(true)}
               title={collapsed ? tActions("license") : undefined}
               className={cn(
-                "w-full flex items-center text-[13px] font-medium rounded-[4px]",
+                "w-full flex items-center text-[length:var(--fs-13)] font-medium rounded-[4px]",
                 "transition-[background,color] duration-[80ms]",
                 collapsed ? "justify-center p-2.5" : "gap-2.5 px-2.5 py-[7px]",
               )}
@@ -533,13 +533,13 @@ export function Sidebar({
               }}
             >
               <p
-                className="text-[12px] font-medium truncate"
+                className="text-[length:var(--fs-12)] font-medium truncate"
                 style={{ color: S.textActive, letterSpacing: "-0.01em" }}
               >
                 {user.email}
               </p>
               <p
-                className="text-[10px] truncate lowercase"
+                className="text-[length:var(--fs-10)] truncate lowercase"
                 style={{ color: S.icon }}
               >
                 {user.role}

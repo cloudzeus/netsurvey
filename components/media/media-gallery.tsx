@@ -92,7 +92,7 @@ function Breadcrumb({
   onNavigate: (id: string | null) => void
 }) {
   return (
-    <nav className="flex items-center gap-1 text-[12px] flex-wrap" aria-label="breadcrumb">
+    <nav className="flex items-center gap-1 text-[length:var(--fs-12)] flex-wrap" aria-label="breadcrumb">
       {trail.map((entry, i) => {
         const isLast = i === trail.length - 1
         return (
@@ -167,12 +167,12 @@ function FolderCard({
         )}
       </div>
       <p
-        className="mt-2 text-[12px] font-semibold leading-tight line-clamp-2"
+        className="mt-2 text-[length:var(--fs-12)] font-semibold leading-tight line-clamp-2"
         style={{ color: "var(--foreground)" }}
       >
         {folder.name}
       </p>
-      <p className="mt-0.5 text-[11px]" style={{ color: "var(--foreground-muted)" }}>
+      <p className="mt-0.5 text-[length:var(--fs-11)]" style={{ color: "var(--foreground-muted)" }}>
         {count === 0 ? "Empty" : `${count} item${count !== 1 ? "s" : ""}`}
       </p>
     </div>
@@ -229,13 +229,13 @@ function PreviewModal({
         {/* Header */}
         <div className="flex items-center justify-between px-4 py-3 shrink-0"
           style={{ borderBottom: "1px solid var(--border)" }}>
-          <p className="text-[13px] font-semibold truncate max-w-xs" style={{ color: "var(--foreground)" }}>
+          <p className="text-[length:var(--fs-13)] font-semibold truncate max-w-xs" style={{ color: "var(--foreground)" }}>
             {file.name}
           </p>
           <div className="flex items-center gap-2 shrink-0 ml-3">
             <button
               onClick={handleCopy}
-              className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[12px] font-medium transition-colors"
+              className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[length:var(--fs-12)] font-medium transition-colors"
               style={{
                 background: copied ? "var(--success-light)" : "var(--muted)",
                 color: copied ? "var(--success-fg)" : "var(--foreground)",
@@ -248,7 +248,7 @@ function PreviewModal({
             {mode === "gallery" && (
               <button
                 onClick={() => { onDelete(file); onClose() }}
-                className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[12px] font-medium"
+                className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[length:var(--fs-12)] font-medium"
                 style={{
                   background: "var(--danger-light)",
                   color: "var(--danger-fg)",
@@ -294,15 +294,15 @@ function PreviewModal({
         {/* Footer meta */}
         <div className="px-4 py-2.5 shrink-0 flex items-center gap-4"
           style={{ borderTop: "1px solid var(--border)" }}>
-          <span className="text-[11px]" style={{ color: "var(--foreground-muted)" }}>
+          <span className="text-[length:var(--fs-11)]" style={{ color: "var(--foreground-muted)" }}>
             {formatBytes(file.size)}
           </span>
           {file.width && file.height && (
-            <span className="text-[11px]" style={{ color: "var(--foreground-muted)" }}>
+            <span className="text-[length:var(--fs-11)]" style={{ color: "var(--foreground-muted)" }}>
               {file.width} × {file.height} px
             </span>
           )}
-          <span className="text-[11px]" style={{ color: "var(--foreground-muted)" }}>
+          <span className="text-[length:var(--fs-11)]" style={{ color: "var(--foreground-muted)" }}>
             {file.mimeType}
           </span>
         </div>
@@ -374,7 +374,7 @@ function FileCard({
           {videoLike && (
             <div className="flex flex-col items-center gap-2">
               <Film className="size-8" style={{ color: "var(--foreground-muted)" }} />
-              <span className="text-[10px] uppercase font-semibold tracking-wide"
+              <span className="text-[length:var(--fs-10)] uppercase font-semibold tracking-wide"
                 style={{ color: "var(--foreground-subtle)" }}>
                 {file.mimeType.split("/")[1]}
               </span>
@@ -395,7 +395,7 @@ function FileCard({
               {/* Copy URL */}
               <button
                 onClick={handleCopy}
-                className="flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium backdrop-blur-sm"
+                className="flex items-center gap-1 rounded-md px-2 py-1 text-[length:var(--fs-11)] font-medium backdrop-blur-sm"
                 style={{ background: "rgba(255,255,255,0.18)", color: "#fff" }}
                 title="Copy CDN URL"
               >
@@ -405,7 +405,7 @@ function FileCard({
               {/* Preview */}
               <button
                 onClick={e => { e.stopPropagation(); onPreview(file) }}
-                className="flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium backdrop-blur-sm"
+                className="flex items-center gap-1 rounded-md px-2 py-1 text-[length:var(--fs-11)] font-medium backdrop-blur-sm"
                 style={{ background: "rgba(255,255,255,0.18)", color: "#fff" }}
                 title="Preview"
               >
@@ -416,7 +416,7 @@ function FileCard({
               {mode === "picker" && (
                 <button
                   onClick={e => { e.stopPropagation(); onSelect(file) }}
-                  className="flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-semibold"
+                  className="flex items-center gap-1 rounded-md px-2 py-1 text-[length:var(--fs-11)] font-semibold"
                   style={{ background: "var(--primary)", color: "#fff" }}
                 >
                   <Check className="size-3" />
@@ -428,7 +428,7 @@ function FileCard({
               {mode === "gallery" && (
                 <button
                   onClick={e => { e.stopPropagation(); onDelete(file) }}
-                  className="flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium backdrop-blur-sm"
+                  className="flex items-center gap-1 rounded-md px-2 py-1 text-[length:var(--fs-11)] font-medium backdrop-blur-sm"
                   style={{ background: "rgba(220,38,38,0.8)", color: "#fff" }}
                   title="Delete"
                 >
@@ -443,13 +443,13 @@ function FileCard({
       {/* File info */}
       <div className="px-2.5 py-2">
         <p
-          className="text-[11px] font-medium leading-tight truncate"
+          className="text-[length:var(--fs-11)] font-medium leading-tight truncate"
           style={{ color: "var(--foreground)" }}
           title={file.name}
         >
           {file.name}
         </p>
-        <p className="text-[10px] mt-0.5" style={{ color: "var(--foreground-muted)" }}>
+        <p className="text-[length:var(--fs-10)] mt-0.5" style={{ color: "var(--foreground-muted)" }}>
           {formatBytes(file.size)}
           {file.width && file.height && ` · ${file.width}×${file.height}`}
         </p>
@@ -501,7 +501,7 @@ function CreateFolderModal({
         onClick={e => e.stopPropagation()}
       >
         <div className="flex items-center justify-between">
-          <h3 className="text-[14px] font-semibold" style={{ color: "var(--foreground)" }}>
+          <h3 className="text-[length:var(--fs-14)] font-semibold" style={{ color: "var(--foreground)" }}>
             New Folder
           </h3>
           <button onClick={onClose} style={{ color: "var(--foreground-muted)" }}>
@@ -519,7 +519,7 @@ function CreateFolderModal({
             maxLength={80}
           />
           {error && (
-            <p className="text-[11px] px-2.5 py-1.5 rounded-lg"
+            <p className="text-[length:var(--fs-11)] px-2.5 py-1.5 rounded-lg"
               style={{ background: "var(--danger-light)", color: "var(--danger-fg)" }}>
               {error}
             </p>
@@ -564,10 +564,10 @@ function ConfirmDeleteModal({
             <AlertTriangle className="size-4" style={{ color: "var(--danger)" }} />
           </div>
           <div>
-            <h3 className="text-[14px] font-semibold" style={{ color: "var(--foreground)" }}>
+            <h3 className="text-[length:var(--fs-14)] font-semibold" style={{ color: "var(--foreground)" }}>
               {title}
             </h3>
-            <p className="mt-1 text-[12px]" style={{ color: "var(--foreground-muted)" }}>
+            <p className="mt-1 text-[length:var(--fs-12)]" style={{ color: "var(--foreground-muted)" }}>
               {message}
             </p>
           </div>
@@ -817,7 +817,7 @@ export function MediaGallery({ mode = "gallery", accept = "all", onSelect }: Med
 
       {/* Error banner */}
       {error && (
-        <div className="mb-3 flex items-center gap-2 px-3 py-2 rounded-xl text-[12px]"
+        <div className="mb-3 flex items-center gap-2 px-3 py-2 rounded-xl text-[length:var(--fs-12)]"
           style={{ background: "var(--danger-light)", color: "var(--danger-fg)" }}>
           <AlertTriangle className="size-3.5 shrink-0" />
           <span className="flex-1">{error}</span>
@@ -842,7 +842,7 @@ export function MediaGallery({ mode = "gallery", accept = "all", onSelect }: Med
             }}
           >
             <Upload className="size-10" style={{ color: "var(--primary)" }} />
-            <p className="text-[14px] font-semibold" style={{ color: "var(--primary)" }}>
+            <p className="text-[length:var(--fs-14)] font-semibold" style={{ color: "var(--primary)" }}>
               Drop files to upload
             </p>
           </div>
@@ -866,11 +866,11 @@ export function MediaGallery({ mode = "gallery", accept = "all", onSelect }: Med
             <div className="rounded-2xl p-4" style={{ background: "var(--muted)" }}>
               <FolderOpen className="size-10" style={{ color: "var(--foreground-subtle)" }} />
             </div>
-            <p className="text-[13px] font-medium" style={{ color: "var(--foreground-muted)" }}>
+            <p className="text-[length:var(--fs-13)] font-medium" style={{ color: "var(--foreground-muted)" }}>
               No files here yet
             </p>
             {mode === "gallery" && (
-              <p className="text-[12px]" style={{ color: "var(--foreground-subtle)" }}>
+              <p className="text-[length:var(--fs-12)]" style={{ color: "var(--foreground-subtle)" }}>
                 Upload files or drag &amp; drop them here
               </p>
             )}

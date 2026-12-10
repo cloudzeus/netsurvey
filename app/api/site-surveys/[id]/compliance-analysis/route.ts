@@ -56,7 +56,7 @@ export async function POST(_req: Request, { params }: Params) {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
       body: JSON.stringify({
-        model: "deepseek-chat",
+        model: "deepseek-v4-pro",
         messages: [
           { role: "system", content: SYSTEM },
           { role: "user", content: `${context}\n\n${instruction}` },

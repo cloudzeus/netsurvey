@@ -2,14 +2,13 @@
 
 import React, { useState, useCallback, useTransition } from "react"
 import {
-  FolderKanban, Plus, Search, Pencil, Trash2, Loader2,
-  ChevronRight, MoreHorizontal, Sparkles, FileText,
-  Cpu, ClipboardList, Globe, ShieldCheck, Bot,
-  Building2, Calendar, ListChecks, X, Check,
-  ChevronDown, ChevronUp,
+  Plus, Pencil, Trash2, Loader2, Sparkles, FileText,
+  Cpu, ClipboardList, Globe, ShieldCheck, Bot, Building2, X,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { ProjectDialog, type ProjectRow } from "./project-dialog"
+import { Btn } from "@/components/ui/btn"
+import { DataTable, type DataColumn, type RowAction } from "@/components/ui/data-table"
+import { ProjectDialog } from "./project-dialog"
 import { AiAnalysisDialog } from "./ai-analysis-dialog"
 import { SurveyProposalModal } from "./survey-proposal-modal"
 import type { SurveyTableRow } from "./site-surveys-table"
@@ -42,11 +41,11 @@ const SECTION_ICONS: Record<string, React.ReactNode> = {
 }
 
 const SECTION_BADGE: Record<string, string> = {
-  hardware_network: "bg-sky-950/70 text-sky-300 border-sky-800/50",
-  software:         "bg-violet-950/70 text-violet-300 border-violet-800/50",
-  web_ecommerce:    "bg-blue-950/70 text-blue-300 border-blue-800/50",
-  compliance:       "bg-rose-950/70 text-rose-300 border-rose-800/50",
-  iot_ai:           "bg-teal-950/70 text-teal-300 border-teal-800/50",
+  hardware_network: "bg-sky-50 text-sky-700 border-sky-200",
+  software:         "bg-violet-50 text-violet-700 border-violet-200",
+  web_ecommerce:    "bg-blue-50 text-blue-700 border-blue-200",
+  compliance:       "bg-rose-50 text-rose-700 border-rose-200",
+  iot_ai:           "bg-teal-50 text-teal-700 border-teal-200",
 }
 
 const SECTION_LABELS: Record<string, string> = {
@@ -58,10 +57,10 @@ const SECTION_LABELS: Record<string, string> = {
 }
 
 const STATUS_STYLES: Record<string, string> = {
-  DRAFT:       "bg-zinc-800/60 text-zinc-300 border-zinc-700/50",
-  IN_PROGRESS: "bg-blue-950/60 text-blue-300 border-blue-800/50",
-  COMPLETED:   "bg-emerald-950/60 text-emerald-300 border-emerald-800/50",
-  CANCELLED:   "bg-red-950/60 text-red-300 border-red-800/50",
+  DRAFT:       "bg-zinc-100 text-zinc-600 border-zinc-200",
+  IN_PROGRESS: "bg-blue-50 text-blue-700 border-blue-200",
+  COMPLETED:   "bg-emerald-50 text-emerald-700 border-emerald-200",
+  CANCELLED:   "bg-red-50 text-red-700 border-red-200",
 }
 
 const STATUS_LABELS: Record<string, string> = {
@@ -69,6 +68,14 @@ const STATUS_LABELS: Record<string, string> = {
   IN_PROGRESS: "Σε εξέλιξη",
   COMPLETED:   "Ολοκληρώθηκε",
   CANCELLED:   "Ακυρώθηκε",
+}
+
+const SECTION_ENUM_TO_KEY: Record<string, string> = {
+  HARDWARE_NETWORK: "hardware_network",
+  SOFTWARE: "software",
+  WEB_ECOMMERCE: "web_ecommerce",
+  COMPLIANCE: "compliance",
+  IOT_AI: "iot_ai",
 }
 
 // ─── SectionBadges ────────────────────────────────────────────────────────────
@@ -83,8 +90,8 @@ function SectionBadges({ sections }: { sections: string[] }) {
         <span
           key={s}
           className={cn(
-            "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium border",
-            SECTION_BADGE[s] ?? "bg-zinc-800 text-zinc-300 border-zinc-700"
+            "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold border",
+            SECTION_BADGE[s] ?? "bg-zinc-100 text-zinc-600 border-zinc-200"
           )}
         >
           {SECTION_ICONS[s]}
@@ -95,7 +102,18 @@ function SectionBadges({ sections }: { sections: string[] }) {
   )
 }
 
-// ─── RequirementPanel ─────────────────────────────────────────────────────────
+function StatusBadge({ status }: { status: string }) {
+  return (
+    <span className={cn(
+      "inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold border",
+      STATUS_STYLES[status] ?? "bg-zinc-100 text-zinc-600 border-zinc-200"
+    )}>
+      {STATUS_LABELS[status] ?? status}
+    </span>
+  )
+}
+
+// ─── RequirementsPanel ─────────────────────────────────────────────────────────
 
 function RequirementsPanel({ projectId }: { projectId: number }) {
   const [reqs, setReqs]         = useState<RequirementRow[] | null>(null)
@@ -160,10 +178,10 @@ function RequirementsPanel({ projectId }: { projectId: number }) {
   }
 
   const inputStyle: React.CSSProperties = {
-    background: "rgba(255,255,255,0.05)",
-    border: "1px solid var(--border)",
-    borderRadius: 5,
-    padding: "5px 8px",
+    background: "var(--background)",
+    border: "1px solid var(--border-strong)",
+    borderRadius: 6,
+    padding: "6px 9px",
     fontSize: 12,
     color: "var(--foreground)",
     outline: "none",
@@ -184,9 +202,9 @@ function RequirementsPanel({ projectId }: { projectId: number }) {
               <div
                 key={r.id}
                 style={{
-                  background: "rgba(255,255,255,0.03)",
+                  background: "var(--surface)",
                   border: "1px solid var(--border)",
-                  borderRadius: 6,
+                  borderRadius: 8,
                   padding: "8px 10px",
                   display: "flex",
                   alignItems: "flex-start",
@@ -200,23 +218,17 @@ function RequirementsPanel({ projectId }: { projectId: number }) {
                   )}
                   <span
                     className={cn(
-                      "inline-flex items-center gap-1 mt-1 px-1.5 py-0.5 rounded text-[10px] font-medium border",
-                      SECTION_BADGE[
-                        Object.entries({ HARDWARE_NETWORK: "hardware_network", SOFTWARE: "software", WEB_ECOMMERCE: "web_ecommerce", COMPLIANCE: "compliance", IOT_AI: "iot_ai" })
-                          .find(([k]) => k === r.section)?.[1] ?? "hardware_network"
-                      ] ?? "bg-zinc-800 text-zinc-300 border-zinc-700"
+                      "inline-flex items-center gap-1 mt-1 px-1.5 py-0.5 rounded text-[10px] font-semibold border",
+                      SECTION_BADGE[SECTION_ENUM_TO_KEY[r.section] ?? "hardware_network"] ?? "bg-zinc-100 text-zinc-600 border-zinc-200"
                     )}
                   >
-                    {SECTION_LABELS[
-                      Object.entries({ HARDWARE_NETWORK: "hardware_network", SOFTWARE: "software", WEB_ECOMMERCE: "web_ecommerce", COMPLIANCE: "compliance", IOT_AI: "iot_ai" })
-                        .find(([k]) => k === r.section)?.[1] ?? "hardware_network"
-                    ] ?? r.section}
+                    {SECTION_LABELS[SECTION_ENUM_TO_KEY[r.section] ?? "hardware_network"] ?? r.section}
                   </span>
                 </div>
                 <button
                   onClick={() => deleteReq(r.id)}
                   style={{ background: "none", border: "none", cursor: "pointer", color: "var(--muted-foreground)", padding: 2, flexShrink: 0 }}
-                  onMouseEnter={(e) => { e.currentTarget.style.color = "#f87171" }}
+                  onMouseEnter={(e) => { e.currentTarget.style.color = "var(--danger)" }}
                   onMouseLeave={(e) => { e.currentTarget.style.color = "var(--muted-foreground)" }}
                 >
                   <X className="size-3.5" strokeWidth={1.5} />
@@ -246,9 +258,9 @@ function RequirementsPanel({ projectId }: { projectId: number }) {
       {addMode ? (
         <div
           style={{
-            background: "rgba(255,255,255,0.03)",
+            background: "var(--surface)",
             border: "1px solid var(--border)",
-            borderRadius: 6,
+            borderRadius: 8,
             padding: "10px 12px",
           }}
         >
@@ -282,14 +294,14 @@ function RequirementsPanel({ projectId }: { projectId: number }) {
             <div style={{ display: "flex", gap: 6 }}>
               <button
                 onClick={() => { setAddMode(null); setNewTitle(""); setNewDesc("") }}
-                style={{ fontSize: 12, padding: "4px 10px", borderRadius: 5, border: "1px solid var(--border)", background: "transparent", color: "var(--muted-foreground)", cursor: "pointer" }}
+                style={{ fontSize: 12, padding: "5px 11px", borderRadius: 6, border: "1px solid var(--border-strong)", background: "transparent", color: "var(--muted-foreground)", cursor: "pointer" }}
               >
                 Ακύρωση
               </button>
               <button
                 onClick={() => addReq(addMode)}
                 disabled={saving || !newTitle.trim()}
-                style={{ fontSize: 12, padding: "4px 10px", borderRadius: 5, border: "none", background: "#2b3a86", color: "#fff", cursor: "pointer", display: "flex", alignItems: "center", gap: 4, opacity: saving ? 0.7 : 1 }}
+                style={{ fontSize: 12, padding: "5px 11px", borderRadius: 6, border: "none", background: "var(--primary)", color: "#fff", cursor: "pointer", display: "flex", alignItems: "center", gap: 4, opacity: saving ? 0.7 : 1 }}
               >
                 {saving && <Loader2 className="size-3 animate-spin" />}
                 Αποθήκευση
@@ -301,14 +313,14 @@ function RequirementsPanel({ projectId }: { projectId: number }) {
         <div style={{ display: "flex", gap: 8, marginTop: 4 }}>
           <button
             onClick={() => setAddMode("CUSTOMER")}
-            style={{ fontSize: 12, padding: "5px 10px", borderRadius: 5, border: "1px solid var(--border)", background: "transparent", color: "var(--muted-foreground)", cursor: "pointer", display: "flex", alignItems: "center", gap: 5 }}
+            style={{ fontSize: 12, padding: "6px 11px", borderRadius: 6, border: "1px solid var(--border-strong)", background: "transparent", color: "var(--muted-foreground)", cursor: "pointer", display: "flex", alignItems: "center", gap: 5 }}
           >
             <Plus className="size-3" strokeWidth={2} />
             Απαίτηση Πελάτη
           </button>
           <button
             onClick={() => setAddMode("COMPANY")}
-            style={{ fontSize: 12, padding: "5px 10px", borderRadius: 5, border: "1px solid var(--border)", background: "transparent", color: "var(--muted-foreground)", cursor: "pointer", display: "flex", alignItems: "center", gap: 5 }}
+            style={{ fontSize: 12, padding: "6px 11px", borderRadius: 6, border: "1px solid var(--border-strong)", background: "transparent", color: "var(--muted-foreground)", cursor: "pointer", display: "flex", alignItems: "center", gap: 5 }}
           >
             <Plus className="size-3" strokeWidth={2} />
             Πρόταση Εταιρείας
@@ -319,204 +331,68 @@ function RequirementsPanel({ projectId }: { projectId: number }) {
   )
 }
 
-// ─── ProjectRow component ─────────────────────────────────────────────────────
+// ─── Expanded project panel ─────────────────────────────────────────────────────
 
-function ProjectTableRow({
-  project,
-  users,
-  customerOptions,
-  onEdit,
-  onDelete,
-  onAiAnalysis,
-  onProposal,
-}: {
+function ExpandedProject({ project, onProposal }: {
   project: SurveyTableRow
-  users: { id: string; name: string | null; email: string }[]
-  customerOptions: { id: number; name: string | null }[]
-  onEdit: (p: SurveyTableRow) => void
-  onDelete: (id: number) => void
-  onAiAnalysis: (p: SurveyTableRow) => void
   onProposal: (p: SurveyTableRow) => void
 }) {
-  const [expanded, setExpanded] = useState(false)
   const [activeTab, setActiveTab] = useState<"requirements" | "proposal">("requirements")
-
-  const statusLabel = STATUS_LABELS[project.status] ?? project.status
-  const statusClass = STATUS_STYLES[project.status] ?? "bg-zinc-800 text-zinc-300 border-zinc-700/50"
-
   return (
-    <>
-      <tr
-        style={{
-          borderBottom: "1px solid var(--border)",
-          cursor: "pointer",
-          transition: "background 80ms",
-        }}
-        onClick={() => setExpanded((v) => !v)}
-        onMouseEnter={(e) => { e.currentTarget.style.background = "rgba(255,255,255,0.03)" }}
-        onMouseLeave={(e) => { e.currentTarget.style.background = "transparent" }}
-      >
-        {/* Expand indicator */}
-        <td style={{ width: 36, paddingLeft: 12, verticalAlign: "middle" }}>
-          <ChevronRight
-            className="size-3.5"
-            strokeWidth={1.5}
+    <div style={{ padding: "4px 8px 8px" }}>
+      {/* Tabs */}
+      <div style={{ display: "flex", gap: 0, marginBottom: 16, borderBottom: "1px solid var(--border)" }}>
+        {(["requirements", "proposal"] as const).map((tab) => (
+          <button
+            key={tab}
+            onClick={() => setActiveTab(tab)}
             style={{
-              color: "var(--muted-foreground)",
-              transform: expanded ? "rotate(90deg)" : "rotate(0deg)",
-              transition: "transform 180ms",
+              background: "none",
+              border: "none",
+              borderBottom: activeTab === tab ? "2px solid var(--primary)" : "2px solid transparent",
+              cursor: "pointer",
+              padding: "6px 14px",
+              fontSize: 12,
+              fontWeight: activeTab === tab ? 600 : 400,
+              color: activeTab === tab ? "var(--foreground)" : "var(--muted-foreground)",
+              marginBottom: -1,
             }}
-          />
-        </td>
+          >
+            {tab === "requirements" ? "Απαιτήσεις & Προτάσεις" : "Πρόταση"}
+          </button>
+        ))}
+      </div>
 
-        {/* Name + description */}
-        <td style={{ padding: "10px 12px", verticalAlign: "middle", minWidth: 200 }}>
-          <p style={{ fontSize: 13, fontWeight: 500, color: "var(--foreground)", margin: 0 }}>
-            {project.name}
+      {activeTab === "requirements" && <RequirementsPanel projectId={project.id} />}
+
+      {activeTab === "proposal" && (
+        <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          <p style={{ fontSize: 12, color: "var(--muted-foreground)", margin: 0 }}>
+            Ανοίξτε το παράθυρο πρότασης για να δείτε ή να επεξεργαστείτε την πρόταση.
           </p>
-          {project.description && (
-            <p style={{ fontSize: 11, color: "var(--muted-foreground)", margin: "2px 0 0", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", maxWidth: 280 }}>
-              {project.description}
-            </p>
-          )}
-        </td>
-
-        {/* Customer */}
-        <td style={{ padding: "10px 12px", verticalAlign: "middle" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-            <Building2 className="size-3.5 flex-shrink-0" strokeWidth={1.5} style={{ color: "var(--muted-foreground)" }} />
-            <span style={{ fontSize: 12, color: "var(--muted-foreground)" }}>
-              {project.customer.name ?? `#${project.customer.id}`}
-            </span>
-          </div>
-        </td>
-
-        {/* Sections */}
-        <td style={{ padding: "10px 12px", verticalAlign: "middle", minWidth: 180 }}>
-          <SectionBadges sections={project.sections} />
-        </td>
-
-        {/* Status */}
-        <td style={{ padding: "10px 12px", verticalAlign: "middle" }}>
-          <span className={cn("inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium border", statusClass)}>
-            {statusLabel}
-          </span>
-        </td>
-
-        {/* Created */}
-        <td style={{ padding: "10px 12px", verticalAlign: "middle" }}>
-          <span style={{ fontSize: 11, color: "var(--muted-foreground)" }}>
-            {new Date(project.createdAt).toLocaleDateString("el-GR")}
-          </span>
-        </td>
-
-        {/* Actions */}
-        <td style={{ padding: "10px 12px", verticalAlign: "middle" }} onClick={(e) => e.stopPropagation()}>
-          <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
-            <button
-              title="AI Ανάλυση"
-              onClick={() => onAiAnalysis(project)}
-              style={{ background: "none", border: "none", cursor: "pointer", color: "var(--muted-foreground)", padding: "4px 6px", borderRadius: 4 }}
-              onMouseEnter={(e) => { e.currentTarget.style.color = "#a78bfa"; e.currentTarget.style.background = "rgba(167,139,250,0.08)" }}
-              onMouseLeave={(e) => { e.currentTarget.style.color = "var(--muted-foreground)"; e.currentTarget.style.background = "none" }}
-            >
-              <Sparkles className="size-3.5" strokeWidth={1.5} />
-            </button>
-            <button
-              title="Πρόταση"
-              onClick={() => onProposal(project)}
-              style={{ background: "none", border: "none", cursor: "pointer", color: "var(--muted-foreground)", padding: "4px 6px", borderRadius: 4 }}
-              onMouseEnter={(e) => { e.currentTarget.style.color = "#60a5fa"; e.currentTarget.style.background = "rgba(96,165,250,0.08)" }}
-              onMouseLeave={(e) => { e.currentTarget.style.color = "var(--muted-foreground)"; e.currentTarget.style.background = "none" }}
-            >
-              <FileText className="size-3.5" strokeWidth={1.5} />
-            </button>
-            <button
-              title="Επεξεργασία"
-              onClick={() => onEdit(project)}
-              style={{ background: "none", border: "none", cursor: "pointer", color: "var(--muted-foreground)", padding: "4px 6px", borderRadius: 4 }}
-              onMouseEnter={(e) => { e.currentTarget.style.color = "var(--foreground)"; e.currentTarget.style.background = "rgba(255,255,255,0.06)" }}
-              onMouseLeave={(e) => { e.currentTarget.style.color = "var(--muted-foreground)"; e.currentTarget.style.background = "none" }}
-            >
-              <Pencil className="size-3.5" strokeWidth={1.5} />
-            </button>
-            <button
-              title="Διαγραφή"
-              onClick={() => onDelete(project.id)}
-              style={{ background: "none", border: "none", cursor: "pointer", color: "var(--muted-foreground)", padding: "4px 6px", borderRadius: 4 }}
-              onMouseEnter={(e) => { e.currentTarget.style.color = "#f87171"; e.currentTarget.style.background = "rgba(248,113,113,0.08)" }}
-              onMouseLeave={(e) => { e.currentTarget.style.color = "var(--muted-foreground)"; e.currentTarget.style.background = "none" }}
-            >
-              <Trash2 className="size-3.5" strokeWidth={1.5} />
-            </button>
-          </div>
-        </td>
-      </tr>
-
-      {/* Expanded panel */}
-      {expanded && (
-        <tr>
-          <td colSpan={7} style={{ padding: 0, background: "rgba(255,255,255,0.015)" }}>
-            <div style={{ padding: "16px 48px 20px", borderBottom: "1px solid var(--border)" }}>
-              {/* Tabs */}
-              <div style={{ display: "flex", gap: 0, marginBottom: 16, borderBottom: "1px solid var(--border)" }}>
-                {(["requirements", "proposal"] as const).map((tab) => (
-                  <button
-                    key={tab}
-                    onClick={() => setActiveTab(tab)}
-                    style={{
-                      background: "none",
-                      border: "none",
-                      borderBottom: activeTab === tab ? "2px solid #2b3a86" : "2px solid transparent",
-                      cursor: "pointer",
-                      padding: "6px 14px",
-                      fontSize: 12,
-                      fontWeight: activeTab === tab ? 600 : 400,
-                      color: activeTab === tab ? "var(--foreground)" : "var(--muted-foreground)",
-                      marginBottom: -1,
-                    }}
-                  >
-                    {tab === "requirements" ? "Απαιτήσεις & Προτάσεις" : "Πρόταση"}
-                  </button>
-                ))}
-              </div>
-
-              {activeTab === "requirements" && (
-                <RequirementsPanel projectId={project.id} />
-              )}
-
-              {activeTab === "proposal" && (
-                <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                  <p style={{ fontSize: 12, color: "var(--muted-foreground)", margin: 0 }}>
-                    Ανοίξτε το παράθυρο πρότασης για να δείτε ή να επεξεργαστείτε την πρόταση.
-                  </p>
-                  <button
-                    onClick={() => onProposal(project)}
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: 6,
-                      padding: "7px 14px",
-                      fontSize: 12,
-                      fontWeight: 500,
-                      borderRadius: 6,
-                      border: "1px solid #2b3a86",
-                      background: "rgba(0,120,212,0.10)",
-                      color: "#2b3a86",
-                      cursor: "pointer",
-                      alignSelf: "flex-start",
-                    }}
-                  >
-                    <FileText className="size-3.5" strokeWidth={1.5} />
-                    Άνοιγμα Πρότασης
-                  </button>
-                </div>
-              )}
-            </div>
-          </td>
-        </tr>
+          <button
+            onClick={() => onProposal(project)}
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 6,
+              padding: "7px 14px",
+              fontSize: 12,
+              fontWeight: 500,
+              borderRadius: 8,
+              border: "1px solid var(--primary)",
+              background: "var(--primary-light)",
+              color: "var(--primary)",
+              cursor: "pointer",
+              alignSelf: "flex-start",
+            }}
+          >
+            <FileText className="size-3.5" strokeWidth={1.5} />
+            Άνοιγμα Πρότασης
+          </button>
+        </div>
       )}
-    </>
+    </div>
   )
 }
 
@@ -529,7 +405,7 @@ export function ProjectsTable({ projects: initialProjects, users, customerOption
   const [editingProject, setEditingProject] = useState<SurveyTableRow | null>(null)
   const [aiProject, setAiProject]     = useState<SurveyTableRow | null>(null)
   const [proposalProject, setProposalProject] = useState<SurveyTableRow | null>(null)
-  const [isPending, startTransition]  = useTransition()
+  const [, startTransition]  = useTransition()
 
   const filtered = projects.filter((p) => {
     if (!search.trim()) return true
@@ -559,7 +435,6 @@ export function ProjectsTable({ projects: initialProjects, users, customerOption
   }
 
   async function handleSaved() {
-    // Refresh from server
     const res = await fetch("/api/site-surveys?type=PROJECT&limit=200")
     if (res.ok) {
       const data = await res.json()
@@ -577,7 +452,6 @@ export function ProjectsTable({ projects: initialProjects, users, customerOption
     }
   }
 
-  // Build ProjectRow from SurveyTableRow for the dialog
   const editingProjectRow = editingProject
     ? {
         id: editingProject.id,
@@ -593,99 +467,68 @@ export function ProjectsTable({ projects: initialProjects, users, customerOption
       }
     : null
 
+  const columns: DataColumn<SurveyTableRow>[] = [
+    { key: "name", label: "Έργο", sortable: true, alwaysVisible: true, width: 300,
+      sortValue: p => p.name.toLowerCase(), exportValue: p => p.name,
+      render: p => (
+        <div className="min-w-0">
+          <p style={{ fontSize: 13, fontWeight: 500, color: "var(--foreground)", margin: 0 }}>{p.name}</p>
+          {p.description && (
+            <p style={{ fontSize: 11, color: "var(--muted-foreground)", margin: "2px 0 0", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", maxWidth: 320 }}>
+              {p.description}
+            </p>
+          )}
+        </div>
+      ) },
+    { key: "customer", label: "Πελάτης", sortable: true, width: 190,
+      sortValue: p => (p.customer.name ?? "").toLowerCase(),
+      exportValue: p => p.customer.name ?? `#${p.customer.id}`,
+      render: p => (
+        <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+          <Building2 className="size-3.5 flex-shrink-0" strokeWidth={1.5} style={{ color: "var(--muted-foreground)" }} />
+          <span style={{ fontSize: 12, color: "var(--muted-foreground)" }}>{p.customer.name ?? `#${p.customer.id}`}</span>
+        </div>
+      ) },
+    { key: "sections", label: "Ενότητες", width: 220,
+      exportValue: p => p.sections.map(s => SECTION_LABELS[s] ?? s).join(", "),
+      render: p => <SectionBadges sections={p.sections} /> },
+    { key: "status", label: "Κατάσταση", sortable: true, width: 140,
+      sortValue: p => p.status, exportValue: p => STATUS_LABELS[p.status] ?? p.status,
+      render: p => <StatusBadge status={p.status} /> },
+    { key: "createdAt", label: "Δημιουργήθηκε", sortable: true, width: 140,
+      sortValue: p => new Date(p.createdAt).getTime(),
+      exportValue: p => new Date(p.createdAt).toLocaleDateString("el-GR"),
+      render: p => <span style={{ fontSize: 11, color: "var(--muted-foreground)" }}>{new Date(p.createdAt).toLocaleDateString("el-GR")}</span> },
+  ]
+
+  const rowActions = (p: SurveyTableRow): RowAction<SurveyTableRow>[] => [
+    { label: "AI Ανάλυση", icon: Sparkles, onSelect: () => setAiProject(p) },
+    { label: "Πρόταση", icon: FileText, onSelect: () => setProposalProject(p) },
+    { label: "Επεξεργασία", icon: Pencil, onSelect: () => handleEdit(p) },
+    { label: "Διαγραφή", icon: Trash2, danger: true, separatorBefore: true, onSelect: () => handleDelete(p.id) },
+  ]
+
   return (
     <div>
-      {/* Top bar */}
-      <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 16 }}>
-        <div style={{ position: "relative", flex: 1, maxWidth: 360 }}>
-          <Search
-            className="size-3.5"
-            strokeWidth={1.5}
-            style={{ position: "absolute", left: 10, top: "50%", transform: "translateY(-50%)", color: "var(--muted-foreground)", pointerEvents: "none" }}
-          />
-          <input
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Αναζήτηση έργων…"
-            style={{
-              background: "var(--input)",
-              border: "1px solid var(--border)",
-              borderRadius: 6,
-              padding: "7px 10px 7px 30px",
-              fontSize: 13,
-              color: "var(--foreground)",
-              width: "100%",
-              outline: "none",
-            }}
-          />
-        </div>
-
-        <button
-          onClick={handleNew}
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 6,
-            padding: "7px 14px",
-            fontSize: 13,
-            fontWeight: 500,
-            borderRadius: 6,
-            border: "none",
-            background: "#2b3a86",
-            color: "#fff",
-            cursor: "pointer",
-          }}
-        >
-          <Plus className="size-3.5" strokeWidth={2} />
-          Νέο Έργο
-        </button>
-      </div>
-
-      {/* Table */}
-      <div
-        style={{
-          border: "1px solid var(--border)",
-          borderRadius: 8,
-          overflow: "hidden",
-        }}
-      >
-        <table style={{ width: "100%", borderCollapse: "collapse" }}>
-          <thead>
-            <tr style={{ background: "rgba(255,255,255,0.03)", borderBottom: "1px solid var(--border)" }}>
-              <th style={{ width: 36 }} />
-              <th style={{ padding: "8px 12px", textAlign: "left", fontSize: 11, fontWeight: 600, color: "var(--muted-foreground)", textTransform: "uppercase", letterSpacing: "0.06em" }}>Έργο</th>
-              <th style={{ padding: "8px 12px", textAlign: "left", fontSize: 11, fontWeight: 600, color: "var(--muted-foreground)", textTransform: "uppercase", letterSpacing: "0.06em" }}>Πελάτης</th>
-              <th style={{ padding: "8px 12px", textAlign: "left", fontSize: 11, fontWeight: 600, color: "var(--muted-foreground)", textTransform: "uppercase", letterSpacing: "0.06em" }}>Ενότητες</th>
-              <th style={{ padding: "8px 12px", textAlign: "left", fontSize: 11, fontWeight: 600, color: "var(--muted-foreground)", textTransform: "uppercase", letterSpacing: "0.06em" }}>Κατάσταση</th>
-              <th style={{ padding: "8px 12px", textAlign: "left", fontSize: 11, fontWeight: 600, color: "var(--muted-foreground)", textTransform: "uppercase", letterSpacing: "0.06em" }}>Δημιουργήθηκε</th>
-              <th style={{ padding: "8px 12px", textAlign: "left", fontSize: 11, fontWeight: 600, color: "var(--muted-foreground)", textTransform: "uppercase", letterSpacing: "0.06em" }}>Ενέργειες</th>
-            </tr>
-          </thead>
-          <tbody>
-            {filtered.length === 0 ? (
-              <tr>
-                <td colSpan={7} style={{ padding: "48px 24px", textAlign: "center" }}>
-                  <FolderKanban className="size-8 mx-auto mb-3" strokeWidth={1} style={{ color: "var(--muted-foreground)", opacity: 0.4 }} />
-                  <p style={{ fontSize: 13, color: "var(--muted-foreground)" }}>
-                    {search ? "Δεν βρέθηκαν έργα" : "Δεν υπάρχουν έργα ακόμα"}
-                  </p>
-                </td>
-              </tr>
-            ) : filtered.map((project) => (
-              <ProjectTableRow
-                key={project.id}
-                project={project}
-                users={users}
-                customerOptions={customerOptions}
-                onEdit={handleEdit}
-                onDelete={handleDelete}
-                onAiAnalysis={setAiProject}
-                onProposal={setProposalProject}
-              />
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <DataTable<SurveyTableRow>
+        tableId="projects"
+        columns={columns}
+        rows={filtered}
+        getRowId={p => String(p.id)}
+        exportName="Έργα"
+        emptyMessage={search ? "Δεν βρέθηκαν έργα" : "Δεν υπάρχουν έργα ακόμα"}
+        searchValue={search}
+        onSearchChange={setSearch}
+        searchPlaceholder="Αναζήτηση έργων…"
+        rowActions={rowActions}
+        renderExpanded={p => <ExpandedProject project={p} onProposal={setProposalProject} />}
+        toolbar={
+          <Btn variant="primary" size="md" onClick={handleNew}>
+            <Plus className="size-3.5" />
+            Νέο Έργο
+          </Btn>
+        }
+      />
 
       {/* Dialogs */}
       <ProjectDialog

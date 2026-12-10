@@ -79,6 +79,8 @@ export interface DataTableProps<T> {
   renderExpanded?: (row: T) => ReactNode
   selectable?: boolean
   onSelectionChange?: (ids: string[]) => void
+  /** Rendered in the left toolbar while rows are selected; `clear` resets the selection. */
+  bulkActions?: (ids: string[], clear: () => void) => ReactNode
   /** Right-side toolbar content (e.g. an "Add" button). */
   toolbar?: ReactNode
   /** Left-side toolbar label; receives the total row count. */
@@ -377,7 +379,7 @@ function EditableCell<T>({ col, row }: { col: DataColumn<T>; row: T }) {
 
 export function DataTable<T>({
   tableId, columns, rows, getRowId, rowActions, renderExpanded,
-  selectable = false, onSelectionChange, toolbar, title, emptyMessage = "Δεν υπάρχουν εγγραφές.",
+  selectable = false, onSelectionChange, bulkActions, toolbar, title, emptyMessage = "Δεν υπάρχουν εγγραφές.",
   exportName, defaultPageSize = 25,
   searchValue, onSearchChange, searchPlaceholder = "Αναζήτηση…",
   serverMode = false, total, page: pageProp, onPageChange, sortBy: sortByProp, sortDir: sortDirProp,
@@ -487,6 +489,7 @@ export function DataTable<T>({
           {selectable && selected.size > 0 ? (
             <>
               <span className="text-[13px] font-medium" style={{ color: "var(--foreground)" }}>{selected.size} επιλεγμένα</span>
+              {bulkActions?.(Array.from(selected), () => setSelected(new Set()))}
               <button onClick={() => setSelected(new Set())} className="text-[12px]" style={{ color: "var(--foreground-muted)" }}>Καθαρισμός</button>
             </>
           ) : (

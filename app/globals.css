@@ -32,29 +32,29 @@
 
 /* ─── Light mode tokens ──────────────────────────────────────────────────── */
 :root {
-  /* Surface — soft neutral shell */
-  --background:        #f7f8fa;
+  /* Surface — warm neutral shell (warm off-white, not clinical blue-grey) */
+  --background:        #f7f5f1;
   --surface:           #ffffff;
   --surface-raised:    #ffffff;
   --surface-overlay:   #ffffff;
 
-  /* Sidebar — light */
+  /* Sidebar — light, warm */
   --sidebar-bg:        #ffffff;
-  --sidebar-border:    #eceef2;
-  --sidebar-text:      #565d6b;
-  --sidebar-text-hover:#222733;
-  --sidebar-active-bg: #f0f3fb;
+  --sidebar-border:    #eae7e1;
+  --sidebar-text:      #5d574e;
+  --sidebar-text-hover:#2a2622;
+  --sidebar-active-bg: #eef1fa;
   --sidebar-active-text:#2b3a86;
-  --sidebar-icon:      #8a91a0;
+  --sidebar-icon:      #988f83;
 
-  /* Text */
-  --foreground:        #222733;
-  --foreground-muted:  #565d6b;
-  --foreground-subtle: #8a91a0;
+  /* Text — warm charcoal / warm greys */
+  --foreground:        #2a2622;
+  --foreground-muted:  #5d574e;
+  --foreground-subtle: #988f83;
 
-  /* Border */
-  --border:            #eceef2;
-  --border-strong:     #e4e7ec;
+  /* Border — warm */
+  --border:            #ece8e1;
+  --border-strong:     #e2ddd4;
 
   /* Brand — WWA navy accent (soft) */
   --primary:           #2b3a86;
@@ -98,7 +98,7 @@
   /* shadcn compat */
   --card:              var(--surface);
   --card-foreground:   var(--foreground);
-  --muted:             #f3f4f6;
+  --muted:             #f3f0ea;
   --muted-foreground:  var(--foreground-muted);
   --input:             var(--border);
   --ring:              var(--primary);

@@ -350,20 +350,24 @@ export function Sidebar({
             title={tActions("expandSidebar")}
             style={{ color: S.icon }}
           >
-            <img
-              src="https://dgsmart.b-cdn.net/newsletter/newsletter-1773404641179-7ql2ec.webp"
-              alt="Logo"
-              style={{ width: 36, height: 36, objectFit: "contain" }}
-            />
+            <span style={{ display: "inline-flex", background: "#fff", borderRadius: 6, padding: "3px 4px" }}>
+              <img
+                src="https://netsurvey.b-cdn.net/branding/wizz-it-logo.png"
+                alt="NetSurvey"
+                style={{ width: 32, height: "auto", objectFit: "contain" }}
+              />
+            </span>
           </button>
         ) : (
           <>
             <div className="flex-1 overflow-hidden">
-              <img
-                src="https://dgsmart.b-cdn.net/newsletter/newsletter-1773404619932-zl85vx.webp"
-                alt="Logo"
-                style={{ height: 34, width: "auto", display: "block" }}
-              />
+              <span style={{ display: "inline-flex", background: "#fff", borderRadius: 6, padding: "4px 8px" }}>
+                <img
+                  src="https://netsurvey.b-cdn.net/branding/wizz-it-logo.png"
+                  alt="NetSurvey"
+                  style={{ height: 26, width: "auto", display: "block" }}
+                />
+              </span>
             </div>
 
             {/* Collapse toggle */}

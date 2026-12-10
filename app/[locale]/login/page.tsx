@@ -238,9 +238,9 @@ export default async function LoginPage({
             <div className="mb-8">
               <div className="mb-6">
                 <img
-                  src="https://dgsoft.b-cdn.net/media/cmnudo9vv0001d43bk8cyjncr/1776144697342-7ikwrx.webp"
-                  alt="Site Survey Platform"
-                  style={{ height: 100, width: "auto", display: "block" }}
+                  src="https://netsurvey.b-cdn.net/branding/wizz-it-logo.png"
+                  alt="NetSurvey"
+                  style={{ height: 72, width: "auto", display: "block" }}
                 />
               </div>
               <h2

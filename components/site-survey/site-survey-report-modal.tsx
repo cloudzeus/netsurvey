@@ -8,6 +8,17 @@ import {
   Circle, FileDown,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { NetworkDiagram, type DiagramDevice, type DeviceRole } from "./network-diagram"
+
+// Survey question key → device role for the network diagram
+const DEVICE_ROLE_BY_KEY: Record<string, DeviceRole> = {
+  firewall_devices: "firewall",
+  switching_devices: "switch",
+  wifi_devices: "ap",
+  server_devices: "server",
+  nas_devices: "nas",
+  ups_devices: "ups",
+}
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -171,6 +182,14 @@ function SectionBlock({
     return v !== null && v !== undefined && v !== "" && v !== "[]"
   }).length
 
+  const diagramDevices: DiagramDevice[] = sectionKey === "hardware_network"
+    ? questions.flatMap(q => {
+        const role = DEVICE_ROLE_BY_KEY[q.key]
+        if (!role || q.type !== "DEVICE_LIST") return []
+        return parseDevices(answers[q.key]).map(d => ({ ...d, role }))
+      })
+    : []
+
   return (
     <div className={cn("rounded-2xl border overflow-hidden", colors.border)}>
       {/* Section header */}
@@ -187,6 +206,12 @@ function SectionBlock({
           {answered}/{questions.length} answered
         </span>
       </div>
+
+      {diagramDevices.length > 0 && (
+        <div className="px-5 pt-4">
+          <NetworkDiagram devices={diagramDevices} />
+        </div>
+      )}
 
       {/* Questions */}
       <div className="divide-y divide-[var(--border)]">
